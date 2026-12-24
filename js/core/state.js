@@ -86,7 +86,12 @@ const grammarGateCheck = a => {
     if (!o) return false;
     return !(state.gt[id]?.b >= o.t[3].length * 0.8);
   });
-  return { ready: missing.length === 0, missing, total: required.length, passed: required.length - missing.length };
+  return {
+    ready: missing.length === 0,
+    missing,
+    total: required.length,
+    passed: required.length - missing.length
+  };
 };
 const bossReadyFull = a => bossReady(a) && grammarGateCheck(a).ready;
 const useCapability = n => {

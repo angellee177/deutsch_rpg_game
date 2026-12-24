@@ -172,7 +172,11 @@ READING_TASKS.push(
     title: 'Lückentext: Mein Morgen',
     text: 'Ich stehe jeden Tag um sechs Uhr auf. Dann dusche ich und frühstücke mit meiner Familie. Danach fahre ich mit dem Bus zur Arbeit, weil das Büro weit weg ist. Heute bin ich besonders glücklich, denn ich habe eine neue Aufgabe für mein Team. Am Abend gehe ich ins Fitnessstudio.',
     questions: [
-      ['Der Erzähler fährt mit dem Auto zur Arbeit.', WRONG, 'Er fährt mit dem Bus, weil das Büro weit weg ist.'],
+      [
+        'Der Erzähler fährt mit dem Auto zur Arbeit.',
+        WRONG,
+        'Er fährt mit dem Bus, weil das Büro weit weg ist.'
+      ],
       ['Er frühstückt allein.', WRONG, 'Er frühstückt mit seiner Familie.'],
       ['Er hat eine neue Aufgabe bekommen.', RIGHT, 'Er hat eine neue Aufgabe für sein Team.']
     ]
@@ -182,7 +186,11 @@ READING_TASKS.push(
     title: 'Lückentext: Der neue Kollege',
     text: 'Heute kommt ein neuer Kollege in unser Team. Er hat vorher bei einer anderen Firma gearbeitet und dort viel Erfahrung gesammelt. Ich habe ihm nach dem Meeting geholfen und den Fehler im Code gefunden. Jetzt ärgere ich mich nicht mehr, denn der Server wartet auf das Update. Wir sind froh, dass alles funktioniert, und arbeiten jetzt an einem neuen Projekt.',
     questions: [
-      ['Der neue Kollege hat keine Berufserfahrung.', WRONG, 'Er hat bei einer anderen Firma viel Erfahrung gesammelt.'],
+      [
+        'Der neue Kollege hat keine Berufserfahrung.',
+        WRONG,
+        'Er hat bei einer anderen Firma viel Erfahrung gesammelt.'
+      ],
       ['Es gab einen Fehler im Code.', RIGHT, 'Der Erzähler hat den Fehler im Code gefunden.'],
       ['Am Ende funktioniert der Server nicht.', WRONG, 'Sie sind froh, dass alles funktioniert.']
     ]
@@ -193,7 +201,11 @@ READING_TASKS.push(
     text: 'Ich gehe jeden Samstag zum Markt. Der Markt ist neben dem Bahnhof. Die Tomaten dort sind teurer als im Supermarkt, aber sie schmecken viel besser. Ich kaufe nur Bio-Gemüse, und dann bezahle ich mit Bargeld. Ich bedanke mich bei der Verkäuferin und gehe nach Hause.',
     questions: [
       ['Der Markt ist weit vom Bahnhof.', WRONG, 'Der Markt ist neben dem Bahnhof.'],
-      ['Die Tomaten auf dem Markt sind billiger als im Supermarkt.', WRONG, 'Sie sind teurer, aber schmecken besser.'],
+      [
+        'Die Tomaten auf dem Markt sind billiger als im Supermarkt.',
+        WRONG,
+        'Sie sind teurer, aber schmecken besser.'
+      ],
       ['Er bezahlt mit Karte.', WRONG, 'Er bezahlt mit Bargeld.']
     ]
   },
@@ -224,7 +236,11 @@ READING_TASKS.push(
     questions: [
       ['Sie sind mit dem Auto gefahren.', WRONG, 'Sie sind mit dem Zug gefahren.'],
       ['Das Wetter war die ganze Zeit gut.', WRONG, 'Am letzten Tag hat es geregnet.'],
-      ['Sie möchten nächstes Jahr wieder hinfahren.', RIGHT, 'Trotzdem wollen sie nächstes Jahr wieder fahren.']
+      [
+        'Sie möchten nächstes Jahr wieder hinfahren.',
+        RIGHT,
+        'Trotzdem wollen sie nächstes Jahr wieder fahren.'
+      ]
     ]
   },
   {

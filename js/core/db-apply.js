@@ -3,7 +3,7 @@
    On first visit: static files are used; a background fetch caches DB data for next visit.
    On next visit: cached data replaces the static arrays/objects via mutation. */
 
-;(function () {
+(function () {
   if (!WORTHELD_DB_URL) return; // no DB configured, use static files
 
   /* --- Try to apply cached data --- */
@@ -93,7 +93,13 @@
   function applyListeningTasks(rows) {
     LISTENING_TASKS.length = 0;
     for (const r of rows)
-      LISTENING_TASKS.push({ level: r.level, voice: r.voice, title: r.title, text: r.body, questions: r.questions });
+      LISTENING_TASKS.push({
+        level: r.level,
+        voice: r.voice,
+        title: r.title,
+        text: r.body,
+        questions: r.questions
+      });
   }
 
   function applyWritingTasks(rows) {
