@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Wortheld German RPG</title>
+    <meta name="claude:search" content="Pixel art RPG for learning German at levels A1, A2, B1 and B2, with explanations in English. Players follow one continuous journey through nine areas from A1 to B2, visit a market town with a bar, restaurant with German dishes, market stall, hairdresser, fashion shop, farm with animals and their own house, explore a random cave, review words and grammar daily with spaced repetition, practise a 6-month grammar path to B2, learn office and IT words and solve support tickets, explore a large jungle with treasure hunts and a temple, travel by train to six German-speaking cities from a world map, learn 220 words and grammar from villagers, train plurals, capital letters and dative endings, practise a B1 speaking exam with a partner played by Claude, then fight monsters by answering questions on meaning, der/die/das, grammar and word order. German language learning game, vocabulary game, similar to Pokemon or Duolingo.">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=Alegreya+Sans:wght@400;500;700;800&display=swap">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/hud.css">
+    <link rel="stylesheet" href="css/stage.css">
+    <link rel="stylesheet" href="css/panel.css">
+    <link rel="stylesheet" href="css/battle.css">
+    <link rel="stylesheet" href="css/chat.css">
+    <link rel="stylesheet" href="css/story.css">
+    <link rel="stylesheet" href="css/fishing.css">
+    <link rel="stylesheet" href="css/bag.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/book.css">
+    <link rel="stylesheet" href="css/overlays.css">
+    <script>
+      // If a file is missing, say which one instead of showing an empty page.
+      addEventListener('error', e => {
+        const file = e.target.src || e.target.href;
+        if (!file || file.includes('fonts.googleapis')) return;
+        const box = document.createElement('p');
+        box.style.cssText = 'position:fixed;inset:0 0 auto;z-index:99;pointer-events:none;margin:0;padding:16px;background:#fff;color:#8b2435;font:700 17px sans-serif';
+        box.textContent = 'A game file did not load: ' + file.split('/').slice(-3).join('/') + '. Upload all folders, then refresh.';
+        document.documentElement.append(box);
+      }, true);
+    </script>
+  </head>
+  <body>
+    <!-- Status bar -->
+    <header id="hud" hidden>
+    <h2><span id="aname"></span> <span id="lvl" class="tag"></span></h2>
+    <div class="meter"><span id="hpt"></span><div class="bar"><i id="hpb"></i></div></div>
+    <div class="meter"><span id="lvt"></span><div class="bar xp"><i id="xpb"></i></div><span id="gd" style="color:var(--sun)"></span></div>
+    <div class="meter"><button id="bMap">World map</button><button id="bDay">Daily</button><button id="bBook">Book</button><button id="bSpk">Speak</button><button id="bMenu">Menu</button></div>
+    </header>
+
+    <!-- Game picture, with the controls that sit on top of it -->
+    <main id="stage"><canvas id="cv" role="img" aria-label="Game map"></canvas>
+    <div id="ttl"><h1>Wortheld</h1><br><p>Learn German from A1 to B2</p></div>
+    <div id="lbs" aria-hidden="true" hidden></div>
+    <div id="foe" hidden><span id="fname"></span><div class="bar"><i id="fhp"></i></div><small id="fnext" hidden></small></div>
+    <div id="ov" hidden></div><div id="joy" hidden><i></i></div><button id="bag" hidden aria-label="Open your bag"><svg viewBox="0 0 32 32" fill="none" stroke="#2c1338" stroke-width="2.6" stroke-linejoin="round"><path d="M11 10V7a5 5 0 0 1 10 0v3"/><path d="M6 13c0-2 2-3 4-3h12c2 0 4 1 4 3l1.500 12c0 2-1 3-3 3h-17c-2 0-3-1-3-3z" fill="#d98b2b"/><path d="M6 16c5 5 15 5 20 0"/><path d="M14 17h4v5h-4z" fill="#ffd03b"/></svg></button><button id="rod" hidden aria-label="Fishing rod"><svg viewBox="0 0 38 38" fill="none" stroke="#2c1338" stroke-linecap="round" stroke-linejoin="round"><path d="M6 33 25 6" stroke-width="4"/><path d="M25 6c5 3 6 9 6 16" stroke-width="2"/><path d="M31 22v5a3 3 0 0 1-6 0" stroke-width="2.5"/><circle cx="14" cy="25" r="3.4" fill="#fff" stroke-width="2.5"/></svg></button><div id="pop" aria-hidden="true"></div></main>
+
+    <!-- Text and buttons under the picture -->
+    <section id="panel" aria-live="polite"><div id="pn"></div></section>
+
+    <!-- Full-screen pages. main_menu.html and world_map.html load inside #main and #world -->
+    <div id="book" role="dialog" aria-modal="true" aria-label="Word book" hidden><div><header><h2>Word book</h2><button id="bClose" class="go">Close</button></header>
+    <p>Blue <b class="der">der</b> is masculine, red <b class="die">die</b> is feminine, green <b class="das">das</b> is neuter. The bar shows how well you remember each word.</p>
+    <div class="row"><button id="bSt">Story</button><button id="bGr">Open the grammar school</button><button id="bEx">Exam practice</button></div><div id="bl" style="margin-top:12px"></div></div></div>
+    <div id="world" role="dialog" aria-modal="true" aria-label="World map" hidden><p>Opening the world map...</p><button id="bW">Back to the game</button><div id="wf"></div></div>
+    <div id="main" hidden></div>
+    <div id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden><div id="mn"></div></div>
+    <div id="toast" role="status" hidden></div>
+    <div id="exam" role="dialog" aria-modal="true" aria-label="Speaking exam hall" hidden><header><b>Wortheld</b><button id="bX">Back to the game</button></header><div id="ex"></div></div>
+
+    <!-- The order matters: each file may use the ones above it -->
+    <script src="world_data.js"></script>
+    <!-- Helpers -->
+    <script src="js/core/helpers.js"></script>
+    <!-- Content: words, grammar, places, items -->
+    <script src="js/data/content-a1.js"></script>
+    <script src="js/data/content-a2-b2.js"></script>
+    <script src="js/data/training.js"></script>
+    <script src="js/data/speaking-phrases.js"></script>
+    <script src="js/data/town.js"></script>
+    <script src="js/data/items.js"></script>
+    <script src="js/data/people.js"></script>
+    <script src="js/data/gear.js"></script>
+    <script src="js/data/houses.js"></script>
+    <script src="js/data/cities.js"></script>
+    <script src="js/data/jungle.js"></script>
+    <script src="js/data/office.js"></script>
+    <script src="js/data/grammar-topics.js"></script>
+    <script src="js/data/maps.js"></script>
+    <script src="js/data/chapter-words.js"></script>
+    <script src="js/data/chapter-tasks.js"></script>
+    <script src="js/data/chapters.js"></script>
+    <script src="js/data/exam-tasks.js"></script>
+    <script src="js/data/writing-tasks.js"></script>
+    <script src="js/data/battle-rules.js"></script>
+    <script src="js/data/story.js"></script>
+    <script src="js/data/voices.js"></script>
+    <script src="js/data/voice.js"></script>
+    <script src="js/data/fish.js"></script>
+    <script src="js/data/bag.js"></script>
+    <!-- Pixel art -->
+    <script src="js/art/sprites.js"></script>
+    <script src="js/art/backgrounds.js"></script>
+    <!-- State, saving and sound -->
+    <script src="js/core/state.js"></script>
+    <script src="js/core/saving.js"></script>
+    <script src="js/core/sound.js"></script>
+    <script src="js/core/live-voice.js"></script>
+    <script src="js/core/microphone.js"></script>
+    <!-- Screens, learning, battles and places -->
+    <script src="js/ui/panel.js"></script>
+    <script src="js/ui/umlauts.js"></script>
+    <script src="js/ui/answer-field.js"></script>
+    <script src="js/learn/daily-review.js"></script>
+    <script src="js/learn/grammar-school.js"></script>
+    <script src="js/learn/chapters.js"></script>
+    <script src="js/learn/exam-practice.js"></script>
+    <script src="js/places/office.js"></script>
+    <script src="js/game/tutorial.js"></script>
+    <script src="js/game/story.js"></script>
+    <script src="js/game/questions.js"></script>
+    <script src="js/game/writing.js"></script>
+    <script src="js/game/battle.js"></script>
+    <script src="js/learn/placement-test.js"></script>
+    <script src="js/places/jungle.js"></script>
+    <script src="js/places/fishing.js"></script>
+    <script src="js/places/travel.js"></script>
+    <script src="js/game/world.js"></script>
+    <script src="js/places/chat.js"></script>
+    <script src="js/places/town.js"></script>
+    <script src="js/places/houses.js"></script>
+    <script src="js/ui/bag.js"></script>
+    <script src="js/ui/hero.js"></script>
+    <script src="js/art/drawing.js"></script>
+    <script src="js/learn/speaking-exam.js"></script>
+    <!-- Input and start: always last -->
+    <script src="js/game/start.js"></script>
+  </body>
+</html>

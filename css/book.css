@@ -1,0 +1,57 @@
+#book {
+  position: fixed;
+  inset: 0;
+  background: var(--paper);
+  overflow-y: auto;
+  padding: 16px;
+  z-index: 5;
+}
+#book > div {
+  max-width: 900px;
+  margin: auto;
+}
+#book header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: -16px;
+  background: var(--paper);
+  padding: 10px 0;
+}
+#book h2 {
+  font-size: 40px;
+}
+#book h3 {
+  font-size: 21px;
+  margin: 20px 0 6px;
+}
+.wl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: 0 24px;
+}
+.wl div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #cdb6dc;
+  padding: 6px 0;
+}
+.wl span {
+  flex: 1;
+  line-height: 1.2;
+}
+.wl small {
+  font-size: 14px;
+  color: #5d4569;
+  display: block;
+}
+.wl meter {
+  width: 52px;
+}
+.wl button {
+  padding: 0 10px;
+  font-size: 14px;
+}

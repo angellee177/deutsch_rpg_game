@@ -1,0 +1,472 @@
+/* ---------- Battle questions ----------
+   Each question shows itself with present() and ends with result(). battle.miss ends it as a wrong answer when time runs out. */
+const heading = label =>
+    battle.blocking
+      ? `<p class="strike">${battle.n} attacks! Answer to block.</p><p>${label}</p>`
+      : `<p>${label}</p>`,
+  reviewTag = (on, text = 'Review word') => (on ? `<span class="tag">${text}</span> ` : ''),
+  ruleOf = key => battle.rule[key];
+const useGlass = (e, reveal) => {
+  if (!state.lup) return;
+  state.lup--;
+  reveal();
+  e.textContent = `Magnifying glass (${state.lup})`;
+  e.disabled = true;
+  save();
+};
+/* Potion, magnifying glass and running away. Not available while blocking. */
+const toolButtons = glass =>
+  battle.blocking
+    ? ''
+    : `<div class="row tools"><button id="pt" ${state.pot ? '' : 'disabled'}>Potion (${state.pot})</button>${glass ? `<button id="lp" ${state.lup ? '' : 'disabled'}>Magnifying glass (${state.lup})</button>` : ''}${battle.boss ? '' : '<button id="fl">Run away</button>'}</div>`;
+const toolEvents = reveal => ({
+  '#pt': e => {
+    potion();
+    e.textContent = `Potion (${state.pot})`;
+    e.disabled = !state.pot;
+  },
+  '#fl': () => explore('You got away.'),
+  '#lp': e => useGlass(e, reveal)
+});
+const answerButtons = () => [...panelBox.querySelectorAll('.opts button')];
+
+/* Questions with answers to choose from.
+   {label, big, options, ok, explain, word, speak, layout, optionClass, events, onAnswer} */
+function askChoice(q) {
+  battle.done = 0;
+  battle.ok = q.ok;
+  battle.w = q.word || null;
+  const finish = (right, note) => {
+    for (const b of answerButtons()) {
+      b.disabled = true;
+      if (b.dataset.v == q.ok) b.classList.add('r');
+    }
+    q.onAnswer?.(right);
+    result({
+      right,
+      note,
+      explain: q.explain,
+      word: q.word,
+      speak: q.speak,
+      isNew: q.isNew,
+      silent: q.silent
+    });
+  };
+  const wrong = () => shuffle(answerButtons().filter(b => b.dataset.v != q.ok && !b.disabled));
+  battle.miss = note => finish(false, note);
+  showPanel(
+    `${heading(q.label)}${q.big}<div class="opts ${q.layout || ''}">${q.options.map(o => `<button data-v="${o}" class="${q.optionClass ? o : ''}">${o}</button>`).join('')}</div><div id="fb"></div>${toolButtons(q.options.length == 4)}`,
+    {
+      ...toolEvents(() =>
+        wrong()
+          .slice(0, 2)
+          .forEach(b => (b.disabled = true))
+      ),
+      ...q.events,
+      '[data-v]': e => {
+        if (battle.done) return;
+        const right = e.dataset.v == q.ok;
+        if (!right) e.classList.add('f');
+        finish(right);
+      }
+    }
+  );
+  if (state.bf.o && q.options.length == 4) wrong()[0].disabled = true;
+  startTimer();
+}
+
+/* Which learned word to ask: mistakes and weak words come more often */
+function pickWord(allowed = () => true) {
+  const all = Object.keys(state.w)
+      .map(Number)
+      .filter(i => allowed(WORDS[i], state.w[i])),
+    fresh = all.filter(i => i != lastWordIndex),
+    ks = fresh.length ? fresh : all,
+    course = new Set(chapterNow()?.words),
+    wt = ks.map(
+      i =>
+        1 +
+        state.w[i].p * 5 +
+        (5 - state.w[i].s) * 0.7 +
+        (areaOfWord(i) == questionArea() || course.has(i) ? 4 : 0)
+    );
+  let r = Math.random() * wt.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < ks.length; i++) if ((r -= wt[i]) <= 0) return (lastWordIndex = ks[i]);
+  return (lastWordIndex = ks[0]);
+}
+const knowsTopic = k => CHARACTERS.some((n, i) => n.gr == k && state.npc[i]);
+/* The owl boss eats every second vowel */
+const eatLetters = s => {
+  let n = 0;
+  return s.replace(/[aeiouäöü]/gi, v => (n++ % 2 ? v : '_'));
+};
+
+/* Quick hit: a word, a plural, a capital letter or a grammar question */
+function askQuestion() {
+  if (!ruleOf('grammar') && !ruleOf('articles') && askChapter()) return;
+  const topics = knownTopics(),
+    z = Math.random();
+  if (ruleOf('grammar') && topics.length) return askGrammar(pickTopic(topics));
+  if (ruleOf('articles') && z < 0.6 && askArticle()) return;
+  if (knowsTopic('k0') && z < 0.1 && askPlural()) return;
+  if (knowsTopic('k1') && z >= 0.1 && z < 0.19) return askFindMistake();
+  if (topics.length && z >= 0.19 && z < 0.5) return askGrammar(pickTopic(topics));
+  askWord();
+}
+/* Questions of the course chapter: a new word, its grammar or a short exam text */
+const NEW_WORDS_PER_BATTLE = 4;
+function askChapter() {
+  const chapter = chapterNow();
+  if (!chapter) return false;
+  const z = Math.random();
+  if (z < 0.35) return askNewWord(chapter);
+  if (z < 0.47) {
+    askGrammar(topic(chapter.topic));
+    return true;
+  }
+  if (z < 0.55) return askExamText(chapter);
+  return false;
+}
+/* The first meeting with a word. A wrong answer costs nothing, and the word goes into the word book */
+function askNewWord(chapter) {
+  const unknown = chapter.words.filter(i => !state.w[i]);
+  battle.newWords = battle.newWords || 0;
+  if (!unknown.length || battle.newWords >= NEW_WORDS_PER_BATTLE) return false;
+  battle.newWords++;
+  const w = WORDS[unknown[randomInt(unknown.length)]],
+    others = shuffle(WORDS.filter(z => z.k == w.k && z.i != w.i && z.id != w.id));
+  askChoice({
+    label: `<span class="tag">New word</span> ${chapterName(chapter)}. What could it mean? A wrong guess costs nothing.`,
+    big: `<div class="word" lang="de">${wordHtml(w)}</div>`,
+    options: shuffle([w, ...others.slice(0, 3)]).map(z => z.id),
+    ok: w.id,
+    explain: `${wordHtml(w)} = ${w.id}${w.pl ? `<br>Plural: die ${w.pl}` : ''}`,
+    word: w,
+    isNew: true,
+    onAnswer: () => (state.w[w.i] = { s: 0, p: 0, n: day() + 1, v: 0 })
+  });
+  say(w.full);
+  return true;
+}
+function askExamText(chapter) {
+  if (ruleOf('timed')) return false;
+  const tasks = EXAM_TASKS.filter(
+      t =>
+        (t.level == 'A2' || chapter.level == 'B1') &&
+        (!isListening(t) || (state.snd && hasRecording(t.text, t.voice)))
+    ),
+    task = tasks[randomInt(tasks.length)],
+    [question, answers, why] = task.questions[randomInt(task.questions.length)],
+    play = () => say(task.text, task.voice),
+    text = `<p class="examtext" lang="de">${task.text}</p>`,
+    hear = isListening(task);
+  askChoice({
+    label: hear ? 'Listen, then answer' : 'Read, then answer',
+    big: `${hear ? '<button id="sp">Play again</button>' : text}<p class="de" lang="de">${question}</p>`,
+    options: shuffle(answers),
+    ok: answers[0],
+    explain: `<span lang="de">${why}</span>${hear ? text : ''}`,
+    layout: 'one',
+    silent: true,
+    events: { '#sp': play },
+    onAnswer: stopSpeaking
+  });
+  if (hear) play();
+  return true;
+}
+const pickTopic = topics => {
+  const here = topics.filter(
+    o => o.k == String(questionArea()) || (questionArea() == OFFICE && o.k == 'work')
+  );
+  const list = here.length && Math.random() < 0.5 ? here : topics;
+  return list[randomInt(list.length)];
+};
+function askWord() {
+  const w = WORDS[pickWord()],
+    r = state.w[w.i],
+    kinds = ['de', 'de'];
+  if (r.s > 0) kinds.push('id', 'id');
+  if (w.art) kinds.push('art', 'art');
+  if (canHear(w.full) && state.snd && r.s > 0) kinds.push('ear');
+  const t = kinds[randomInt(kinds.length)],
+    base = { word: w, explain: `${wordHtml(w)} = ${w.id}` },
+    tag = reviewTag(r.p);
+  if (t == 'art')
+    return askChoice({
+      ...base,
+      label: `${tag}Choose the article for "${w.id}"`,
+      big: `<div class="word" lang="de"><span aria-label="article">___</span> ${w.de}</div>`,
+      options: ['der', 'die', 'das'],
+      ok: w.art,
+      layout: 'three',
+      optionClass: 1
+    });
+  const f = t == 'id' ? 'full' : 'id',
+    others = shuffle(WORDS.filter(z => z.k == w.k && z.i != w.i && z.id != w.id)),
+    eaten = ruleOf('letters') && t == 'de';
+  others.sort((a, b) => !!state.w[b.i] - !!state.w[a.i]);
+  const shown =
+    t == 'id'
+      ? w.id
+      : t == 'ear'
+        ? '<button id="sp">Play again</button>'
+        : eaten
+          ? wordHtml({ ...w, de: eatLetters(w.de) })
+          : wordHtml(w);
+  askChoice({
+    ...base,
+    label:
+      tag +
+      { id: 'What is it in German?', ear: 'Listen, then choose the meaning', de: 'What does it mean?' }[t],
+    big: `<div class="word" lang="${t == 'id' ? 'en' : 'de'}">${shown}</div>`,
+    options: shuffle([w, ...others.slice(0, 3)]).map(z => z[f]),
+    ok: w[f],
+    events: { '#sp': () => say(w.full) }
+  });
+  if (t != 'id' && !eaten) say(w.full);
+}
+/* Plural of a learned noun, with wrong endings that look possible */
+function askPlural() {
+  const i = pickWord((w, r) => w.pl && r);
+  if (i === undefined) return false;
+  const w = WORDS[i],
+    d = w.de,
+    E = /e$/.test(d),
+    um = /eu/.test(d)
+      ? d
+      : d.replace(/(au|a|o|u)(?=[^aouäöü]*$)/, m => ({ au: 'äu', a: 'ä', o: 'ö', u: 'ü' })[m]),
+    c = [
+      d,
+      d + (E ? 'n' : 'en'),
+      d + (E ? 'r' : 'e'),
+      /s$/.test(d) ? d + 'er' : d + 's',
+      um,
+      um + (E ? 'n' : 'e'),
+      um + (E ? 'r' : 'er')
+    ].filter((x, i, a) => x != w.pl && a.indexOf(x) == i);
+  askChoice({
+    label: `${reviewTag(state.w[i].p)}Choose the plural of "${d}" (${w.id})`,
+    big: '<div class="word" lang="de">viele ___</div>',
+    options: shuffle([
+      w.pl,
+      ...(c[0] == d ? [d, ...shuffle(c.slice(1)).slice(0, 2)] : shuffle(c).slice(0, 3))
+    ]),
+    ok: w.pl,
+    explain: pluralText(w),
+    word: w,
+    speak: 'die ' + w.pl
+  });
+  return true;
+}
+const pluralText = w => `${wordHtml(w)}, <b>die ${w.pl}</b> = ${w.id}`;
+/* Find the noun that lost its capital */
+function askFindMistake() {
+  const pool = SENTENCES.slice(0, questionArea() + 1)
+      .flat()
+      .map(q => ({ q, t: q[0].split(' ') }))
+      .map(o => ({
+        ...o,
+        n: o.t.map((x, i) => (i && /^[A-ZÄÖÜ]/.test(x) && x != 'Sie' ? i : 0)).filter(Boolean)
+      }))
+      .filter(o => o.n.length),
+    o = pool[randomInt(pool.length)],
+    i = o.n[randomInt(o.n.length)],
+    good = o.t[i].replace(/[.,?!]/g, ''),
+    t = [...o.t];
+  t[i] = t[i][0].toLowerCase() + t[i].slice(1);
+  askChoice({
+    label: 'Find the mistake: tap the word that needs a capital letter',
+    big: `<p class="de">${o.q[1]}</p>`,
+    options: t,
+    ok: t[i],
+    explain: `${o.q[0]}<br>${good} is a noun or a name, so it takes a capital.`,
+    speak: o.q[0],
+    layout: 'flow'
+  });
+}
+let lastGrammarQuestion = '';
+function askGrammar(a) {
+  const all = (a.id ? [a.t] : GRAMMAR[a])
+      .flatMap(t => t[3].map(q => ({ q, t: t[0], k: q[0] })))
+      .filter(c => c.k != lastGrammarQuestion),
+    re = all.filter(c => state.g[c.k]),
+    c = re.length && Math.random() < 0.5 ? re[randomInt(re.length)] : all[randomInt(all.length)],
+    [s, o, id, why] = c.q,
+    op = o.split('|'),
+    full = s.replace('___', op[0]);
+  lastGrammarQuestion = c.k;
+  askChoice({
+    label: reviewTag(state.g[c.k], 'Review question') + c.t,
+    big: `<p class="de" lang="de">${s}</p><p>${id}</p>`,
+    options: shuffle(op),
+    ok: op[0],
+    explain: `${full}<br>${why}`,
+    speak: full,
+    layout: 'three',
+    onAnswer: right => (right ? delete state.g[c.k] : (state.g[c.k] = 1))
+  });
+}
+
+/* Typed answers: ue/oe/ae/ss are accepted, nouns need their capital */
+const ARTICLE = /^(der|die|das)\s+/i,
+  tidy = s => s.trim().replace(/\s+/g, ' '),
+  normalise = s =>
+    s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+/* Returns {right, part, note}. part: the word is right but the article or capital is not, so the hit is weaker */
+function checkTyped(answer, want, article) {
+  const given = answer.match(ARTICLE)?.[1].toLowerCase(),
+    a = answer.replace(ARTICLE, ''),
+    full = (article ? article + ' ' : '') + want;
+  if (normalise(a) != normalise(want)) return { right: false };
+  const capital = /^[A-ZÄÖÜ]/;
+  if (want.split(' ').some((p, i) => capital.test(p) && !capital.test(a.split(' ')[i])))
+    return { right: true, part: 1, note: `The word is right, but a noun needs a capital letter: ${full}.` };
+  if (article && given != article)
+    return ruleOf('articles')
+      ? { right: false, note: `The word is right, but the article is missing or wrong: ${full}.` }
+      : {
+          right: true,
+          part: 1,
+          note: `The word is right, but ${given ? 'the article is not' : 'the article is missing'}: ${full}.`
+        };
+  return {
+    right: true,
+    note: a.toLowerCase() != want.toLowerCase() ? `The proper spelling is ${want}.` : ''
+  };
+}
+/* {label, big, check, hint, explain, word, speak, long, events, onMiss}. long: a whole sentence, so a bigger field and more time */
+function askTyped(q) {
+  battle.done = 0;
+  battle.ok = q.answer;
+  battle.w = q.word || null;
+  const finish = o => {
+    for (const e of panelBox.querySelectorAll('form *, [data-c]')) e.disabled = true;
+    result({ explain: q.explain, word: q.word, speak: q.speak, ...o });
+  };
+  battle.long = !!q.long;
+  battle.miss = note => {
+    q.onMiss?.();
+    finish({ right: false, note });
+  };
+  const field =
+    'id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Answer"';
+  showPanel(
+    `${heading(q.label)}<p class="word${q.long || q.big.length > 60 ? ' sentence' : ''}">${q.big}</p><form class="row" id="fm">${q.long ? `<textarea ${field} rows="2" lang="de"></textarea>` : `<input ${field}>`}<button class="go">Attack</button></form>${q.hint ? umlautKeys() : ''}<div id="fb"></div>${toolButtons(q.hint)}`,
+    {
+      ...toolEvents(() => {
+        $('ans').placeholder = `Starts with ${q.hint}`;
+        $('ans').focus();
+      }),
+      ...q.events
+    }
+  );
+  if (q.hint) connectUmlauts($('ans'), panelBox);
+  $('ans').focus();
+  $('ans').onkeydown = e => {
+    if (!q.long || e.key != 'Enter' || e.isComposing) return;
+    e.preventDefault();
+    $('fm').requestSubmit();
+  };
+  $('fm').onsubmit = e => {
+    e.preventDefault();
+    const a = tidy($('ans').value);
+    if (!battle.done && a) finish(q.check(a));
+  };
+  startTimer();
+}
+/* Type a word you have already answered once, or its plural. The other strong questions are in writing.js */
+const readyToType = (w, r) => r.s > 0;
+function askWordTyped() {
+  const w = WORDS[pickWord(readyToType)],
+    r = state.w[w.i],
+    tag = reviewTag(r.p);
+  if (w.pl && knowsTopic('k0') && Math.random() < 0.25)
+    return askTyped({
+      label: tag + 'Type the plural',
+      big: `viele ___ <small>(${w.de})</small>`,
+      answer: w.pl,
+      check: a => checkTyped(a, w.pl),
+      hint: w.pl.slice(0, 2),
+      explain: pluralText(w),
+      word: w,
+      speak: 'die ' + w.pl
+    });
+  askTyped({
+    label: tag + (w.art ? 'Type it in German, with der, die or das' : 'Type it in German'),
+    big: w.id,
+    answer: w.full,
+    check: a => checkTyped(a, w.de, w.art),
+    hint: w.de.slice(0, 2),
+    explain: `${wordHtml(w)} = ${w.id}`,
+    word: w
+  });
+}
+/* The Wortkaiser stole the articles */
+function askArticle() {
+  const i = pickWord(w => w.art);
+  if (i === undefined) return false;
+  const w = WORDS[i];
+  askTyped({
+    label: `${reviewTag(state.w[i].p)}Type the stolen article for "${w.id}"`,
+    big: `___ ${w.de}`,
+    answer: w.art,
+    check: a => ({ right: a.toLowerCase() == w.art }),
+    explain: `${wordHtml(w)} = ${w.id}`,
+    word: w
+  });
+  return true;
+}
+/* Special: sentences come from the newest area whose lessons are finished */
+function sentenceArea() {
+  let a = questionArea();
+  if (lessonsDone(a) == lessonsTotal(a)) return a;
+  for (a = a == OFFICE ? Math.min(state.top || 0, 8) : a - 1; a >= 0; a--)
+    if (lessonsDone(a) == lessonsTotal(a)) return a;
+  return -1;
+}
+function askSentence() {
+  battle.done = 0;
+  battle.w = null;
+  const chapter = chapterNow(),
+    list = chapter && Math.random() < 0.5 ? chapter.sentences : SENTENCES[Math.max(0, sentenceArea())],
+    [de, id, tip] = list[randomInt(list.length)],
+    end = de.slice(-1),
+    tk = de.slice(0, -1).split(' '),
+    got = [];
+  let mix = shuffle(tk);
+  if (mix.join() == tk.join()) mix.reverse();
+  battle.ok = de;
+  const finish = (right, note) => {
+    for (const b of panelBox.querySelectorAll('#ln button,#bk button,#ck')) b.disabled = true;
+    result({ right, note, explain: `${de}<br>${tip}`, speak: de });
+  };
+  battle.miss = note => finish(false, note);
+  showPanel(
+    `${heading('Build the sentence')}<p class="de">${id}</p><div class="row line" id="ln"></div><div class="row" id="bk"></div><div class="row" style="margin-top:10px"><button class="go" id="ck" disabled>Attack</button></div><div id="fb"></div>${toolButtons()}`,
+    {
+      ...toolEvents(),
+      '#ck': () => !battle.done && finish(got.map(i => mix[i]).join(' ') == tk.join(' '))
+    }
+  );
+  const draw = () => {
+    $('ln').innerHTML =
+      got.map(i => `<button data-g="${i}">${mix[i]}</button>`).join('') +
+      (got.length == mix.length ? `<b>${end}</b>` : '');
+    $('bk').innerHTML = mix
+      .map((t, i) => (got.includes(i) ? '' : `<button data-b="${i}">${t}</button>`))
+      .join('');
+    $('ck').disabled = got.length < mix.length;
+    const move = (attribute, action) => {
+      for (const b of panelBox.querySelectorAll(`[data-${attribute}]`))
+        b.onclick = () => {
+          if (battle.done) return;
+          action(+b.dataset[attribute]);
+          draw();
+        };
+    };
+    move('g', i => got.splice(got.indexOf(i), 1));
+    move('b', i => got.push(i));
+  };
+  draw();
+  startTimer();
+}

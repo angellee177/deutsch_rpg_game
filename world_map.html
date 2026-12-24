@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wortheld world map</title>
+<meta name="claude:search" content="World map of the Wortheld German learning RPG. Players choose a place on the A1 to B2 journey island or one of six cities, Hamburg, Köln, Berlin, München, Wien and Zürich, and travel there in the game. Illustrated map page, level select, travel map.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@800&family=Alegreya+Sans:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--plum:#2c1338;--plum2:#47235a;--paper:#fbf7ff;--sun:#ffd03b;--sea:#8fd0ea}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sea);color:var(--plum);font:500 17px/1.4 "Alegreya Sans","Segoe UI",sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+h1,h2{font-family:"Grenze Gotisch",Georgia,serif;font-weight:800;line-height:1;margin:0}
+button,a.b{font:inherit;font-weight:700;color:inherit;min-height:44px;border:2px solid var(--plum);background:#fff;border-radius:8px;padding:6px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+:focus-visible{outline:3px solid #e0409a;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--plum);color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+header h1{font-size:34px;white-space:nowrap}header .b{white-space:nowrap}header .b,header button{background:var(--plum2);border-color:#8d68a3;color:#fff}
+</style>
+<header><h1>World map</h1><a class="b" id="back" href="index.html">Back to the game</a></header>
+<style>
+main{overflow-y:auto;padding:14px 16px 20px}
+.maps{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;max-width:1180px;margin:auto;align-items:start}
+figure{margin:0}figcaption{font-size:16px;font-weight:700;margin-bottom:6px}
+.m{position:relative}.m svg{display:block;width:100%;height:auto}#real svg{border-radius:14px}
+.m button{position:absolute;transform:translate(-50%,-50%);min-height:44px;min-width:44px;padding:0;background:none;border:0;flex-direction:column;justify-content:center;gap:2px;line-height:1.1;font-size:14px}
+.m button i{width:20px;height:20px;border-radius:50%;background:var(--sun);border:3px solid var(--plum)}
+.m button span{background:var(--paper);border:2px solid var(--plum);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.m button.lock i{background:#b9b0c2}.m button.lock span{background:#e4deea;color:#5b4d66;border-color:#8a7c96}
+.m button.done i{background:#3fae62}.m button.here i{background:#e63a5c}.m button[aria-pressed=true] span{background:var(--plum);color:#fff}
+@media(max-width:720px){.maps{grid-template-columns:minmax(0,1fr)}.m button{font-size:13px}}
+@media(max-width:430px){#isle button span{padding:0 4px;font-size:13px;white-space:normal;max-width:98px}}
+</style>
+<main><div class="maps">
+<figure><figcaption>Your journey from A1 to B2</figcaption><div class="m" id="isle"><svg viewBox="0 0 600 480" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ad77a"/><stop offset="1" stop-color="#6cb95a"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a78"/><stop offset="1" stop-color="#3c2647"/></linearGradient></defs>
+<path d="M40 330C10 280 40 220 95 205C110 140 160 85 240 80C300 35 390 40 440 85C520 80 570 130 550 190C590 240 585 330 535 370C520 430 440 465 370 455C300 480 200 470 160 440C100 440 60 390 40 330Z" fill="#6fbcdc"/>
+<path d="M52 326C28 284 52 232 104 218C118 156 166 100 244 94C304 52 384 56 432 100C504 96 552 138 534 192C570 242 566 320 522 358C506 414 436 448 368 438C300 462 206 454 168 426C112 424 72 380 52 326Z" fill="#f3dba2"/>
+<path d="M66 322C46 286 66 246 114 232C128 170 172 114 248 108C306 70 378 72 424 114C492 112 534 146 518 196C552 244 548 312 508 346C492 398 432 432 366 422C300 446 212 438 176 410C124 408 84 372 66 322Z" fill="url(#g1)"/>
+<g id="trees"></g><path d="M8 446C10 412 44 400 84 404C126 404 152 424 146 448C142 474 104 478 70 476C34 478 6 470 8 446Z" fill="#6fbcdc"/><path d="M20 446C22 420 50 412 84 414C118 414 140 428 136 447C132 466 102 470 72 468C42 469 18 464 20 446Z" fill="#f3dba2"/><path d="M30 445C32 426 56 420 84 421C112 421 130 431 126 446C122 460 100 463 74 461C48 462 28 458 30 445Z" fill="#2f8f4a"/><g fill="#7a4a26"><rect x="45" y="426" width="4" height="22"/><rect x="106" y="424" width="4" height="22"/><rect x="66" y="420" width="4" height="16"/></g><g fill="#1f6b3a"><circle cx="47" cy="424" r="10"/><circle cx="108" cy="422" r="10"/><circle cx="68" cy="417" r="9"/><circle cx="90" cy="430" r="8"/></g><g fill="#4fb060"><circle cx="44" cy="421" r="5"/><circle cx="105" cy="419" r="5"/><circle cx="65" cy="414" r="4"/></g>
+<path d="M262 250L296 196L318 226L336 204L366 262Z" fill="#8d86a3"/><path d="M296 196L318 226L304 262H262Z" fill="#a9a2bd"/><path d="M296 196L284 216L294 212L302 220L308 212Z" fill="#fff"/><path d="M336 204L328 216L336 214L344 218Z" fill="#fff"/>
+<path d="M300 392L330 336H356L398 392Z" fill="url(#g2)"/><path d="M330 336H356L350 346L342 341L336 347Z" fill="#ff8a3a"/><path d="M340 341C336 356 344 366 338 384L350 386C352 368 346 356 350 343Z" fill="#ef5a2a"/><circle cx="338" cy="322" r="8" fill="#d8cfe0"/><circle cx="350" cy="310" r="11" fill="#e8e1ee"/>
+<g fill="#6f6590"><path d="M286 88V58H294V50H302V58H322V50H330V58H338V88Z"/><path d="M280 56L290 34L300 56ZM324 56L334 34L344 56Z" fill="#c23b4e"/><rect x="306" y="70" width="12" height="18" fill="#2c1338"/></g>
+<g><path d="M462 108H506L498 122H470Z" fill="#7a4a26"/><path d="M484 106V74L508 102Z" fill="#fff"/><path d="M480 106V80L462 102Z" fill="#e6e0ee"/></g>
+<g><rect x="372" y="184" width="16" height="30" fill="#e9b9cf"/><rect x="390" y="174" width="18" height="40" fill="#b48be8"/><rect x="410" y="190" width="16" height="24" fill="#f0c26a"/><path d="M370 184L380 172L390 184ZM388 174L399 160L410 174ZM408 190L418 178L428 190Z" fill="#7a3b4c"/></g>
+<g><rect x="160" y="346" width="60" height="22" fill="#f4eee6"/><path d="M154 346L190 326L226 346Z" fill="#a5662f"/><g fill="#8f7a66"><rect x="166" y="348" width="5" height="20"/><rect x="180" y="348" width="5" height="20"/><rect x="194" y="348" width="5" height="20"/><rect x="208" y="348" width="5" height="20"/></g></g>
+<g><path d="M452 316a16 16 0 0 1 14-26a20 20 0 0 1 36-6a18 18 0 0 1 32 12a14 14 0 0 1 0 22Z" fill="#fff"/><path d="M476 290V266H482V256L488 246L494 256V266H506V290Z" fill="#f0b93a"/><path d="M473 266L479 254L485 266ZM500 266L506 254L512 266Z" fill="#b57a1c"/></g>
+<g><path d="M50 292L62 280L74 292V306H50Z" fill="#fff6e4"/><path d="M46 293L62 276L78 293Z" fill="#3f6fc0"/><path d="M78 296L88 286L98 296V306H78Z" fill="#fff6e4"/><path d="M75 297L88 283L101 297Z" fill="#8a5fd0"/></g>
+<g><path d="M128 226L142 212L156 226V238H128Z" fill="#fff6e4"/><path d="M124 227L142 208L160 227Z" fill="#cf4440"/></g>
+<g><rect x="390" y="284" width="28" height="32" fill="#5b6b8c"/><rect x="390" y="284" width="9" height="32" fill="#7d8db0"/><g fill="#ffe08a"><rect x="394" y="289" width="5" height="5"/><rect x="402" y="289" width="5" height="5"/><rect x="410" y="289" width="5" height="5"/><rect x="394" y="298" width="5" height="5"/><rect x="410" y="298" width="5" height="5"/></g><rect x="401" y="304" width="7" height="12" fill="#2c1338"/></g><path id="road" fill="none" stroke="#fff6dc" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round"/></svg></div></figure>
+<figure><figcaption>Cities you can visit by train</figcaption><div class="m" id="real"><svg viewBox="0 0 400 500" aria-hidden="true"><g id="nb"></g><g id="geo" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"></g><g id="riv" fill="none" stroke="#6fbcdc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></g><g id="rail" stroke="#2c1338" stroke-width="2.5" stroke-dasharray="6 5" fill="none"></g><g id="cn" font-family="Alegreya Sans,sans-serif" font-weight="700" font-size="15" fill="#4a5a3a" text-anchor="middle"></g></svg></div></figure>
+</div></main>
+<style>
+#card{background:var(--paper);border-top:5px solid var(--sun);padding:12px 16px max(12px,env(safe-area-inset-bottom))}
+#card>div{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+#card h2{font-size:30px}#card p{margin:4px 0 0}.tag{font:800 14px/1 "Alegreya Sans",sans-serif;background:var(--sun);border-radius:4px;padding:3px 7px;vertical-align:middle}
+#go{background:var(--sun);font-size:18px;padding:8px 20px}#go:disabled{opacity:.5;cursor:default}
+</style>
+<section id="card" aria-live="polite"><div><div><h2><span id="cn1"></span> <span class="tag" id="cl"></span></h2><p id="ct"></p></div><button id="go"></button></div></section>
+<script src="world_data.js"></script>
+<script>
+{
+let W=window.WORLD,C=[],J=[];const $=i=>document.getElementById(i),inGame=window.parent!==window;
+const px=(lon,lat)=>[(lon-5.4)*32.6+4,(55.3-lat)*50+8],pts=s=>s.trim().split(' ').map(p=>px(...p.split(',').map(Number)).map(v=>v.toFixed(1)).join(',')).join(' ');
+/* Simplified outlines, longitude,latitude */
+const DE='8.4,55 8.65,54.9 9.45,54.8 10,54.7 10.1,54.45 11.1,54.4 10.8,54 11.5,54 12.3,54.3 13,54.45 13.6,54.6 13.7,54.2 14.2,53.9 14.4,53.2 14.2,52.85 14.65,52.55 14.6,52.1 14.75,51.6 15,51.2 14.8,50.85 14.3,51 13.5,50.7 12.9,50.4 12.2,50.25 12.4,49.95 12.5,49.7 12.8,49.35 13.4,49 13.8,48.75 13.5,48.55 13,48.25 12.75,48.1 13,47.7 13,47.5 12.7,47.7 12.2,47.65 11.6,47.55 11.1,47.4 10.5,47.5 10.2,47.35 9.9,47.55 9.6,47.55 9,47.7 8.5,47.7 8.2,47.6 7.6,47.6 7.6,48.1 7.8,48.55 8.2,49 7.5,49.1 6.7,49.2 6.4,49.5 6.5,49.8 6.1,50.1 6.3,50.5 6,50.8 6.1,51.2 6.2,51.5 6,51.85 6.7,51.9 7.05,52.3 6.7,52.55 7.05,52.65 7.2,53.25 7.1,53.65 8,53.7 8.3,53.5 8.6,53.9 9,53.9 8.85,54.3 8.6,54.4 8.9,54.7',
+AT='9.6,47.55 9.9,47.55 10.2,47.35 10.5,47.5 11.1,47.4 11.6,47.55 12.2,47.65 12.7,47.7 13,47.5 13,47.7 12.75,48.1 13,48.25 13.5,48.55 13.8,48.75 14.7,48.6 15,49 15.8,48.85 16.9,48.7 17.1,48.1 16.5,47.7 16.5,47.3 16.1,46.85 15.6,46.7 14.6,46.4 13.7,46.5 12.4,46.7 12.1,47 11.2,46.95 10.5,46.85 9.6,47.05',
+CH='9.6,47.55 9,47.7 8.5,47.7 8.2,47.6 7.6,47.6 7,47.35 6.4,46.75 6,46.15 6.8,46.4 7.05,45.9 7.9,45.95 8.4,46.3 8.9,45.85 9.3,46.4 10.1,46.25 10.5,46.55 10.5,46.85 9.6,47.05';
+$('nb').innerHTML=`<polygon points="${pts('5.2,53.3 7.1,53.6 8.5,53.7 8.7,54.4 8.2,55.5 9.9,55.5 9.9,54.8 11,54.1 13,54.35 14.2,53.9 16,54.3 17.8,54.8 17.8,45 5.2,45')}" fill="#dbe5c6"/>`;
+$('geo').innerHTML=[[DE,'#a8dc8c'],[AT,'#f3c98c'],[CH,'#e9b9cf']].map(([s,c])=>`<polygon points="${pts(s)}" fill="${c}"/>`).join('');
+$('riv').innerHTML=['9.4,47.6 8.2,47.6 7.6,47.7 7.8,48.5 8.4,49.2 8.3,50 7.6,50.4 6.96,50.94 6.4,51.7','14.2,51 13.7,51.1 12.6,51.9 11.7,52.4 10.8,53.3 10,53.55 9,53.85','8.6,48 10,48.4 11.8,48.8 13.4,48.6 14.8,48.25 16.4,48.25 17.1,48.15'].map(s=>`<polyline points="${pts(s)}"/>`).join('');
+$('cn').innerHTML=[['Deutschland',10.3,51.4],['Österreich',14.3,47.35],['Schweiz',7.9,46.65]].map(([t,a,b])=>{const[x,y]=px(a,b);return`<text x="${x}" y="${y}">${t}</text>`}).join('');
+const at=id=>C.find(c=>c.id==id);
+/* The places come from world_data.js. Inside the game, the game sends them, so this page works even if the file does not load here. */
+function build(){C=W?W.cities:[];J=W?[W.town,...W.journey,...(W.jungle?[W.jungle]:[]),...(W.office?[W.office]:[])]:[];if(W)$('road').setAttribute('d','M'+[W.town,...W.journey].map(p=>p.x+' '+p.y).join('L'));
+$('rail').innerHTML=[['hamburg','berlin'],['hamburg','koeln'],['koeln','zuerich'],['berlin','muenchen'],['muenchen','wien'],['zuerich','muenchen']].filter(r=>r.every(at)).map(r=>`<polyline points="${r.map(i=>px(at(i).lon,at(i).lat).join(',')).join(' ')}"/>`).join('')}
+build();
+$('trees').innerHTML=[[176,120],[196,108],[222,116],[238,132],[168,138],[248,112],[232,150],[122,350],[142,366],[430,300],[446,286],[250,370],[262,386],[400,130],[384,118]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="#2f7a4a"/><circle cx="${x-3}" cy="${y-4}" r="8" fill="#4fa45f"/>`).join('');
+/* What the player has reached. The game sends it; opened on its own, this page reads the save in this browser. */
+let St={here:'',open:['markt','dorf'],done:[],stamps:[],coins:null,lock:{}},sel='';
+if(!inGame&&W)try{const d=JSON.parse(localStorage.getItem('wortheld2'));if(d){const top=Math.max(d.top||0,d.a<9?d.a:0,(d.b||[]).lastIndexOf(1)+1),ids=W.journey.map(p=>p.id);St={here:d.at?d.at:d.a<9?ids[d.a]:d.a==9?'markt':(C[d.a-11]||{}).id||'',open:['markt',...ids.slice(0,top+1)],done:ids.filter((_,i)=>(d.b||[])[i]),stamps:C.filter(c=>((d.ct||{})[c.id]||[]).length>=3).map(c=>c.id),coins:+d.gold||0,lock:{}}}}catch(e){}
+const city=id=>C.some(c=>c.id==id),open=id=>!St.lock[id]&&(id=='dschungel'||id=='buero'||id=='markt'||city(id)||St.open.includes(id));
+function pins(){const b=(p,x,y)=>`<button data-id="${p.id}" style="left:${x}%;top:${y}%" class="${open(p.id)?'':'lock'} ${St.done.includes(p.id)||St.stamps.includes(p.id)?'done':''} ${St.here==p.id?'here':''}" aria-pressed="${sel==p.id}"><i></i><span lang="de">${p.n}</span></button>`;
+for(const[i,h]of[['isle',J.map(p=>b(p,p.x/6,p.y/4.8)).join('')],['real',C.map(p=>{const[x,y]=px(p.lon,p.lat);return b(p,x/4,y/5)}).join('')]]){for(const o of $(i).querySelectorAll('button'))o.remove();$(i).insertAdjacentHTML('beforeend',h)}
+for(const o of document.querySelectorAll('.m button'))o.onclick=()=>{sel=o.dataset.id;pins();document.querySelector(`[data-id="${sel}"]`).focus({preventScroll:true})};card()}
+function card(){const p=[...J,...C].find(p=>p.id==sel),g=$('go');if(!p){$('cn1').textContent=W?'Where do you want to go?':inGame?'Loading the map...':'The map could not be loaded';$('cl').hidden=true;$('ct').textContent=W?'Choose a place on the map. Red shows where you are, green shows what you have finished.':inGame?'':'The file world_data.js is missing. It must be in the same folder as this page. You can also open the map from the game.';g.hidden=true;return}
+$('cl').hidden=false;g.hidden=false;$('cn1').textContent=p.n;$('cl').textContent=p.lv;const c=city(p.id),here=St.here==p.id;
+$('ct').textContent=St.lock[p.id]?'Locked. '+St.lock[p.id]:c?`${p.see}. Talk to 3 local people to earn the city stamp. ${St.stamps.includes(p.id)?'You have this stamp.':''} A ticket costs ${p.price} coins, or half if you ask for it correctly.`:open(p.id)?p.en+(St.done.includes(p.id)?'. Boss defeated.':'.'):'Locked. Beat the boss of the area before it to open the road.';
+g.disabled=!open(p.id)||here;g.textContent=here?'You are here':!open(p.id)?'Locked':c?'Travel by train':'Go there'}
+$('go').onclick=()=>{if(inGame)parent.postMessage({wh:'go',id:sel},'*');else location.href='index.html#go-'+sel};
+if(inGame){$('back').onclick=e=>{e.preventDefault();parent.postMessage({wh:'close'},'*')};addEventListener('message',e=>{if(e.source!==parent||e.data?.wh!='state')return;if(e.data.world&&!W){W=e.data.world;build()}St={...St,...e.data.st};pins()});addEventListener('keydown',e=>{if(e.key=='Escape')parent.postMessage({wh:'close'},'*')})}
+pins();if(inGame)parent.postMessage({wh:'ready'},'*');
+}
+</script>
+</body>
+</html>

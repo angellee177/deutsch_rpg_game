@@ -1,0 +1,48 @@
+.chapter {
+  display: inline-block;
+  font-size: 16px;
+}
+.tell {
+  font-style: italic;
+  font-weight: 500;
+}
+.opts.one {
+  grid-template-columns: minmax(0, 1fr);
+}
+.opts.one button {
+  padding: 8px 14px;
+}
+.opts.one small {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+}
+.paper {
+  background: #fff6dc;
+  border: 2px solid #b08d4c;
+  border-radius: 4px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  font-size: 19px;
+}
+.paper p:last-child {
+  margin-bottom: 0;
+}
+.paper .who {
+  font-size: 16px;
+}
+.paper summary {
+  cursor: pointer;
+}
+.scenes > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #cdb6dc;
+  padding: 8px 0;
+  line-height: 1.25;
+}
+.paper ~ #fb:not(:empty) {
+  margin-bottom: 10px;
+}

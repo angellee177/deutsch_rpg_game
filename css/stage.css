@@ -1,0 +1,107 @@
+#stage {
+  grid-row: 2;
+  position: relative;
+  overflow: hidden;
+  background: #17351f;
+}
+#cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  touch-action: manipulation;
+}
+#ttl {
+  position: absolute;
+  inset: 7% 16px auto;
+  text-align: center;
+  color: #fff;
+  pointer-events: none;
+}
+#ttl h1 {
+  font-size: clamp(60px, 15vw, 124px);
+  line-height: 0.85;
+  text-shadow:
+    0 4px 0 var(--plum),
+    0 0 0 var(--plum),
+    3px 3px 0 var(--plum),
+    -3px 3px 0 var(--plum),
+    3px -2px 0 var(--plum),
+    -3px -2px 0 var(--plum);
+}
+#ttl p {
+  display: inline-block;
+  margin: 14px 0 0;
+  background: var(--plum);
+  padding: 4px 14px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+#lbs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+#lbs span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: var(--plum);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.2;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+#foe {
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  width: min(250px, 60vw);
+  background: var(--paper);
+  border: 2px solid var(--plum);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-weight: 800;
+}
+#foe .bar {
+  width: 100%;
+  background: var(--soft);
+}
+#pop {
+  position: absolute;
+  font:
+    800 44px/1 'Grenze Gotisch',
+    serif;
+  color: #fff;
+  text-shadow:
+    2px 2px 0 var(--plum),
+    -2px -2px 0 var(--plum),
+    2px -2px 0 var(--plum),
+    -2px 2px 0 var(--plum);
+  opacity: 0;
+  pointer-events: none;
+}
+#pop.on {
+  animation: pop 0.9s ease-out;
+}
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  20% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-36px);
+  }
+}

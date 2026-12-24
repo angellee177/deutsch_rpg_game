@@ -1,0 +1,97 @@
+:root {
+  color-scheme: light;
+  --plum: #2c1338;
+  --plum2: #47235a;
+  --paper: #fbf7ff;
+  --ink: #2c1338;
+  --soft: #e9dcf3;
+  --sun: #ffd03b;
+  --der: #1557c0;
+  --die: #c81e3e;
+  --das: #14743a;
+  --no: #c81e3e;
+  --ok: #14743a;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--plum);
+  color: var(--ink);
+  font:
+    500 17px/1.4 'Alegreya Sans',
+    'Segoe UI',
+    sans-serif;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+h1,
+h2 {
+  font-family: 'Grenze Gotisch', Georgia, serif;
+  font-weight: 800;
+  line-height: 1;
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  min-height: 44px;
+  border: 2px solid var(--plum);
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+@media (hover: hover) {
+  button:hover {
+    background: var(--soft);
+  }
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button.go {
+  background: var(--sun);
+}
+@media (hover: hover) {
+  button.go:hover {
+    background: #ffdf78;
+  }
+}
+:focus-visible {
+  outline: 3px solid #e0409a;
+  outline-offset: 2px;
+}
+[hidden] {
+  display: none !important;
+}
+.der {
+  color: var(--der);
+}
+.die {
+  color: var(--die);
+}
+.das {
+  color: var(--das);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wortheld main menu</title>
+<meta name="claude:search" content="Main menu of the Wortheld German learning RPG. Players start a new game, continue saved progress, read the credits or exit. Pixel art title screen with a hero facing a dragon at dusk, start screen, home screen.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@800&family=Alegreya+Sans:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--plum:#2c1338;--paper:#fbf7ff;--sun:#ffd03b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#5a3f86;color:var(--plum);font:500 17px/1.4 "Alegreya Sans","Segoe UI",sans-serif;overflow:hidden}
+h1,h2{font-family:"Grenze Gotisch",Georgia,serif;font-weight:800;line-height:1;margin:0}
+button{font:inherit;font-weight:800;color:inherit;min-height:44px;border:3px solid var(--plum);background:var(--paper);border-radius:8px;padding:8px 16px;cursor:pointer}
+button:hover{background:#e9dcf3}button.go{background:var(--sun)}button.go:hover{background:#ffdf78}
+:focus-visible{outline:4px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#cv{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}
+main{position:relative;height:100%;overflow-y:auto;display:grid;align-content:safe center;justify-items:center;gap:22px;padding:18px 16px;text-align:center}
+h1{color:#fff;font-size:clamp(66px,17vw,136px);line-height:.85;text-shadow:0 5px 0 var(--plum),4px 4px 0 var(--plum),-4px 4px 0 var(--plum),4px -3px 0 var(--plum),-4px -3px 0 var(--plum)}
+.sub{display:inline-block;margin:14px 0 0;background:var(--plum);color:#fff;font-weight:700;padding:4px 14px;border-radius:6px}
+nav{display:grid;gap:10px;width:min(320px,100%)}
+nav button{font-size:22px;min-height:54px;line-height:1.15}
+nav small{display:block;font-size:15px;font-weight:700}
+#set{justify-self:center;font-size:16px;min-height:44px;background:var(--plum);color:#fff;border-color:#8d68a3}
+#st{margin:0;background:var(--plum);color:#fff;border-radius:6px;padding:4px 12px;font-size:15px;max-width:44ch}
+.box{background:var(--paper);border:3px solid var(--plum);border-radius:12px;padding:20px;width:min(520px,100%);text-align:left}
+.box h2{font-size:36px;margin-bottom:10px}.box p{margin:0 0 10px}.box dl{margin:0 0 12px}.box dt{font-weight:800;margin-top:10px}.box dd{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+@media(orientation:landscape) and (max-height:540px){main{grid-template-columns:1fr minmax(240px,320px);align-items:center;gap:8px 20px;align-content:center}h1{font-size:clamp(56px,13vw,96px)}nav{gap:6px}nav button{min-height:44px;font-size:18px;padding:3px 12px}#st{grid-column:1/-1}main.one{grid-template-columns:1fr}}
+</style>
+<canvas id="cv" aria-hidden="true"></canvas>
+<main id="m">
+<div id="tt"><h1>Wortheld</h1><p class="sub">Learn German from A1 to B2</p></div>
+<nav id="nav" aria-label="Main menu"><button id="co" class="go" hidden>Continue<small id="cs"></small></button><button id="nw">New game</button><button id="cr">Credits</button><button id="ex">Exit</button><button id="set">Settings and backup</button></nav>
+<p id="st" role="status" hidden></p>
+<section class="box" id="ask" hidden><h2>Start a new game?</h2><p>This replaces your current progress: <b id="lose"></b>.</p><p>To keep it, make a backup code first under Settings and backup.</p><div class="row"><button id="yes">Erase and start again</button><button class="go" data-b>Keep my progress</button></div></section>
+<section class="box" id="cred" hidden><h2>Credits</h2><dl><dt>Idea, direction and testing</dt><dd>angellee177</dd><dt>Code, pixel art and German content</dt><dd>Made with Claude by Anthropic</dd><dt>Fonts</dt><dd>Grenze Gotisch by Omnibus-Type and Alegreya Sans by Huerta Tipográfica, both under the SIL Open Font License</dd><dt>Voices</dt><dd>The German voice of your own device</dd><dt>Thank you</dt><dd>To every friend who tests the game and reports a problem</dd></dl><p>Wortheld is an independent learning project. It is not connected to the Goethe-Institut or to any company or place shown in the game.</p><button class="go" data-b>Back</button></section>
+<section class="box" id="bye" hidden><h2>Auf Wiedersehen!</h2><p id="byt"></p><p>You can close this tab or window now.</p><button class="go" data-b>Back to the menu</button></section>
+</main>
+<script src="world_data.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),inGame=window.parent!==window,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const tell=wh=>parent.postMessage({wh},'*');
+const img=s=>{const i=new Image;i.src=s;return i},DRAGON=img('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAXCAYAAAAYyi9XAAACC0lEQVR4AazUvWpUQRQH8Mk+gYJYWBsEEfx4ALFSfAixsrLQSnwLtUhlqe8gikVIkTIfEAIhaVKkCYGkSb3Jb+Bczs7ee5MlWfhnzpzz/5i7czeTkj4P7zybQmrdqOQF2WQm0GD/dLO0JP1FwYNXq5sJPDjbWlq++7wgTi8/RCFQjyHzLqVTHrx4xsw6E6iBgKgmipDXTz+XMQSPhpYHL3XGXKAhIgFEiP4YgkcDPPr4EyfrGwwJ+rhtb0grqz6hohXl/cqPnwX+bX/P7VrrmUFtDPyJjBq49vjJlW/m8qvzAatSxmZEwmSoa6BCw0Dd4uOnD90L087i7nDamT1P3mroAm0MENS3AV48s9dMoAECohr2jrYsHdxZbHKtl7k8eOlnzAUaIhKoD09WSzbyFepDrnFw9Wl5qFt0ge+O77Wzem+a//e/FU+zsvq+W3NthoObD2EP2XuiAb/un5Q80AMGfsjqvOY6ZrjqDJ68o1cDX+7ulAfrv5fiK0EKgpXRxt+3ZQw4uIHw4MlbhlkNjP8MVgMkw5uABy+efGKdRKEZcFpwN9G77kpDC61GVn3CduCFaHuL7oc8egO9EE66aEjwaXnEPq9zgR4bkPLX8vXLI61e5FloeEArmAtE8MMNob0Tw4s3f0ofzAAXaHmoW/QGIsUdxOq0Y+jT6LUYDHQHTm1tRUN73Ks0FwAAAP//yyjWcAAAAAZJREFUAwD6EkwcCNa29QAAAABJRU5ErkJggg==');let hero=img('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAQCAYAAAAmlE46AAAA9UlEQVR4AZSSwQoBURSGD8rGxkNY2IglO95DYe0FrNh6ARsblPcgRbJSUhbKI5CysWG+0TndGXcK9bnnnvN/d6bbpCX2K+QrLx+xmEREhHn9KT6YubKJDBDcoVszI6M9E7Xx65oolgd9cWkus3K+7VN6sFdE0ECpMdQysnrFSCJhYyKvweu4T8M5LHosX5ioN1adFsUHpmaoQ5FGrjUVoOmDGZBlHooU2/aJxdh3ugLWCAo3Y2LQl8eszRJSmYwEwk3w586C7eeT42L02u+XjfggTIYstT1RG7XrUSCzGgtQA2HNUJvI5h++xN1hLcDpQA3xQ98AAAD//+jBMmcAAAAGSURBVAMA6ECBcz6nBvUAAAAASUVORK5CYII=');
+/* Saved progress. The game sends it; opened on its own, this page reads the save in this browser. */
+let St={has:false,text:'',note:''};
+if(!inGame)try{const d=JSON.parse(localStorage.getItem('wortheld2')||localStorage.getItem('wortheld1'));if(d&&d.w){const J=(window.WORLD?.journey||[]),top=Math.max(d.top||0,d.a<9?d.a:0,(d.b||[]).lastIndexOf(1)+1);St={has:true,text:`Level ${+d.lv||1}${J[top]?', '+J[top].n:''}`,note:'Saved in this browser.'}}}catch(e){}
+function draw(){$('co').hidden=!St.has;$('cs').textContent=St.text;$('lose').textContent=St.text;$('nw').classList.toggle('go',!St.has);$('st').hidden=!St.note||view!='nav';$('st').textContent=St.note}
+let view='nav';const show=(v,f)=>{view=v;for(const i of['nav','ask','cred','bye'])$(i).hidden=i!=v;$('tt').hidden=v=='cred';$('m').classList.toggle('one',v!='nav');draw();$('m').scrollTop=0;(f?$(f):$(v).querySelector('button:not([hidden])'))?.focus({preventScroll:true})};
+const go=(wh,hash)=>inGame?tell(wh):location.href='index.html#'+hash;
+$('co').onclick=()=>go('continue','continue');$('nw').onclick=()=>St.has?show('ask'):go('new','new');$('yes').onclick=()=>go('new','new');
+$('cr').onclick=()=>show('cred');$('set').onclick=()=>go('settings','backup');
+$('ex').onclick=()=>{if(inGame)tell('exit');$('byt').textContent=St.has?'Your progress is saved: '+St.text+'.':'You have no saved progress yet.';show('bye');if(!inGame)window.close()};
+for(const b of document.querySelectorAll('[data-b]'))b.onclick=()=>show('nav');
+addEventListener('keydown',e=>{if(e.key=='Escape'&&view!='nav')return show('nav');if(!/^Arrow(Up|Down)$/.test(e.key))return;const l=[...$(view).querySelectorAll('button')].filter(b=>!b.hidden),i=l.indexOf(document.activeElement);e.preventDefault();l[(i+(e.key=='ArrowDown'?1:-1)+l.length)%l.length].focus()});
+if(inGame){addEventListener('message',e=>{if(e.source!==parent||e.data?.wh!='menu')return;St={...St,...e.data.st};if(/^data:image\/png/.test(St.hero||''))hero=img(St.hero);if(view=='bye'&&St.has)$('byt').textContent='Your progress is saved: '+St.text+'.';draw();if(view=='nav'&&!$('nav').contains(document.activeElement))$(St.has?'co':'nw').focus({preventScroll:true})})}
+/* Pixel scene at dusk */
+const cv=$('cv'),g=cv.getContext('2d');let w,h,Z;
+const size=()=>{Z=Math.max(2,Math.round(Math.min(innerWidth/190,innerHeight/150)));w=cv.width=Math.ceil(innerWidth/Z);h=cv.height=Math.ceil(innerHeight/Z);g.imageSmoothingEnabled=false};
+const F=(c,x,y,a,b)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(a),Math.round(b))},disc=(x,y,r,c)=>{for(let j=-r;j<=r;j++){const q=Math.round(Math.sqrt(r*r-j*j));F(c,x-q,y+j,q*2,1)}};
+function scene(t){const y0=Math.round(h*.8),G=g.createLinearGradient(0,0,0,y0);G.addColorStop(0,'#33235f');G.addColorStop(.55,'#a3568f');G.addColorStop(1,'#ffb37a');g.fillStyle=G;g.fillRect(0,0,w,h);
+for(let i=0;i<34;i++){const x=(i*71+13)%w,y=(i*37+5)%Math.round(h*.42);if(still||Math.sin(t/700+i*2)>-.55)F(i%5?'#d9c4f0':'#fff',x,y,1,1)}
+disc(Math.round(w*.8),Math.round(h*.6),Math.round(h*.11),'#ffd98a');
+for(let k=0;k<4;k++){const x=((k*83+(still?0:t/260)*(1+k%2*.5))%(w+60))-40,y=h*(.2+k*.09);F('#c77fa6',x,y,30,3);F('#c77fa6',x+6,y-3,16,3);F('#e2a0b4',x+6,y-3,16,1)}
+const hill=(c,b,a,f,o)=>{g.fillStyle=c;for(let x=0;x<w;x++){const y=Math.round(y0-b-Math.sin(x/f+o)*a-Math.sin(x/f*2.3+o)*a*.4);g.fillRect(x,y,1,h-y)}};
+hill('#7b4a8c',h*.13,h*.05,34,1);const X=Math.round(w*.5),Y=Math.round(y0-h*.24),c='#3b2358';F(c,X-22,Y,44,h*.3);for(const i of[-30,16]){F(c,X+i,Y-16,14,h*.34);for(let j=0;j<14;j++)F(c,X+i+7-Math.ceil(j/2),Y-30+j,Math.ceil(j/2)*2,1);F('#ffd98a',X+i+5,Y-8,3,5)}for(let i=-18;i<14;i+=8)F(c,X+i,Y-4,4,4);for(const i of[-12,-2,8])F('#ffd98a',X+i,Y+7,3,5);
+hill('#4a2f63',h*.05,h*.025,22,3);for(let i=0;i<w/12;i++){const x=i*12+(i*7)%6;if(Math.abs(x-X)<30)continue;disc(x,Math.round(y0-h*.05-(i*5)%6),6,'#2e2348')}
+F('#3a5a4a',0,y0,w,h-y0);F('#4d7358',0,y0,w,2);for(let i=0;i<46;i++)F('#4d7358',(i*53)%w,y0+4+(i*i*7)%Math.max(1,h-y0),4,1);
+const k=w>230?3:2,b=still?0:Math.round(Math.sin(t/420)*2),dx=Math.round(Math.min(w-28*k-4,w*.78-14*k)),hx=Math.round(Math.max(3,w*.2-7*k)),by=Math.round(h*.96);
+F('rgba(20,8,30,.35)',dx+3*k,by-3,22*k,4);g.drawImage(DRAGON,dx,by-23*k-2+b,28*k,23*k);F('rgba(20,8,30,.35)',hx,by-2,14*k,4);g.drawImage(hero,hx,by-16*k,14*k,16*k);const sx=hx+12*k,sy=by-9*k;for(let i=0;i<9;i++)F('#241030',sx+i*k-1,sy-i*k-1,k+2,k+2);for(let i=1;i<9;i++)F('#e6eefc',sx+i*k,sy-i*k,k,k);F('#ffd03b',sx-k,sy-k,k*2,k*2)}
+size();addEventListener('resize',size);let last=0;const loop=t=>{if(t-last>40){last=t;scene(t)}requestAnimationFrame(loop)};requestAnimationFrame(loop);
+show('nav',St.has?'co':'nw');if(inGame)tell('menu-ready');
+}
+</script>
+</body>
+</html>

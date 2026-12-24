@@ -1,0 +1,16 @@
+{
+  "name": "wortheld",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A pixel art RPG for learning German from A1 to B2",
+  "scripts": {
+    "start": "node tests/server.js",
+    "test": "node --test tests/content.test.js tests/game.test.js tests/battle.test.js tests/story.test.js tests/fishing.test.js tests/speech.test.js tests/typing.test.js tests/chat.test.js tests/houses.test.js tests/chapters.test.js tests/writing.test.js",
+    "test:content": "node --test tests/content.test.js",
+    "format": "prettier --write \"js/**/*.js\" \"css/*.css\" \"tests/*.js\" world_data.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0",
+    "prettier": "^3.0.0"
+  }
+}

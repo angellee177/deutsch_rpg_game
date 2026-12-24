@@ -1,0 +1,85 @@
+/* ---------- State ---------- */
+const fresh = () => ({
+  v: 1,
+  a: 0,
+  x: 2,
+  y: 7,
+  hp: 36,
+  lv: 1,
+  xp: 0,
+  pot: 2,
+  lup: 2,
+  w: {},
+  npc: {},
+  k: Array(9).fill(0),
+  b: Array(9).fill(0),
+  ch: {},
+  g: {},
+  snd: 1,
+  gold: 20,
+  lk: {
+    h: '#c8502a',
+    o: '#2f6fd0',
+    c: 0,
+    s: 'short'
+  },
+  own: [],
+  bf: {},
+  deep: 0,
+  jg: {
+    pl: [],
+    br: 0,
+    ma: 0,
+    vi: 0,
+    dn: 0,
+    an: [],
+    fog: '',
+    t: null
+  },
+  inv: {},
+  an: [],
+  pd: {},
+  ct: {},
+  dy: {
+    d: 0,
+    st: 0
+  },
+  dg: 10,
+  kp: 0,
+  wl: null,
+  xr: {},
+  tm: 0,
+  fi: {},
+  gt: {},
+  tk: [],
+  eq: { w: 'holz', r: 'hemd', t: '' },
+  og: [],
+  sk: {},
+  hs: {},
+  tu: 0,
+  old: 0,
+  seen: [],
+  st: { s: [], h: {}, en: 1, from: 0 }
+});
+let state = fresh(),
+  saved = null,
+  screenMode = 'title',
+  monsters = [],
+  player = {},
+  walkPath = [],
+  goal = null,
+  heldDirection = null,
+  battle = null,
+  lastWordIndex = -1;
+const maxHp = () => 30 + 6 * state.lv + (state.bf?.m ? 30 : 0) + (state.jg?.dn ? 10 : 0) + bonus('hp'),
+  xpNeeded = () => XP_STEPS.base + XP_STEPS.level * state.lv + XP_STEPS.square * state.lv ** 2,
+  lessonsDone = a => CHARACTERS.filter((n, i) => n.a == a && !n.folk && state.npc[i]).length,
+  lessonsTotal = a => CHARACTERS.filter(n => n.a == a && !n.folk).length,
+  bossReady = a => a < 9 && lessonsDone(a) == lessonsTotal(a) && state.k[a] >= 4;
+const useCapability = n => {
+  try {
+    return Promise.resolve(window.claude?.use ? window.claude.use(n) : null).catch(() => null);
+  } catch (e) {
+    return Promise.resolve(null);
+  }
+};
