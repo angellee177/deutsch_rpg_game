@@ -71,8 +71,15 @@ let state = fresh(),
   heldDirection = null,
   battle = null,
   lastWordIndex = -1;
-const maxHp = () => 30 + 6 * state.lv + (state.bf?.m ? 30 : 0) + (state.jg?.dn ? 10 : 0) + bonus('hp'),
-  xpNeeded = () => XP_STEPS.base + XP_STEPS.level * state.lv + XP_STEPS.square * state.lv ** 2,
+const maxHp = () =>
+    30 +
+    (window.XP_LEVELS_DB?.[state.lv]?.hp_bonus || 6 * state.lv) +
+    (state.bf?.m ? 30 : 0) +
+    (state.jg?.dn ? 10 : 0) +
+    bonus('hp'),
+  xpNeeded = () =>
+    window.XP_LEVELS_DB?.[state.lv]?.xp_required ||
+    XP_STEPS.base + XP_STEPS.level * state.lv + XP_STEPS.square * state.lv ** 2,
   lessonsDone = a => CHARACTERS.filter((n, i) => n.a == a && !n.folk && state.npc[i]).length,
   lessonsTotal = a => CHARACTERS.filter(n => n.a == a && !n.folk).length,
   bossReady = a => a < 9 && lessonsDone(a) == lessonsTotal(a) && state.k[a] >= 4;

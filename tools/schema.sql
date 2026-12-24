@@ -158,6 +158,79 @@ CREATE TABLE story (
 );
 
 -- ============================================================
+-- KAPITEL: the 12 Netzwerk Neu A1 chapters
+-- ============================================================
+CREATE TABLE kapitel (
+  id          TEXT PRIMARY KEY,
+  cefr_level  TEXT NOT NULL DEFAULT 'A1',
+  number      INT NOT NULL,
+  title_de    TEXT NOT NULL,
+  title_en    TEXT NOT NULL,
+  wortschatz  TEXT[] NOT NULL DEFAULT '{}',
+  grammatik   TEXT[] NOT NULL DEFAULT '{}',
+  area        INT NOT NULL DEFAULT 0,
+  sort_order  INT NOT NULL
+);
+
+-- ============================================================
+-- KAPITEL_WORDS: Lernwortschatz per chapter
+-- ============================================================
+CREATE TABLE kapitel_words (
+  id          SERIAL PRIMARY KEY,
+  kapitel_id  TEXT NOT NULL REFERENCES kapitel(id),
+  art         TEXT NOT NULL DEFAULT '',
+  de          TEXT NOT NULL,
+  en          TEXT NOT NULL,
+  pl          TEXT NOT NULL DEFAULT '',
+  kind        CHAR(1) NOT NULL DEFAULT 'n',
+  difficulty  INT NOT NULL DEFAULT 1,
+  example_de  TEXT NOT NULL DEFAULT '',
+  example_en  TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX idx_kw_kapitel ON kapitel_words(kapitel_id);
+
+-- ============================================================
+-- KAPITEL_EXERCISES: Netzwerk-style exercises per chapter
+-- ============================================================
+CREATE TABLE kapitel_exercises (
+  id              SERIAL PRIMARY KEY,
+  kapitel_id      TEXT NOT NULL REFERENCES kapitel(id),
+  exercise_type   TEXT NOT NULL,
+  prompt_de       TEXT NOT NULL,
+  prompt_en       TEXT NOT NULL DEFAULT '',
+  correct_answer  TEXT NOT NULL,
+  wrong_answers   JSONB NOT NULL DEFAULT '[]',
+  hint            TEXT NOT NULL DEFAULT '',
+  explanation     TEXT NOT NULL DEFAULT '',
+  difficulty      INT NOT NULL DEFAULT 1,
+  attack_type     TEXT NOT NULL DEFAULT 'quick'
+);
+CREATE INDEX idx_ke_kapitel ON kapitel_exercises(kapitel_id);
+CREATE INDEX idx_ke_attack ON kapitel_exercises(attack_type);
+
+-- ============================================================
+-- KAPITEL_SENTENCES: sentences for Special attack (word ordering)
+-- ============================================================
+CREATE TABLE kapitel_sentences (
+  id          SERIAL PRIMARY KEY,
+  kapitel_id  TEXT NOT NULL REFERENCES kapitel(id),
+  de          TEXT NOT NULL,
+  en          TEXT NOT NULL,
+  tip         TEXT NOT NULL DEFAULT '',
+  difficulty  INT NOT NULL DEFAULT 1
+);
+CREATE INDEX idx_ks_kapitel ON kapitel_sentences(kapitel_id);
+
+-- ============================================================
+-- XP_LEVELS: progressive XP requirements per level
+-- ============================================================
+CREATE TABLE xp_levels (
+  level        INT PRIMARY KEY,
+  xp_required  INT NOT NULL,
+  hp_bonus     INT NOT NULL DEFAULT 0
+);
+
+-- ============================================================
 -- Enable anonymous read access (no RLS)
 -- ============================================================
 ALTER TABLE words ENABLE ROW LEVEL SECURITY;
@@ -175,6 +248,17 @@ ALTER TABLE verb_prepositions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE npc_dialogues ENABLE ROW LEVEL SECURITY;
 ALTER TABLE story ENABLE ROW LEVEL SECURITY;
 
+ALTER TABLE kapitel ENABLE ROW LEVEL SECURITY;
+ALTER TABLE kapitel_words ENABLE ROW LEVEL SECURITY;
+ALTER TABLE kapitel_exercises ENABLE ROW LEVEL SECURITY;
+ALTER TABLE kapitel_sentences ENABLE ROW LEVEL SECURITY;
+ALTER TABLE xp_levels ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Public read" ON kapitel FOR SELECT USING (true);
+CREATE POLICY "Public read" ON kapitel_words FOR SELECT USING (true);
+CREATE POLICY "Public read" ON kapitel_exercises FOR SELECT USING (true);
+CREATE POLICY "Public read" ON kapitel_sentences FOR SELECT USING (true);
+CREATE POLICY "Public read" ON xp_levels FOR SELECT USING (true);
 CREATE POLICY "Public read" ON words FOR SELECT USING (true);
 CREATE POLICY "Public read" ON sentences FOR SELECT USING (true);
 CREATE POLICY "Public read" ON grammar_topics FOR SELECT USING (true);
