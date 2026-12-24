@@ -76,6 +76,24 @@ const maxHp = () => 30 + 6 * state.lv + (state.bf?.m ? 30 : 0) + (state.jg?.dn ?
   lessonsDone = a => CHARACTERS.filter((n, i) => n.a == a && !n.folk && state.npc[i]).length,
   lessonsTotal = a => CHARACTERS.filter(n => n.a == a && !n.folk).length,
   bossReady = a => a < 9 && lessonsDone(a) == lessonsTotal(a) && state.k[a] >= 4;
+/* Grammar gate: check whether all required grammar topics for a level are passed (80%+) */
+const grammarGateCheck = a => {
+  const level = typeof LEVEL_GATE_AREA !== 'undefined' && LEVEL_GATE_AREA[a];
+  if (!level) return { ready: true, missing: [], total: 0, passed: 0 };
+  const required = GRAMMAR_GATE[level] || [];
+  const missing = required.filter(id => {
+    const o = topic(id);
+    if (!o) return false;
+    return !(state.gt[id]?.b >= o.t[3].length * 0.8);
+  });
+  return {
+    ready: missing.length === 0,
+    missing,
+    total: required.length,
+    passed: required.length - missing.length
+  };
+};
+const bossReadyFull = a => bossReady(a) && grammarGateCheck(a).ready;
 const useCapability = n => {
   try {
     return Promise.resolve(window.claude?.use ? window.claude.use(n) : null).catch(() => null);
