@@ -39,6 +39,7 @@
     if (data.verbPrepositions) applyVerbPrepositions(data.verbPrepositions);
     if (data.npcDialogues) applyNpcDialogues(data.npcDialogues);
     if (data.story) applyStory(data.story);
+    if (data.grammarPool) applyGrammarPool(data.grammarPool);
     if (data.kapitel) applyKapitel(data.kapitel);
     if (data.kapitelWords) applyKapitelWords(data.kapitelWords);
     if (data.kapitelExercises) applyKapitelExercises(data.kapitelExercises);
@@ -175,6 +176,15 @@
     }
   }
 
+  /* ---------- Grammar pool: large exercise banks by category ---------- */
+  function applyGrammarPool(rows) {
+    window.GRAMMAR_POOL = {};
+    for (const r of rows) {
+      if (!window.GRAMMAR_POOL[r.category]) window.GRAMMAR_POOL[r.category] = [];
+      window.GRAMMAR_POOL[r.category].push(r);
+    }
+  }
+
   /* ---------- Kapitel data (Netzwerk Neu A1) ---------- */
   function applyKapitel(rows) {
     window.KAPITEL_DATA = rows.sort((a, b) => a.sort_order - b.sort_order);
@@ -229,6 +239,7 @@
       client.from('verb_prepositions').select('*').order('id'),
       client.from('npc_dialogues').select('*').order('place,position'),
       client.from('story').select('*'),
+      client.from('grammar_pool').select('*').order('category,id'),
       client.from('kapitel').select('*').order('sort_order'),
       client.from('kapitel_words').select('*').order('kapitel_id,id'),
       client.from('kapitel_exercises').select('*').order('kapitel_id,id'),
@@ -253,11 +264,12 @@
           verbPrepositions: results[11].data,
           npcDialogues: results[12].data,
           story: results[13].data,
-          kapitel: results[14].data,
-          kapitelWords: results[15].data,
-          kapitelExercises: results[16].data,
-          kapitelSentences: results[17].data,
-          xpLevels: results[18].data
+          grammarPool: results[14].data,
+          kapitel: results[15].data,
+          kapitelWords: results[16].data,
+          kapitelExercises: results[17].data,
+          kapitelSentences: results[18].data,
+          xpLevels: results[19].data
         };
         try {
           sessionStorage.setItem(DB_CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));

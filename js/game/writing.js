@@ -86,8 +86,19 @@ const plainWords = s =>
 /* One of five kinds of question. Beginners in the tutorial only type words */
 function askStrong() {
   if (state.tu < 4) return askWordTyped();
-  // Try Kapitel exercise ~35% of the time for more variety
-  if (Math.random() < 0.35 && typeof askKapitelStrong === 'function' && askKapitelStrong()) return;
+  // Always try Kapitel exercise first when DB data is available
+  if (typeof askKapitelStrong === 'function' && askKapitelStrong()) return;
+  // Try grammar pool ~30% of the time
+  if (Math.random() < 0.3 && typeof askGrammarPoolStrong === 'function' && askGrammarPoolStrong()) return;
+  // Try generated strong exercise (mixed skills per CEFR level) ~35% of the time
+  if (Math.random() < 0.35 && typeof generateStrong === 'function') {
+    const gen = generateStrong(questionArea());
+    if (gen) {
+      askTyped(gen);
+      if (gen.events?.['#sp']) say(gen.speak);
+      return;
+    }
+  }
   const z = Math.random(),
     words = ruleOf('articles') ? 0.7 : 0.25;
   if (z < words) return askWordTyped();

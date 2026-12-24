@@ -108,6 +108,11 @@ const currentKapitel = () => {
   const chaptersForArea = window.KAPITEL_DATA.filter(k => k.area === area);
   return chaptersForArea.length ? chaptersForArea[randomInt(chaptersForArea.length)] : null;
 };
+const trackKapitel = (id, field, right) => {
+  const r = (state.ks[id] = state.ks[id] || { q: 0, s: 0, t: 0 });
+  r.t++;
+  if (right) r[field]++;
+};
 function askKapitelQuick() {
   const kap = currentKapitel();
   if (!kap || !window.KAPITEL_EXERCISES?.[kap.id]) return false;
@@ -125,7 +130,8 @@ function askKapitelQuick() {
     ok: e.correct_answer,
     explain: e.explanation || `${e.prompt_de.replace('___', e.correct_answer)}`,
     speak: e.prompt_de.replace('___', e.correct_answer),
-    layout: options.length === 3 ? 'three' : ''
+    layout: options.length === 3 ? 'three' : '',
+    onAnswer: right => trackKapitel(kap.id, 'q', right)
   });
   return true;
 }
@@ -134,11 +140,67 @@ function askKapitelStrong() {
   if (!kap || !window.KAPITEL_EXERCISES?.[kap.id]) return false;
   const exercises = window.KAPITEL_EXERCISES[kap.id].filter(e => e.attack_type === 'strong');
   if (!exercises.length) return false;
-  const e = exercises[randomInt(exercises.length)];
+  const e = exercises[randomInt(exercises.length)],
+    kid = kap.id;
   const isGap = e.prompt_de.includes('___');
   askTyped({
     label: `<span class="tag">${kap.title_de}</span> ${e.prompt_en || 'Type the answer'}`,
     big: isGap ? e.prompt_de : e.prompt_de,
+    answer: e.correct_answer,
+    check: a => {
+      const norm = s =>
+        s
+          .trim()
+          .toLowerCase()
+          .replace(/ä/g, 'ae')
+          .replace(/ö/g, 'oe')
+          .replace(/ü/g, 'ue')
+          .replace(/ß/g, 'ss');
+      const right = norm(a) === norm(e.correct_answer);
+      trackKapitel(kid, 's', right);
+      return { right };
+    },
+    hint: e.hint || e.correct_answer.slice(0, 2),
+    explain: e.explanation || `${e.prompt_de.replace('___', e.correct_answer)}`,
+    speak: e.prompt_de.replace('___', e.correct_answer)
+  });
+  return true;
+}
+/* ---------- Grammar pool exercises from DB ---------- */
+function askGrammarPoolQuick() {
+  if (!window.GRAMMAR_POOL) return false;
+  const cats = Object.keys(window.GRAMMAR_POOL);
+  if (!cats.length) return false;
+  const cat = cats[randomInt(cats.length)];
+  const exercises = window.GRAMMAR_POOL[cat].filter(e => e.attack_type === 'quick');
+  if (!exercises.length) return false;
+  const e = exercises[randomInt(exercises.length)];
+  const options =
+    e.wrong_answers.length >= 2
+      ? shuffle([e.correct_answer, ...e.wrong_answers])
+      : shuffle([e.correct_answer, ...e.wrong_answers.slice(0, 2)]);
+  askChoice({
+    label: `<span class="tag">${cat}</span> ${e.prompt_en || e.exercise_type}`,
+    big: `<p class="de" lang="de">${e.prompt_de}</p>`,
+    options,
+    ok: e.correct_answer,
+    explain: e.explanation || `${e.prompt_de.replace('___', e.correct_answer)}`,
+    speak: e.prompt_de.replace('___', e.correct_answer),
+    layout: options.length === 3 ? 'three' : ''
+  });
+  return true;
+}
+function askGrammarPoolStrong() {
+  if (!window.GRAMMAR_POOL) return false;
+  const cats = Object.keys(window.GRAMMAR_POOL);
+  if (!cats.length) return false;
+  const cat = cats[randomInt(cats.length)];
+  const exercises = window.GRAMMAR_POOL[cat].filter(e => e.attack_type === 'strong');
+  if (!exercises.length) return false;
+  const e = exercises[randomInt(exercises.length)];
+  askTyped({
+    label: `<span class="tag">${cat}</span> ${e.prompt_en || 'Type the answer'}`,
+    big: e.prompt_de,
     answer: e.correct_answer,
     check: a => {
       const norm = s =>
@@ -160,8 +222,19 @@ function askKapitelStrong() {
 /* Quick hit: a word, a plural, a capital letter or a grammar question */
 function askQuestion() {
   if (!ruleOf('grammar') && !ruleOf('articles') && askChapter()) return;
-  // Try a Kapitel exercise ~40% of the time
-  if (Math.random() < 0.4 && askKapitelQuick()) return;
+  // Always try Kapitel exercise first when DB data is available
+  if (askKapitelQuick()) return;
+  // Try grammar pool ~30% of the time for extra variety
+  if (Math.random() < 0.3 && askGrammarPoolQuick()) return;
+  // Try generated exercise (mixed skills per CEFR level) ~40% of the time
+  if (Math.random() < 0.4 && typeof generateQuick === 'function') {
+    const gen = generateQuick(questionArea());
+    if (gen) {
+      askChoice(gen);
+      if (gen.onShow) gen.onShow();
+      return;
+    }
+  }
   const topics = knownTopics(),
     z = Math.random();
   if (ruleOf('grammar') && topics.length) return askGrammar(pickTopic(topics));
@@ -485,12 +558,16 @@ function sentenceArea() {
 function askSentence() {
   battle.done = 0;
   battle.w = null;
-  // Try Kapitel sentences for more variety
+  // Try generated sentence (K7-K12) ~30% of the time, then Kapitel, then static
+  const genSent = Math.random() < 0.3 && typeof generateSentence === 'function'
+    ? generateSentence(questionArea())
+    : null;
   const kap = currentKapitel();
   const kapSents = kap && window.KAPITEL_SENTENCES?.[kap.id];
   const chapter = chapterNow(),
-    list =
-      kapSents && Math.random() < 0.4
+    list = genSent
+      ? [genSent]
+      : kapSents
         ? kapSents.map(s => [s.de, s.en, s.tip])
         : chapter && Math.random() < 0.5
           ? chapter.sentences

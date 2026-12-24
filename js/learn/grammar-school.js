@@ -69,6 +69,24 @@ function grammarGateBlock(a) {
     }
   );
 }
+function kapitelGateBlock(a) {
+  const gate = kapitelGateCheck(a);
+  const boss = AREAS[a].boss;
+  const list = gate.missing
+    .map(k => {
+      const r = state.ks[k.id] || { q: 0, s: 0, t: 0 };
+      return `<button disabled><b>${k.title_de}</b><br><small>Quick: ${r.q}/${KAPITEL_THRESHOLD.q} · Strong: ${r.s}/${KAPITEL_THRESHOLD.s}</small></button>`;
+    })
+    .join('');
+  screenMode = 'talk';
+  heldDirection = null;
+  walkPath = [];
+  updateHud();
+  showPanel(
+    `<p class="who">${boss.n}</p><p>${boss.say[0]}</p><p>${boss.say[1]}</p><p class="fb n">Before you can fight this boss, you must cover all 12 Netzwerk Neu A1 Kapitel. Fight monsters to practise — every correct answer counts.</p><p><b>${gate.passed} of ${gate.total} Kapitel covered</b></p><div class="bar" style="width:100%;background:var(--soft)"><i style="width:${(gate.passed / gate.total) * 100}%;background:var(--ok)"></i></div><h3>Kapitel still to cover</h3><div class="opts">${list}</div><div class="row" style="margin-top:12px"><button class="go" id="gb">Step back</button></div>`,
+    { '#gb': () => explore() }
+  );
+}
 function school() {
   const st = id => {
       const o = topic(id),
