@@ -1,0 +1,54 @@
+name: Validate
+on: [pull_request]
+jobs:
+  format:
+    name: Prettier formatting
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx prettier --check "js/**/*.js" "css/*.css" "tests/*.js" world_data.js
+
+  no-secrets:
+    name: No secrets in source
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for hardcoded credentials
+        run: |
+          if grep -rn 'sb_secret_\|sb_publishable_\|supabase\.co' --include='*.js' --include='*.html' \
+            --exclude='config.js' --exclude='config.example.js' --exclude='.env*' --exclude='seed-db.mjs' \
+            -- js/ index.html; then
+            echo "::error::Found hardcoded Supabase credentials in source files"
+            exit 1
+          fi
+          echo "No secrets found in source"
+
+  schema:
+    name: Schema SQL is valid
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check schema syntax
+        run: |
+          # Verify the schema file exists and has CREATE TABLE statements
+          test -f tools/schema.sql || { echo "::error::tools/schema.sql missing"; exit 1; }
+          tables=$(grep -c 'CREATE TABLE' tools/schema.sql)
+          policies=$(grep -c 'CREATE POLICY' tools/schema.sql)
+          echo "Schema has $tables tables and $policies policies"
+          test "$tables" -ge 14 || { echo "::error::Expected at least 14 tables, found $tables"; exit 1; }
+          test "$policies" -ge 14 || { echo "::error::Expected at least 14 policies, found $policies"; exit 1; }
+
+  content:
+    name: Content checks (no browser)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run test:content

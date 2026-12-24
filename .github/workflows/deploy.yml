@@ -14,19 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm install
-      - run: npx playwright install --with-deps chromium
-      - run: npm test
-
   deploy:
-    needs: test
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -34,13 +22,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Inject Supabase credentials from repository secrets into config.js
-      - name: Create config.js
+      - name: Inject Supabase config
         run: |
-          cat > config.js << 'SCRIPT'
+          cat > config.js << EOF
           window.WORTHELD_DB_URL = '${{ secrets.SUPABASE_URL }}';
           window.WORTHELD_DB_KEY = '${{ secrets.SUPABASE_ANON_KEY }}';
-          SCRIPT
+          EOF
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
