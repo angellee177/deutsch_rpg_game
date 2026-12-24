@@ -40,6 +40,35 @@ function gmark(id, y) {
     r.n = t + 1;
   }
 }
+/* Show a panel when the boss fight is blocked by grammar mastery */
+function grammarGateBlock(a) {
+  const gate = grammarGateCheck(a);
+  const level = LEVEL_GATE_AREA[a];
+  const boss = AREAS[a].boss;
+  const list = gate.missing
+    .map(id => {
+      const o = topic(id);
+      if (!o) return '';
+      const r = state.gt[id];
+      const score = r?.b || 0;
+      const total = o.t[3].length;
+      return `<button data-t="${id}" class="${score >= total * 0.8 ? 'pass' : ''}"><b>${o.t[0]}</b><br><small>${score ? score + ' of ' + total + ' right' : 'Not practised yet'}</small></button>`;
+    })
+    .filter(Boolean)
+    .join('');
+  screenMode = 'talk';
+  heldDirection = null;
+  walkPath = [];
+  updateHud();
+  showPanel(
+    `<p class="who">${boss.n}</p><p>${boss.say[0]}</p><p>${boss.say[1]}</p><p class="fb n">Before you can fight this boss, you must master the ${level} grammar. Pass each topic with 80% or more in the grammar school.</p><p><b>${gate.passed} of ${gate.total} topics passed</b></p><div class="bar" style="width:100%;background:var(--soft)"><i style="width:${(gate.passed / gate.total) * 100}%;background:var(--ok)"></i></div><h3>Topics still to pass</h3><div class="opts">${list}</div><div class="row" style="margin-top:12px"><button class="go" id="gg">Open grammar school</button><button id="gb">Step back</button></div>`,
+    {
+      '[data-t]': b => gtopic(b.dataset.t),
+      '#gg': school,
+      '#gb': () => explore()
+    }
+  );
+}
 function school() {
   const st = id => {
       const o = topic(id),

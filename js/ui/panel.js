@@ -51,7 +51,11 @@ const quest = () => {
     return a == 8
       ? 'All the words are back. You are free to practise anywhere.'
       : 'Boss defeated! The road east is open.';
-  if (bossReady(a)) return `Fight ${AREAS[a].boss.n} on the road east.`;
+  if (bossReady(a)) {
+    const gate = grammarGateCheck(a);
+    if (!gate.ready) return `Grammar: ${gate.passed}/${gate.total} topics passed. Open the grammar school to practise.`;
+    return `Fight ${AREAS[a].boss.n} on the road east.`;
+  }
   return `Learn from villagers: ${lessonsDone(a)}/${lessonsTotal(a)}. Defeat monsters: ${Math.min(4, state.k[a])}/4.`;
 };
 const arrow = r =>
