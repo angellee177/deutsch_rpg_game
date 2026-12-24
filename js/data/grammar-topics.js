@@ -359,16 +359,446 @@ GRAMMAR.x = [
     ]
   ]
 ];
+/* ---------- Gate topics: core grammar from each level that must be mastered before advancing ---------- */
+GRAMMAR.g = [
+  [
+    'Präpositionen: always accusative',
+    'durch, für, gegen, ohne, um and bis always take the accusative. The article does not change for feminine (die → die) or neuter (das → das), but masculine changes der to den and ein to einen.',
+    ['Das Geschenk ist für den Kollegen.', 'Wir fahren durch die Stadt.'],
+    [
+      [
+        'Das Geschenk ist ___ die Kollegin.',
+        'für|von|mit',
+        'The present is for the colleague.',
+        'für always takes the accusative: für die Kollegin.'
+      ],
+      [
+        'Wir fahren ___ die Stadt.',
+        'durch|in|aus',
+        'We are driving through the city.',
+        'durch always takes the accusative.'
+      ],
+      [
+        'Er kommt ___ seinen Bruder.',
+        'ohne|mit|bei',
+        'He is coming without his brother.',
+        'ohne always takes the accusative: ohne seinen Bruder.'
+      ],
+      [
+        'Ich bin ___ den Vorschlag.',
+        'gegen|für|mit',
+        'I am against the suggestion.',
+        'gegen always takes the accusative.'
+      ],
+      [
+        'Wir sitzen ___ den Tisch.',
+        'um|an|auf',
+        'We are sitting around the table.',
+        'um always takes the accusative: um den Tisch.'
+      ],
+      [
+        'Ich bleibe ___ Freitag hier.',
+        'bis|seit|nach',
+        'I am staying here until Friday.',
+        'bis is followed by accusative or just a noun: bis Freitag.'
+      ],
+      ['Das Buch ist ___ mich.', 'für|von|aus', 'The book is for me.', 'für + accusative: für mich.'],
+      [
+        'Er läuft ___ den Wald.',
+        'durch|in|aus',
+        'He is running through the forest.',
+        'durch + accusative: durch den Wald.'
+      ]
+    ]
+  ],
+  [
+    'Präpositionen: always dative',
+    'aus, bei, mit, nach, seit, von and zu always take the dative. der becomes dem, die becomes der, and the plural takes den (+ -n on the noun). Common contractions: bei dem → beim, von dem → vom, zu dem → zum, zu der → zur.',
+    ['Ich fahre mit dem Bus.', 'Sie kommt aus der Schule.'],
+    [
+      ['Ich fahre mit ___ Bus.', 'dem|den|der', 'I am going by bus.', 'mit + dative: der Bus → dem Bus.'],
+      [
+        'Sie kommt aus ___ Schule.',
+        'der|die|den',
+        'She is coming from school.',
+        'aus + dative: die Schule → der Schule.'
+      ],
+      [
+        'Er wohnt ___ seinen Eltern.',
+        'bei|mit|in',
+        'He lives with his parents.',
+        'bei + dative: bei seinen Eltern (at their place).'
+      ],
+      [
+        'Ich lerne ___ September Deutsch.',
+        'seit|vor|nach',
+        'I have been learning German since September.',
+        'seit + dative marks a starting point in the past.'
+      ],
+      [
+        'Nach ___ Essen gehen wir schwimmen.',
+        'dem|das|den',
+        'After the meal we go swimming.',
+        'nach + dative: das Essen → dem Essen.'
+      ],
+      [
+        'Ich gehe ___ Ärztin.',
+        'zur|bei der|von der',
+        'I am going to the doctor.',
+        'zu + der = zur. It means movement towards.'
+      ],
+      [
+        'Das Geschenk ist ___ meinem Chef.',
+        'von|aus|für',
+        'The present is from my boss.',
+        'von + dative: von meinem Chef.'
+      ],
+      [
+        'Er spricht mit ___ Kindern.',
+        'den|die|der',
+        'He is talking to the children.',
+        'mit + dative plural: die Kinder → den Kindern.'
+      ]
+    ]
+  ],
+  [
+    'Wechselpräpositionen: Wo? or Wohin?',
+    'an, auf, in, über, unter, vor, hinter, neben, zwischen: Wo? (location, no movement) → dative. Wohin? (movement to a new place) → accusative. Contractions: in dem → im, in das → ins, an dem → am, an das → ans.',
+    ['Die Datei liegt im Ordner.', 'Ich lege die Datei in den Ordner.'],
+    [
+      [
+        'Die Datei liegt ___ Ordner.',
+        'im|in den|ins',
+        'The file is in the folder.',
+        'Wo? Location → dative: in dem → im.'
+      ],
+      [
+        'Ich lege die Datei ___ den Ordner.',
+        'in|im|ins',
+        'I put the file into the folder.',
+        'Wohin? Movement → accusative: in den Ordner.'
+      ],
+      [
+        'Das Bild hängt ___ der Wand.',
+        'an|auf|in',
+        'The picture is hanging on the wall.',
+        'Wo? Dative: an der Wand.'
+      ],
+      [
+        'Ich hänge das Bild ___ die Wand.',
+        'an|auf|in',
+        'I am hanging the picture on the wall.',
+        'Wohin? Accusative: an die Wand.'
+      ],
+      [
+        'Der Stuhl steht ___ dem Tisch.',
+        'vor|über|hinter',
+        'The chair is in front of the table.',
+        'Wo? Dative: vor dem Tisch.'
+      ],
+      [
+        'Ich schiebe den Stuhl ___ den Tisch.',
+        'vor|über|hinter',
+        'I push the chair in front of the table.',
+        'Wohin? Accusative: vor den Tisch.'
+      ],
+      [
+        'Die Katze schläft ___ dem Bett.',
+        'unter|auf|in',
+        'The cat is sleeping under the bed.',
+        'Wo? Dative: unter dem Bett.'
+      ],
+      [
+        'Er rollt den Ball ___ das Auto.',
+        'unter|auf|in',
+        'He rolls the ball under the car.',
+        'Wohin? Accusative: unter das Auto.'
+      ]
+    ]
+  ],
+  [
+    'Dativverben: helfen, danken, gefallen',
+    'Some verbs always take the dative, not the accusative. The most important ones: helfen (to help), danken (to thank), gefallen (to please), gehören (to belong), passen (to fit/suit), glauben (to believe someone), antworten (to answer someone). Learn them as a list.',
+    ['Ich helfe meinem Kollegen.', 'Das gefällt mir.'],
+    [
+      [
+        'Ich helfe ___ Kollegin.',
+        'meiner|meine|meinen',
+        'I am helping my colleague.',
+        'helfen + dative: meine Kollegin → meiner Kollegin.'
+      ],
+      ['Das Buch gefällt ___.', 'mir|mich|ich', 'I like the book.', 'gefallen + dative: mir, not mich.'],
+      [
+        'Ich danke ___ für die Hilfe.',
+        'dir|dich|du',
+        'I thank you for the help.',
+        'danken + dative: dir, not dich.'
+      ],
+      [
+        'Gehört das Handy ___?',
+        'Ihnen|Sie|Ihr',
+        'Does this phone belong to you?',
+        'gehören + dative: Ihnen (formal).'
+      ],
+      [
+        'Die Jacke passt ___ gut.',
+        'ihm|ihn|er',
+        'The jacket fits him well.',
+        'passen + dative: ihm, not ihn.'
+      ],
+      [
+        'Ich glaube ___ nicht.',
+        'dir|dich|du',
+        'I do not believe you.',
+        'glauben (believe a person) + dative: dir.'
+      ],
+      [
+        'Er antwortet ___ Chef.',
+        'seinem|seinen|seine',
+        'He answers his boss.',
+        'antworten + dative: seinem Chef.'
+      ],
+      [
+        'Das Kleid steht ___ sehr gut.',
+        'ihr|sie|ihre',
+        'The dress suits her very well.',
+        'stehen (to suit) + dative: ihr.'
+      ]
+    ]
+  ],
+  [
+    'Possessivartikel: sein or ihr?',
+    'sein = his or its (the owner is er or es). ihr = her or their (the owner is sie). The endings follow the same pattern as ein/kein: masculine accusative → seinen/ihren, dative → seinem/ihrem, feminine dative → seiner/ihrer.',
+    ['Peter hat seinen Schlüssel.', 'Anna hat ihren Schlüssel.'],
+    [
+      [
+        'Peter hat ___ Handy verloren.',
+        'sein|ihr|seinen',
+        'Peter lost his phone.',
+        'Peter = er, das Handy = neuter accusative: sein Handy.'
+      ],
+      [
+        'Anna hat ___ Handy verloren.',
+        'ihr|sein|ihren',
+        'Anna lost her phone.',
+        'Anna = sie, das Handy = neuter accusative: ihr Handy.'
+      ],
+      [
+        'Er besucht ___ Mutter.',
+        'seine|ihre|seinem',
+        'He is visiting his mother.',
+        'er → sein, die Mutter = feminine accusative: seine Mutter.'
+      ],
+      [
+        'Sie besucht ___ Mutter.',
+        'ihre|seine|ihrem',
+        'She is visiting her mother.',
+        'sie → ihr, die Mutter = feminine accusative: ihre Mutter.'
+      ],
+      [
+        'Tom liebt ___ Hund.',
+        'seinen|ihren|seinem',
+        'Tom loves his dog.',
+        'Tom = er, der Hund = masculine accusative: seinen.'
+      ],
+      [
+        'Die Katze sucht ___ Futter.',
+        'ihr|sein|ihren',
+        'The cat is looking for its food.',
+        'die Katze = sie, das Futter = neuter accusative: ihr.'
+      ],
+      [
+        'Mein Bruder wohnt bei ___ Freundin.',
+        'seiner|ihre|ihrem',
+        'My brother lives with his girlfriend.',
+        'Bruder = er → sein, die Freundin + dative: seiner.'
+      ],
+      [
+        'Die Firma dankt ___ Mitarbeitern.',
+        'ihren|seinen|ihre',
+        'The company thanks its employees.',
+        'die Firma = sie → ihr, dative plural: ihren.'
+      ]
+    ]
+  ],
+  [
+    'Verb + Präposition: feste Verbindungen',
+    'Many German verbs always go with one fixed preposition — often different from English. Learn the verb, the preposition and the case as one block: warten auf + Akk., arbeiten an + Dat., sich freuen auf + Akk. (future) vs. sich freuen über + Akk. (past/present).',
+    ['Ich warte auf den Bus.', 'Ich freue mich über das Geschenk.'],
+    [
+      [
+        'Ich freue mich ___ den Urlaub nächste Woche.',
+        'auf|über|für',
+        'I am looking forward to the holiday next week.',
+        'sich freuen auf + Akk. = looking forward to (future).'
+      ],
+      [
+        'Ich freue mich ___ das Geschenk.',
+        'über|auf|für',
+        'I am pleased about the present.',
+        'sich freuen über + Akk. = pleased about (already happened).'
+      ],
+      [
+        'Kümmerst du dich ___ den Bug?',
+        'um|für|auf',
+        'Are you taking care of the bug?',
+        'sich kümmern um + Akk.'
+      ],
+      [
+        'Ich interessiere mich ___ die Ausbildung.',
+        'für|an|auf',
+        'I am interested in the training.',
+        'sich interessieren für + Akk.'
+      ],
+      ['Das hängt ___ dem Test ab.', 'von|an|auf', 'That depends on the test.', 'abhängen von + Dat.'],
+      ['Er denkt ___ seine Familie.', 'an|über|von', 'He is thinking about his family.', 'denken an + Akk.'],
+      [
+        'Ich bereite mich ___ die Prüfung vor.',
+        'auf|für|an',
+        'I am preparing for the exam.',
+        'sich vorbereiten auf + Akk.'
+      ],
+      [
+        'Er ärgert sich ___ den Fehler.',
+        'über|auf|an',
+        'He is annoyed about the mistake.',
+        'sich ärgern über + Akk.'
+      ]
+    ]
+  ],
+  [
+    'Nebensatz: weil, dass, wenn, ob',
+    'After weil (because), dass (that), wenn (if/when) and ob (whether), the conjugated verb moves to the very end of the clause. A modal verb also goes to the end, after the infinitive.',
+    ['Ich bleibe zu Hause, weil ich krank bin.', 'Ich weiß nicht, ob er kommt.'],
+    [
+      [
+        'Ich bleibe zu Hause, weil ich krank ___.',
+        'bin|ist|sein',
+        'I am staying at home because I am ill.',
+        'weil sends the verb to the end: weil ich krank bin.'
+      ],
+      [
+        'Ich glaube, ___ er morgen kommt.',
+        'dass|das|was',
+        'I think that he is coming tomorrow.',
+        'dass is the conjunction (that); das is an article.'
+      ],
+      [
+        'Wenn du Fieber ___, geh zum Arzt.',
+        'hast|hat|haben',
+        'If you have a fever, go to the doctor.',
+        'wenn sends the verb to the end: wenn du Fieber hast.'
+      ],
+      [
+        'Ich weiß nicht, ___ er kommt.',
+        'ob|wenn|weil',
+        'I do not know whether he is coming.',
+        'ob = whether. wenn = if/when (condition or time).'
+      ],
+      [
+        'Sie lernt Deutsch, ___ sie in Berlin arbeiten will.',
+        'weil|dass|ob',
+        'She is learning German because she wants to work in Berlin.',
+        'weil + reason. The modal verb goes to the very end.'
+      ],
+      [
+        'Er sagt, dass er keine Zeit ___.',
+        'hat|habe|haben',
+        'He says that he has no time.',
+        'dass sends the verb to the end: dass er keine Zeit hat.'
+      ],
+      [
+        '___ es regnet, bleiben wir zu Hause.',
+        'Wenn|Weil|Ob',
+        'If it rains, we stay at home.',
+        'wenn = if/when. After the wenn-clause, the main verb comes next.'
+      ],
+      [
+        'Ich frage, ___ du morgen Zeit hast.',
+        'ob|wenn|dass',
+        'I am asking whether you have time tomorrow.',
+        'ob = whether. The verb goes to the end: ob du Zeit hast.'
+      ]
+    ]
+  ],
+  [
+    'Perfekt: haben or sein?',
+    'Most verbs use haben. Verbs of movement (gehen, fahren, kommen, fliegen) and change of state (werden, aufwachen, einschlafen) use sein. bleiben and sein also use sein. The past participle goes to the end.',
+    ['Ich habe Kaffee getrunken.', 'Ich bin nach Berlin gefahren.'],
+    [
+      [
+        'Wir ___ nach Hamburg gefahren.',
+        'sind|haben|sein',
+        'We went to Hamburg.',
+        'fahren = movement → sein: wir sind gefahren.'
+      ],
+      [
+        'Ich ___ eine Fahrkarte gekauft.',
+        'habe|bin|hat',
+        'I bought a ticket.',
+        'kaufen = no movement → haben: ich habe gekauft.'
+      ],
+      [
+        'Er ___ gestern sehr spät aufgewacht.',
+        'ist|hat|war',
+        'He woke up very late yesterday.',
+        'aufwachen = change of state → sein: er ist aufgewacht.'
+      ],
+      [
+        'Sie ___ den ganzen Tag geblieben.',
+        'ist|hat|war',
+        'She stayed the whole day.',
+        'bleiben always uses sein: sie ist geblieben.'
+      ],
+      [
+        'Ich ___ einen langen Brief geschrieben.',
+        'habe|bin|hat',
+        'I wrote a long letter.',
+        'schreiben = no movement → haben.'
+      ],
+      [
+        'Die Kinder ___ schnell eingeschlafen.',
+        'sind|haben|war',
+        'The children fell asleep quickly.',
+        'einschlafen = change of state → sein.'
+      ],
+      [
+        'Was ___ du bestellt?',
+        'hast|bist|hat',
+        'What did you order?',
+        'bestellen = no movement → haben: du hast bestellt.'
+      ],
+      [
+        'Er ___ Lehrer geworden.',
+        'ist|hat|war',
+        'He became a teacher.',
+        'werden = change of state → sein: er ist geworden.'
+      ]
+    ]
+  ]
+];
 /* The path: month, goal, topics as key-number */
 const GRAMMAR_PATH = [
   ['Month 1: solid basics', ['k0-0', 'k0-1', 'k1-0', 'k1-1', 'k2-0', 'k2-1', '3-1']],
+  ['Month 1b: core A1 grammar', ['g-3', 'g-4', 'g-6', 'g-7']],
   ['Month 2: talking about the past', ['3-0', 'x-2', 'x-3', 'x-4', '4-0']],
+  ['Month 2b: prepositions and cases', ['g-0', 'g-1', 'g-2', 'g-5']],
   ['Month 3: connecting and placing', ['5-0', 'x-0', 'x-1']],
   ['Month 4: passive and possibilities', ['6-1', '6-0']],
   ['Month 5: endings and linking words', ['x-5', 'work-1', 'work-0', 'x-6', '5-1', '4-1']],
   ['Month 6: formal German', ['x-7', '7-0', '7-1', '8-0', '8-1']],
   ['Speaking exam phrases', ['s1-0', 's1-1', 's1-2']]
 ];
+/* ---------- Grammar gate: topics required to pass before fighting the level-transition boss ----------
+   The boss at the end of area 2 (A1→A2), area 4 (A2→B1) and area 6 (B1→B2) is locked
+   until every topic for that level reaches 80%. */
+const GRAMMAR_GATE = {
+  A1: ['k0-0', 'k0-1', 'k1-0', 'k1-1', 'k2-0', 'k2-1', 'g-3', 'g-6', 'g-7'],
+  A2: ['3-0', '3-1', '4-0', '4-1', 'g-0', 'g-1', 'g-2', 'g-4', 'g-5'],
+  B1: ['5-0', '5-1', '6-0', '6-1', 'x-0', 'x-1', 'x-2', 'x-3']
+};
+/* Which areas are level-transition points: beating this boss moves to the next CEFR level */
+const LEVEL_GATE_AREA = { 2: 'A1', 4: 'A2', 6: 'B1' };
 CHARACTERS.push({
   a: TOWN,
   x: 7,

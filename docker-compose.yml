@@ -1,0 +1,8 @@
+services:
+  wortheld:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./config.js:/usr/share/nginx/html/config.js:ro
+    restart: unless-stopped

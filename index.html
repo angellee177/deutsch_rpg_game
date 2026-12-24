@@ -60,10 +60,13 @@
     <div id="exam" role="dialog" aria-modal="true" aria-label="Speaking exam hall" hidden><header><b>Wortheld</b><button id="bX">Back to the game</button></header><div id="ex"></div></div>
 
     <!-- The order matters: each file may use the ones above it -->
-    <script src="world_data.js"></script>
-    <!-- Helpers -->
+    <!-- Database: config (gitignored), Supabase client (CDN) and cache layer -->
+    <script src="config.js" onerror=""></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="js/core/helpers.js"></script>
-    <!-- Content: words, grammar, places, items -->
+    <script src="js/core/db.js"></script>
+    <script src="world_data.js"></script>
+    <!-- Content: words, grammar, places, items (skipped if DB_LOADED) -->
     <script src="js/data/content-a1.js"></script>
     <script src="js/data/content-a2-b2.js"></script>
     <script src="js/data/training.js"></script>
@@ -89,6 +92,8 @@
     <script src="js/data/voice.js"></script>
     <script src="js/data/fish.js"></script>
     <script src="js/data/bag.js"></script>
+    <!-- Apply DB content over static data (if cached from a previous visit) -->
+    <script src="js/core/db-apply.js"></script>
     <!-- Pixel art -->
     <script src="js/art/sprites.js"></script>
     <script src="js/art/backgrounds.js"></script>
