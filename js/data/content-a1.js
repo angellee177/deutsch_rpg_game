@@ -68,7 +68,70 @@ const WORDS = [
   ['', 'warum', 'why', '', 'x'],
   ['', 'müde', 'tired', '', 'a'],
   ['', 'glücklich', 'happy', '', 'a'],
-  ['', 'helfen', 'to help', '', 'v']
+  ['', 'helfen', 'to help', '', 'v'],
+  /* --- Netzwerk Neu A1: Kapitel 1-4 (Das Dorf) --- */
+  ['die', 'Sprache', 'language', 'Sprachen'],
+  ['das', 'Land', 'country', 'Länder'],
+  ['die', 'Nummer', 'number', 'Nummern'],
+  ['die', 'Adresse', 'address', 'Adressen'],
+  ['', 'kommen', 'to come', '', 'v'],
+  ['', 'wohnen', 'to live (reside)', '', 'v'],
+  ['', 'sprechen', 'to speak', '', 'v'],
+  ['', 'arbeiten', 'to work', '', 'v'],
+  ['das', 'Hobby', 'hobby', 'Hobbys'],
+  ['der', 'Sport', 'sport', ''],
+  ['die', 'Musik', 'music', ''],
+  ['der', 'Beruf', 'profession', 'Berufe'],
+  ['', 'spielen', 'to play', '', 'v'],
+  ['', 'kochen', 'to cook', '', 'v'],
+  ['die', 'Tomate', 'tomato', 'Tomaten'],
+  ['die', 'Kartoffel', 'potato', 'Kartoffeln'],
+  ['das', 'Ei', 'egg', 'Eier'],
+  ['der', 'Kuchen', 'cake', 'Kuchen'],
+  ['das', 'Gemüse', 'vegetables', ''],
+  ['das', 'Obst', 'fruit', ''],
+  /* --- Netzwerk Neu A1: Kapitel 5-8 (Der Wald) --- */
+  ['die', 'Familie', 'family', 'Familien'],
+  ['der', 'Bruder', 'brother', 'Brüder'],
+  ['die', 'Schwester', 'sister', 'Schwestern'],
+  ['die', 'Mutter', 'mother', 'Mütter'],
+  ['der', 'Vater', 'father', 'Väter'],
+  ['die', 'Uhr', 'clock / watch', 'Uhren'],
+  ['die', 'Stunde', 'hour', 'Stunden'],
+  ['die', 'Minute', 'minute', 'Minuten'],
+  ['', 'aufstehen', 'to get up', '', 'v'],
+  ['', 'frühstücken', 'to have breakfast', '', 'v'],
+  ['der', 'Kopf', 'head', 'Köpfe'],
+  ['der', 'Arm', 'arm', 'Arme'],
+  ['das', 'Bein', 'leg', 'Beine'],
+  ['der', 'Fuß', 'foot', 'Füße'],
+  ['die', 'Hand', 'hand', 'Hände'],
+  ['das', 'Auge', 'eye', 'Augen'],
+  ['der', 'Bauch', 'belly', 'Bäuche'],
+  ['der', 'Rücken', 'back', 'Rücken'],
+  ['die', 'Tablette', 'pill', 'Tabletten'],
+  ['das', 'Krankenhaus', 'hospital', 'Krankenhäuser'],
+  /* --- Netzwerk Neu A1: Kapitel 9-12 (Die Burg) --- */
+  ['das', 'Zimmer', 'room', 'Zimmer'],
+  ['die', 'Küche', 'kitchen', 'Küchen'],
+  ['das', 'Bad', 'bathroom', 'Bäder'],
+  ['die', 'Lampe', 'lamp', 'Lampen'],
+  ['das', 'Sofa', 'sofa', 'Sofas'],
+  ['die', 'Farbe', 'colour', 'Farben'],
+  ['', 'weiß', 'white', '', 'a'],
+  ['', 'schwarz', 'black', '', 'a'],
+  ['', 'gelb', 'yellow', '', 'a'],
+  ['die', 'Hose', 'trousers', 'Hosen'],
+  ['das', 'Kleid', 'dress', 'Kleider'],
+  ['die', 'Jacke', 'jacket', 'Jacken'],
+  ['der', 'Schuh', 'shoe', 'Schuhe'],
+  ['', 'kaufen', 'to buy', '', 'v'],
+  ['', 'tragen', 'to wear / carry', '', 'v'],
+  ['der', 'Zug', 'train', 'Züge'],
+  ['das', 'Auto', 'car (Auto)', 'Autos'],
+  ['das', 'Fahrrad', 'bicycle', 'Fahrräder'],
+  ['die', 'Straße', 'street', 'Straßen'],
+  ['', 'fahren', 'to drive / travel', '', 'v']
 ].map((w, i) => makeWord(w, i));
 const SENTENCES = [
   [
@@ -91,7 +154,25 @@ const SENTENCES = [
       'No word for "of" is needed: ein Glas Wasser.'
     ],
     ['Hier ist die Tür.', 'Here is the door.', 'The verb always comes second.'],
-    ['Mein Freund heißt Paul.', 'My friend is called Paul.', 'heißen means "to be called".']
+    ['Mein Freund heißt Paul.', 'My friend is called Paul.', 'heißen means "to be called".'],
+    [
+      'Ich komme aus Deutschland.',
+      'I come from Germany.',
+      'aus + country name, without an article for most countries.'
+    ],
+    ['Sie spricht drei Sprachen.', 'She speaks three languages.', 'sprechen: er/sie spricht (e becomes i).'],
+    ['Mein Hobby ist Musik.', 'My hobby is music.', 'Hobby and Musik take no article after ist.'],
+    ['Er kocht gern Kartoffeln.', 'He likes cooking potatoes.', 'gern after the verb means "likes to".'],
+    [
+      'Wir spielen Fußball im Park.',
+      'We play football in the park.',
+      'No article before Fußball when it means the sport.'
+    ],
+    [
+      'Ich kaufe Obst und Gemüse.',
+      'I am buying fruit and vegetables.',
+      'und connects two things; both are neuter here.'
+    ]
   ],
   [
     ['Der Hund läuft im Wald.', 'The dog is running in the forest.', 'laufen becomes läuft for er/sie/es.'],
@@ -109,7 +190,29 @@ const SENTENCES = [
     ['Die Blume ist rot.', 'The flower is red.', 'An adjective after ist takes no ending.'],
     ['Das Pferd trinkt am Fluss.', 'The horse is drinking at the river.', 'am is short for an + dem.'],
     ['Siehst du den Berg?', 'Do you see the mountain?', 'Yes/no questions start with the verb.'],
-    ['Ich sehe einen Fisch.', 'I see a fish.', 'sehen: ich sehe, du siehst, er sieht.']
+    ['Ich sehe einen Fisch.', 'I see a fish.', 'sehen: ich sehe, du siehst, er sieht.'],
+    [
+      'Meine Schwester ist zwölf Jahre alt.',
+      'My sister is twelve years old.',
+      'Use sein + number + Jahre alt for age.'
+    ],
+    [
+      'Der Vater steht um sechs Uhr auf.',
+      "The father gets up at six o'clock.",
+      'aufstehen separates: steht ... auf. um for clock times.'
+    ],
+    [
+      'Ich habe Kopfschmerzen.',
+      'I have a headache.',
+      'Body part + Schmerzen: Kopfschmerzen, Bauchschmerzen.'
+    ],
+    ['Mein Bruder ist krank.', 'My brother is ill.', 'krank and gesund are adjectives that describe health.'],
+    ['Wie viel Uhr ist es?', 'What time is it?', 'Wie viel Uhr asks for the time.'],
+    [
+      'Die Ärztin gibt mir ein Medikament.',
+      'The doctor gives me medicine.',
+      'geben: sie gibt (e becomes i). mir = dative.'
+    ]
   ],
   [
     [
@@ -135,6 +238,36 @@ const SENTENCES = [
       'Ich möchte das Buch lesen.',
       'I would like to read the book.',
       'After möchte, the main verb goes to the end.'
+    ],
+    [
+      'Die Küche ist neben dem Bad.',
+      'The kitchen is next to the bathroom.',
+      'neben + dative for a fixed location: dem Bad.'
+    ],
+    [
+      'Ich trage eine schwarze Jacke.',
+      'I am wearing a black jacket.',
+      'tragen: er/sie trägt (a becomes ä). eine + -e ending.'
+    ],
+    [
+      'Das Kleid ist gelb und weiß.',
+      'The dress is yellow and white.',
+      'Colour adjectives after ist have no ending.'
+    ],
+    [
+      'Wir fahren mit dem Zug nach Berlin.',
+      'We are going to Berlin by train.',
+      'mit + dative for transport: dem Zug. nach for cities.'
+    ],
+    [
+      'Das Fahrrad steht auf der Straße.',
+      'The bicycle is on the street.',
+      'auf + dative for location: der Straße.'
+    ],
+    [
+      'Mein Zimmer hat ein großes Fenster.',
+      'My room has a big window.',
+      'ein + neuter adjective ending: großes.'
     ]
   ]
 ];
@@ -331,5 +464,71 @@ const CHARACTERS = [
     },
     t: ['Kannst du uns helfen?', 'Can you help us? These are the last words of the castle.'],
     b: ['Du bist unser Held!', 'You are our hero!']
+  },
+  /* --- New NPCs: Netzwerk Neu A1 vocabulary --- */
+  {
+    a: 0,
+    x: 8,
+    y: 10,
+    n: 'Studentin Sara',
+    w: [60, 70],
+    p: { h: '#2b2330', c: '#e86aa6', d: '#b54379' },
+    t: [
+      'Hallo! Woher kommst du?',
+      'Hello! Where are you from? Learn about languages, countries and hobbies.'
+    ],
+    b: ['Tschüss! Bis bald!', 'Bye! See you soon!']
+  },
+  {
+    a: 0,
+    x: 15,
+    y: 10,
+    n: 'Marktfrau Hilde',
+    w: [70, 80],
+    hat: '#d9822b',
+    p: { h: '#c8502a', c: '#4b7a3c', d: '#33562a' },
+    t: ['Willkommen auf dem Markt!', 'Welcome to the market! Learn the food and cooking words.'],
+    b: ['Alles frisch!', 'Everything is fresh!']
+  },
+  {
+    a: 1,
+    x: 14,
+    y: 11,
+    n: 'Wanderin Klara',
+    w: [80, 90],
+    p: { h: '#c8502a', c: '#c23b4e', d: '#8b2435' },
+    t: ['Meine Familie ist groß!', 'My family is big! Learn the family and time words.'],
+    b: ['Bis morgen!', 'See you tomorrow!']
+  },
+  {
+    a: 1,
+    x: 14,
+    y: 4,
+    n: 'Heiler Florian',
+    w: [90, 100],
+    p: { h: '#e4dfea', c: '#ffffff', d: '#c9d4e2' },
+    t: ['Wo tut es weh?', 'Where does it hurt? Learn the body parts and health words.'],
+    b: ['Gute Besserung!', 'Get well soon!']
+  },
+  {
+    a: 2,
+    x: 14,
+    y: 11,
+    n: 'Einrichterin Mia',
+    w: [100, 110],
+    p: { h: '#e2a02d', c: '#5cc7c0', d: '#38918b' },
+    t: ['Wie sieht dein Zimmer aus?', 'What does your room look like? Learn rooms, furniture and colours.'],
+    b: ['Schön gemütlich!', 'Nice and cosy!']
+  },
+  {
+    a: 2,
+    x: 7,
+    y: 11,
+    n: 'Reisender Max',
+    w: [110, 120],
+    hat: '#2c5a35',
+    p: { h: '#7a4422', c: '#d9822b', d: '#a35c17' },
+    t: ['Ich fahre gern mit dem Zug!', 'I like travelling by train! Learn clothing and transport words.'],
+    b: ['Gute Reise!', 'Have a good trip!']
   }
 ];
