@@ -402,12 +402,7 @@ GRAMMAR.g = [
         'I am staying here until Friday.',
         'bis is followed by accusative or just a noun: bis Freitag.'
       ],
-      [
-        'Das Buch ist ___ mich.',
-        'für|von|aus',
-        'The book is for me.',
-        'für + accusative: für mich.'
-      ],
+      ['Das Buch ist ___ mich.', 'für|von|aus', 'The book is for me.', 'für + accusative: für mich.'],
       [
         'Er läuft ___ den Wald.',
         'durch|in|aus',
@@ -421,12 +416,7 @@ GRAMMAR.g = [
     'aus, bei, mit, nach, seit, von and zu always take the dative. der becomes dem, die becomes der, and the plural takes den (+ -n on the noun). Common contractions: bei dem → beim, von dem → vom, zu dem → zum, zu der → zur.',
     ['Ich fahre mit dem Bus.', 'Sie kommt aus der Schule.'],
     [
-      [
-        'Ich fahre mit ___ Bus.',
-        'dem|den|der',
-        'I am going by bus.',
-        'mit + dative: der Bus → dem Bus.'
-      ],
+      ['Ich fahre mit ___ Bus.', 'dem|den|der', 'I am going by bus.', 'mit + dative: der Bus → dem Bus.'],
       [
         'Sie kommt aus ___ Schule.',
         'der|die|den',
@@ -537,12 +527,7 @@ GRAMMAR.g = [
         'I am helping my colleague.',
         'helfen + dative: meine Kollegin → meiner Kollegin.'
       ],
-      [
-        'Das Buch gefällt ___.',
-        'mir|mich|ich',
-        'I like the book.',
-        'gefallen + dative: mir, not mich.'
-      ],
+      ['Das Buch gefällt ___.', 'mir|mich|ich', 'I like the book.', 'gefallen + dative: mir, not mich.'],
       [
         'Ich danke ___ für die Hilfe.',
         'dir|dich|du',
@@ -665,18 +650,8 @@ GRAMMAR.g = [
         'I am interested in the training.',
         'sich interessieren für + Akk.'
       ],
-      [
-        'Das hängt ___ dem Test ab.',
-        'von|an|auf',
-        'That depends on the test.',
-        'abhängen von + Dat.'
-      ],
-      [
-        'Er denkt ___ seine Familie.',
-        'an|über|von',
-        'He is thinking about his family.',
-        'denken an + Akk.'
-      ],
+      ['Das hängt ___ dem Test ab.', 'von|an|auf', 'That depends on the test.', 'abhängen von + Dat.'],
+      ['Er denkt ___ seine Familie.', 'an|über|von', 'He is thinking about his family.', 'denken an + Akk.'],
       [
         'Ich bereite mich ___ die Prüfung vor.',
         'auf|für|an',
