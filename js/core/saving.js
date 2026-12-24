@@ -2,7 +2,7 @@
    In memory, S.w and S.npc use list positions. In a save they use fixed IDs (the German word, or area:name),
    so lists can change without breaking progress. OLD_W and OLD_N are the positions used by version 1 saves: never edit them.
    If a word or character is renamed, add 'old ID':'new ID' to RENAMED. */
-const VERSION = '2026.12.24c',
+const VERSION = '2026.12.25a',
   OLD_SAVE_KEY = 'wortheld1',
   SAVE_KEY = 'wortheld2',
   SYNC_KEY = 'wortheld2_sync',
@@ -151,6 +151,13 @@ function unpackSave(d) {
         v: toInt(v.v, 0, 5, 0)
       };
   }
+  for (const k in isObject(d.ks) ? d.ks : {})
+    if (/^K\d{1,2}$/.test(k) && isObject(d.ks[k]))
+      s.ks[k] = {
+        q: toInt(d.ks[k].q, 0, 1e5, 0),
+        s: toInt(d.ks[k].s, 0, 1e5, 0),
+        t: toInt(d.ks[k].t, 0, 1e5, 0)
+      };
   if (isObject(d.dy))
     s.dy = {
       d: toInt(d.dy.d, 0, 1e6, 0),

@@ -18,11 +18,19 @@ function fight(m, boss) {
   scene = null;
   const help = boss && state.a == 8 ? helpersCount() : 0,
     extra = extraLevels(),
+    kapDone = kapitelCoveredCount(questionArea()),
+    kapHp = 1 + kapDone * KAPITEL_SCALING.hp,
+    kapStr = 1 + kapDone * KAPITEL_SCALING.strength,
     hp = Math.round(
-      (foe.hp || a.hp || 1) * (boss ? BOSS_HEALTH : 1) * (state.bf.e ? 0.85 : 1) * (1 + extra * GROWTH.hp)
+      (foe.hp || a.hp || 1) *
+        (boss ? BOSS_HEALTH : 1) *
+        (state.bf.e ? 0.85 : 1) *
+        (1 + extra * GROWTH.hp) *
+        kapHp
     ),
     rule = (boss ? BOSS_RULES[foe.s] : MONSTER_RULES[MONSTER_LOOKS[foe.s]?.[0]]) || {},
-    every = rule.every || TURNS_UNTIL_ATTACK;
+    baseEvery = rule.every || TURNS_UNTIL_ATTACK,
+    every = Math.max(2, baseEvery - (kapDone >= 4 ? KAPITEL_SCALING.every : 0));
   battle = {
     m,
     boss,
@@ -32,7 +40,7 @@ function fight(m, boss) {
     n: foe.n, // name
     hp: Math.round(hp * (1 - help * HELPER_POWER)),
     max: hp,
-    d: (foe.d || a.d) * (1 + extra * GROWTH.strength),
+    d: (foe.d || a.d) * (1 + extra * GROWTH.strength) * kapStr,
     extra,
     wait: state.tu < 4 ? Infinity : boss ? every : every - 1, // no strikes during the tutorial
     charge: 0,

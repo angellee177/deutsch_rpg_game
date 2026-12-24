@@ -19,6 +19,8 @@ const TIME_LIMITS = [
   ['long', 2],
   ['off', 0]
 ];
+/* Kapitel progress scaling: monsters grow as the player covers more Kapitel in the area */
+const KAPITEL_SCALING = { hp: 0.12, strength: 0.06, every: 1 };
 /* What a rule can do:
    every: strikes after this many turns      fade: quick hits do half damage
    armour: half damage until you block       reopen: turns until the armour closes again
