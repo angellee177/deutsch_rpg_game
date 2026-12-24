@@ -7,7 +7,7 @@ const vm = require('vm');
 
 const ROOT = path.join(__dirname, '..');
 const index = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const scripts = [...index.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]);
+const scripts = [...index.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]).filter(f => !f.startsWith('http'));
 const content = scripts.filter(
   f => f === 'world_data.js' || f === 'js/core/helpers.js' || f.startsWith('js/data/')
 );

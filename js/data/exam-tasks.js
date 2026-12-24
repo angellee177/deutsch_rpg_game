@@ -165,6 +165,89 @@ const READING_TASKS = [
     ]
   }
 ];
+/* ---------- Lückentexte from study plan: gap-fill reading tasks ---------- */
+READING_TASKS.push(
+  {
+    level: 'A2',
+    title: 'Lückentext: Mein Morgen',
+    text: 'Ich stehe jeden Tag um sechs Uhr auf. Dann dusche ich und frühstücke mit meiner Familie. Danach fahre ich mit dem Bus zur Arbeit, weil das Büro weit weg ist. Heute bin ich besonders glücklich, denn ich habe eine neue Aufgabe für mein Team. Am Abend gehe ich ins Fitnessstudio.',
+    questions: [
+      ['Der Erzähler fährt mit dem Auto zur Arbeit.', WRONG, 'Er fährt mit dem Bus, weil das Büro weit weg ist.'],
+      ['Er frühstückt allein.', WRONG, 'Er frühstückt mit seiner Familie.'],
+      ['Er hat eine neue Aufgabe bekommen.', RIGHT, 'Er hat eine neue Aufgabe für sein Team.']
+    ]
+  },
+  {
+    level: 'A2',
+    title: 'Lückentext: Der neue Kollege',
+    text: 'Heute kommt ein neuer Kollege in unser Team. Er hat vorher bei einer anderen Firma gearbeitet und dort viel Erfahrung gesammelt. Ich habe ihm nach dem Meeting geholfen und den Fehler im Code gefunden. Jetzt ärgere ich mich nicht mehr, denn der Server wartet auf das Update. Wir sind froh, dass alles funktioniert, und arbeiten jetzt an einem neuen Projekt.',
+    questions: [
+      ['Der neue Kollege hat keine Berufserfahrung.', WRONG, 'Er hat bei einer anderen Firma viel Erfahrung gesammelt.'],
+      ['Es gab einen Fehler im Code.', RIGHT, 'Der Erzähler hat den Fehler im Code gefunden.'],
+      ['Am Ende funktioniert der Server nicht.', WRONG, 'Sie sind froh, dass alles funktioniert.']
+    ]
+  },
+  {
+    level: 'A2',
+    title: 'Lückentext: Auf dem Markt',
+    text: 'Ich gehe jeden Samstag zum Markt. Der Markt ist neben dem Bahnhof. Die Tomaten dort sind teurer als im Supermarkt, aber sie schmecken viel besser. Ich kaufe nur Bio-Gemüse, und dann bezahle ich mit Bargeld. Ich bedanke mich bei der Verkäuferin und gehe nach Hause.',
+    questions: [
+      ['Der Markt ist weit vom Bahnhof.', WRONG, 'Der Markt ist neben dem Bahnhof.'],
+      ['Die Tomaten auf dem Markt sind billiger als im Supermarkt.', WRONG, 'Sie sind teurer, aber schmecken besser.'],
+      ['Er bezahlt mit Karte.', WRONG, 'Er bezahlt mit Bargeld.']
+    ]
+  },
+  {
+    level: 'A2',
+    title: 'Lückentext: Die neue Wohnung',
+    text: 'Ich bin letzte Woche in eine neue Wohnung umgezogen. Die Wohnung hat drei Zimmer und einen Balkon. Die Miete ist etwas mehr als vorher, aber die Wohnung hat dem Vermieter gut gefallen. Im Wohnzimmer steht schon ein Sofa, und ich habe mich über den großen Balkon sehr gefreut.',
+    questions: [
+      ['Die Wohnung hat keinen Balkon.', WRONG, 'Die Wohnung hat einen Balkon, und er ist groß.'],
+      ['Die Miete ist günstiger als vorher.', WRONG, 'Die Miete ist etwas mehr als vorher.'],
+      ['Im Wohnzimmer steht schon ein Sofa.', RIGHT, 'Das steht direkt im Text.']
+    ]
+  },
+  {
+    level: 'A2',
+    title: 'Lückentext: Beim Arzt',
+    text: 'Ich bin krank und habe Fieber. Ich gehe zum Arzt. Die Ärztin hat mich untersucht und mir gesagt, ich soll viel trinken und mich ausruhen. Sie hat mir Tabletten gegeben, und ich soll sie dreimal am Tag nehmen. In einer Woche kann ich wieder arbeiten und bin hoffentlich wieder gesund.',
+    questions: [
+      ['Der Erzähler geht zum Arzt, weil er Kopfschmerzen hat.', WRONG, 'Er hat Fieber.'],
+      ['Die Ärztin hat ihm Tabletten gegeben.', RIGHT, 'Er soll sie dreimal am Tag nehmen.'],
+      ['Er kann morgen wieder arbeiten.', WRONG, 'Er kann in einer Woche wieder arbeiten.']
+    ]
+  },
+  {
+    level: 'A2',
+    title: 'Lückentext: Die Reise',
+    text: 'Wir haben einen Urlaub geplant und sind mit dem Zug nach München gefahren. Der Zug war pünktlich, und wir haben Plätze neben dem Fenster bekommen. Wir sind drei Tage geblieben und haben viele Fotos gemacht. Das Wetter war schön, aber am letzten Tag hat es geregnet. Trotzdem wollen wir nächstes Jahr wieder fahren.',
+    questions: [
+      ['Sie sind mit dem Auto gefahren.', WRONG, 'Sie sind mit dem Zug gefahren.'],
+      ['Das Wetter war die ganze Zeit gut.', WRONG, 'Am letzten Tag hat es geregnet.'],
+      ['Sie möchten nächstes Jahr wieder hinfahren.', RIGHT, 'Trotzdem wollen sie nächstes Jahr wieder fahren.']
+    ]
+  },
+  {
+    level: 'A2',
+    title: 'Lückentext: Im Deutschkurs',
+    text: 'Ich lerne Deutsch an einer Sprachschule. Der Kurs findet dreimal pro Woche statt. Jede Stunde dauert zwei Stunden. Unsere Lehrerin ist sehr geduldig und erklärt alles zweimal. Manchmal ist die Grammatik schwer, aber ich übe jeden Tag. Im März will ich die Prüfung bestehen.',
+    questions: [
+      ['Der Kurs findet jeden Tag statt.', WRONG, 'Der Kurs findet dreimal pro Woche statt.'],
+      ['Die Lehrerin erklärt alles nur einmal.', WRONG, 'Sie erklärt alles zweimal.'],
+      ['Er möchte im März die Prüfung bestehen.', RIGHT, 'Im März will er die Prüfung bestehen.']
+    ]
+  },
+  {
+    level: 'A2',
+    title: 'Lückentext: Im Restaurant',
+    text: 'Gestern war ich mit Freunden in einem Restaurant. Wir haben einen Tisch am Fenster reserviert. Der Kellner hat uns die Speisekarte gebracht. Ich habe eine Suppe und einen Salat bestellt. Meine Freundin wollte Fisch, aber der war leider ausverkauft. Das Essen war lecker, aber die Bedienung war langsam.',
+    questions: [
+      ['Sie haben einen Tisch an der Tür bekommen.', WRONG, 'Sie haben einen Tisch am Fenster reserviert.'],
+      ['Die Freundin hat Fisch gegessen.', WRONG, 'Der Fisch war ausverkauft.'],
+      ['Die Bedienung war schnell.', WRONG, 'Die Bedienung war langsam.']
+    ]
+  }
+);
 const LISTENING_TASKS = [
   {
     level: 'A2',
