@@ -101,9 +101,67 @@ const eatLetters = s => {
   return s.replace(/[aeiouäöü]/gi, v => (n++ % 2 ? v : '_'));
 };
 
+/* ---------- Kapitel exercises from DB ---------- */
+const currentKapitel = () => {
+  if (!window.KAPITEL_DATA) return null;
+  const area = questionArea();
+  const chaptersForArea = window.KAPITEL_DATA.filter(k => k.area === area);
+  return chaptersForArea.length ? chaptersForArea[randomInt(chaptersForArea.length)] : null;
+};
+function askKapitelQuick() {
+  const kap = currentKapitel();
+  if (!kap || !window.KAPITEL_EXERCISES?.[kap.id]) return false;
+  const exercises = window.KAPITEL_EXERCISES[kap.id].filter(e => e.attack_type === 'quick');
+  if (!exercises.length) return false;
+  const e = exercises[randomInt(exercises.length)];
+  const options =
+    e.wrong_answers.length >= 2
+      ? shuffle([e.correct_answer, ...e.wrong_answers])
+      : shuffle([e.correct_answer, ...e.wrong_answers.slice(0, 2)]);
+  askChoice({
+    label: `<span class="tag">${kap.title_de}</span> ${e.prompt_en || e.exercise_type}`,
+    big: `<p class="de" lang="de">${e.prompt_de}</p>`,
+    options,
+    ok: e.correct_answer,
+    explain: e.explanation || `${e.prompt_de.replace('___', e.correct_answer)}`,
+    speak: e.prompt_de.replace('___', e.correct_answer),
+    layout: options.length === 3 ? 'three' : ''
+  });
+  return true;
+}
+function askKapitelStrong() {
+  const kap = currentKapitel();
+  if (!kap || !window.KAPITEL_EXERCISES?.[kap.id]) return false;
+  const exercises = window.KAPITEL_EXERCISES[kap.id].filter(e => e.attack_type === 'strong');
+  if (!exercises.length) return false;
+  const e = exercises[randomInt(exercises.length)];
+  const isGap = e.prompt_de.includes('___');
+  askTyped({
+    label: `<span class="tag">${kap.title_de}</span> ${e.prompt_en || 'Type the answer'}`,
+    big: isGap ? e.prompt_de : e.prompt_de,
+    answer: e.correct_answer,
+    check: a => {
+      const norm = s =>
+        s
+          .trim()
+          .toLowerCase()
+          .replace(/ä/g, 'ae')
+          .replace(/ö/g, 'oe')
+          .replace(/ü/g, 'ue')
+          .replace(/ß/g, 'ss');
+      return { right: norm(a) === norm(e.correct_answer) };
+    },
+    hint: e.hint || e.correct_answer.slice(0, 2),
+    explain: e.explanation || `${e.prompt_de.replace('___', e.correct_answer)}`,
+    speak: e.prompt_de.replace('___', e.correct_answer)
+  });
+  return true;
+}
 /* Quick hit: a word, a plural, a capital letter or a grammar question */
 function askQuestion() {
   if (!ruleOf('grammar') && !ruleOf('articles') && askChapter()) return;
+  // Try a Kapitel exercise ~40% of the time
+  if (Math.random() < 0.4 && askKapitelQuick()) return;
   const topics = knownTopics(),
     z = Math.random();
   if (ruleOf('grammar') && topics.length) return askGrammar(pickTopic(topics));
@@ -427,8 +485,16 @@ function sentenceArea() {
 function askSentence() {
   battle.done = 0;
   battle.w = null;
+  // Try Kapitel sentences for more variety
+  const kap = currentKapitel();
+  const kapSents = kap && window.KAPITEL_SENTENCES?.[kap.id];
   const chapter = chapterNow(),
-    list = chapter && Math.random() < 0.5 ? chapter.sentences : SENTENCES[Math.max(0, sentenceArea())],
+    list =
+      kapSents && Math.random() < 0.4
+        ? kapSents.map(s => [s.de, s.en, s.tip])
+        : chapter && Math.random() < 0.5
+          ? chapter.sentences
+          : SENTENCES[Math.max(0, sentenceArea())],
     [de, id, tip] = list[randomInt(list.length)],
     end = de.slice(-1),
     tk = de.slice(0, -1).split(' '),
