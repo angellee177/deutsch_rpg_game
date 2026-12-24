@@ -1,7 +1,12 @@
 /* ---------- Office: content comes from world_data.js ---------- */
 const OFFICE_DATA = window.WORLD?.office,
   OFFICE = JUNGLE + 1,
-  areaOfWord = i => (i < 180 ? Math.floor(i / 20) : i < 220 ? OFFICE : -1);
+  areaOfWord = i => {
+    // Find the area from CHARACTERS' word ranges (the source of truth)
+    for (const c of CHARACTERS) if (c.w && i >= c.w[0] && i < c.w[1]) return c.a;
+    if (OFFICE_DATA && i >= 180 && i < 220) return OFFICE;
+    return -1;
+  };
 LEVEL_OF_AREA.push('Work');
 HERO_LEVEL_FOR_AREA.push(1);
 AREAS.push({
