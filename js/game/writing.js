@@ -86,6 +86,8 @@ const plainWords = s =>
 /* One of five kinds of question. Beginners in the tutorial only type words */
 function askStrong() {
   if (state.tu < 4) return askWordTyped();
+  // Try Kapitel exercise ~35% of the time for more variety
+  if (Math.random() < 0.35 && typeof askKapitelStrong === 'function' && askKapitelStrong()) return;
   const z = Math.random(),
     words = ruleOf('articles') ? 0.7 : 0.25;
   if (z < words) return askWordTyped();
