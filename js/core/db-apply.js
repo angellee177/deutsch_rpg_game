@@ -39,6 +39,11 @@
     if (data.verbPrepositions) applyVerbPrepositions(data.verbPrepositions);
     if (data.npcDialogues) applyNpcDialogues(data.npcDialogues);
     if (data.story) applyStory(data.story);
+    if (data.kapitel) applyKapitel(data.kapitel);
+    if (data.kapitelWords) applyKapitelWords(data.kapitelWords);
+    if (data.kapitelExercises) applyKapitelExercises(data.kapitelExercises);
+    if (data.kapitelSentences) applyKapitelSentences(data.kapitelSentences);
+    if (data.xpLevels) applyXpLevels(data.xpLevels);
   }
 
   function applyWords(rows) {
@@ -170,6 +175,40 @@
     }
   }
 
+  /* ---------- Kapitel data (Netzwerk Neu A1) ---------- */
+  function applyKapitel(rows) {
+    window.KAPITEL_DATA = rows.sort((a, b) => a.sort_order - b.sort_order);
+  }
+
+  function applyKapitelWords(rows) {
+    window.KAPITEL_WORDS_DB = {};
+    for (const r of rows) {
+      if (!window.KAPITEL_WORDS_DB[r.kapitel_id]) window.KAPITEL_WORDS_DB[r.kapitel_id] = [];
+      window.KAPITEL_WORDS_DB[r.kapitel_id].push(r);
+    }
+  }
+
+  function applyKapitelExercises(rows) {
+    window.KAPITEL_EXERCISES = {};
+    for (const r of rows) {
+      if (!window.KAPITEL_EXERCISES[r.kapitel_id]) window.KAPITEL_EXERCISES[r.kapitel_id] = [];
+      window.KAPITEL_EXERCISES[r.kapitel_id].push(r);
+    }
+  }
+
+  function applyKapitelSentences(rows) {
+    window.KAPITEL_SENTENCES = {};
+    for (const r of rows) {
+      if (!window.KAPITEL_SENTENCES[r.kapitel_id]) window.KAPITEL_SENTENCES[r.kapitel_id] = [];
+      window.KAPITEL_SENTENCES[r.kapitel_id].push(r);
+    }
+  }
+
+  function applyXpLevels(rows) {
+    window.XP_LEVELS_DB = {};
+    for (const r of rows) window.XP_LEVELS_DB[r.level] = r;
+  }
+
   /* ---------- Background fetch from Supabase ---------- */
   function backgroundFetch() {
     if (!window.supabase) return;
@@ -189,7 +228,12 @@
       client.from('chapter_tasks').select('*'),
       client.from('verb_prepositions').select('*').order('id'),
       client.from('npc_dialogues').select('*').order('place,position'),
-      client.from('story').select('*')
+      client.from('story').select('*'),
+      client.from('kapitel').select('*').order('sort_order'),
+      client.from('kapitel_words').select('*').order('kapitel_id,id'),
+      client.from('kapitel_exercises').select('*').order('kapitel_id,id'),
+      client.from('kapitel_sentences').select('*').order('kapitel_id,id'),
+      client.from('xp_levels').select('*').order('level')
     ])
       .then(results => {
         const failed = results.find(r => r.error);
@@ -208,7 +252,12 @@
           chapterTasks: results[10].data,
           verbPrepositions: results[11].data,
           npcDialogues: results[12].data,
-          story: results[13].data
+          story: results[13].data,
+          kapitel: results[14].data,
+          kapitelWords: results[15].data,
+          kapitelExercises: results[16].data,
+          kapitelSentences: results[17].data,
+          xpLevels: results[18].data
         };
         try {
           sessionStorage.setItem(DB_CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
