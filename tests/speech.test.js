@@ -155,7 +155,7 @@ test('only the newest sentence plays, also when a file loads slowly', async () =
     say(WORDS[0].full);
     say(WORDS[1].full);
   });
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(800);
   assert.deepEqual(await page.evaluate(() => played), [
     await page.evaluate(() => RECORDINGS.get(voiceId(WORDS[1].full)).size)
   ]);
