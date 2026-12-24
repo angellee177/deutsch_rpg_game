@@ -222,6 +222,25 @@ CREATE TABLE kapitel_sentences (
 CREATE INDEX idx_ks_kapitel ON kapitel_sentences(kapitel_id);
 
 -- ============================================================
+-- GRAMMAR_POOL: large exercise pools by grammar category
+-- ============================================================
+CREATE TABLE grammar_pool (
+  id              SERIAL PRIMARY KEY,
+  category        TEXT NOT NULL,
+  exercise_type   TEXT NOT NULL,
+  prompt_de       TEXT NOT NULL,
+  prompt_en       TEXT NOT NULL DEFAULT '',
+  correct_answer  TEXT NOT NULL,
+  wrong_answers   JSONB NOT NULL DEFAULT '[]',
+  hint            TEXT NOT NULL DEFAULT '',
+  explanation     TEXT NOT NULL DEFAULT '',
+  difficulty      INT NOT NULL DEFAULT 1,
+  attack_type     TEXT NOT NULL DEFAULT 'quick'
+);
+CREATE INDEX idx_gp_category ON grammar_pool(category);
+CREATE INDEX idx_gp_attack ON grammar_pool(attack_type);
+
+-- ============================================================
 -- XP_LEVELS: progressive XP requirements per level
 -- ============================================================
 CREATE TABLE xp_levels (
@@ -248,12 +267,14 @@ ALTER TABLE verb_prepositions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE npc_dialogues ENABLE ROW LEVEL SECURITY;
 ALTER TABLE story ENABLE ROW LEVEL SECURITY;
 
+ALTER TABLE grammar_pool ENABLE ROW LEVEL SECURITY;
 ALTER TABLE kapitel ENABLE ROW LEVEL SECURITY;
 ALTER TABLE kapitel_words ENABLE ROW LEVEL SECURITY;
 ALTER TABLE kapitel_exercises ENABLE ROW LEVEL SECURITY;
 ALTER TABLE kapitel_sentences ENABLE ROW LEVEL SECURITY;
 ALTER TABLE xp_levels ENABLE ROW LEVEL SECURITY;
 
+CREATE POLICY "Public read" ON grammar_pool FOR SELECT USING (true);
 CREATE POLICY "Public read" ON kapitel FOR SELECT USING (true);
 CREATE POLICY "Public read" ON kapitel_words FOR SELECT USING (true);
 CREATE POLICY "Public read" ON kapitel_exercises FOR SELECT USING (true);

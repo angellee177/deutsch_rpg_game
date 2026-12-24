@@ -51,6 +51,7 @@ const fresh = () => ({
   tm: 0,
   fi: {},
   gt: {},
+  ks: {},
   tk: [],
   eq: { w: 'holz', r: 'hemd', t: '' },
   og: [],
@@ -100,7 +101,23 @@ const grammarGateCheck = a => {
     passed: required.length - missing.length
   };
 };
-const bossReadyFull = a => bossReady(a) && grammarGateCheck(a).ready;
+/* Kapitel progress: a chapter is "covered" when the player gets enough quick and strong answers right */
+const KAPITEL_THRESHOLD = { q: 6, s: 4 };
+const kapitelCovered = id => {
+  const r = state.ks?.[id];
+  return r && r.q >= KAPITEL_THRESHOLD.q && r.s >= KAPITEL_THRESHOLD.s;
+};
+const kapitelCoveredCount = area =>
+  window.KAPITEL_DATA ? window.KAPITEL_DATA.filter(k => k.area === area && kapitelCovered(k.id)).length : 0;
+const allKapitelCovered = () => !window.KAPITEL_DATA || window.KAPITEL_DATA.every(k => kapitelCovered(k.id));
+/* Kapitel gate: the area-2 boss requires all 12 Kapitel to be covered */
+const kapitelGateCheck = a => {
+  if (a !== 2 || !window.KAPITEL_DATA) return { ready: true, missing: [], total: 0, passed: 0 };
+  const all = window.KAPITEL_DATA;
+  const missing = all.filter(k => !kapitelCovered(k.id));
+  return { ready: missing.length === 0, missing, total: all.length, passed: all.length - missing.length };
+};
+const bossReadyFull = a => bossReady(a) && grammarGateCheck(a).ready && kapitelGateCheck(a).ready;
 const useCapability = n => {
   try {
     return Promise.resolve(window.claude?.use ? window.claude.use(n) : null).catch(() => null);
