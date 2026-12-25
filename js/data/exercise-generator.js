@@ -26,6 +26,15 @@ const _skillLabel = {
   sprechen: 'Sprechen'
 };
 
+/* ---------- Dedup: avoid repeating the same exercise within a session ---------- */
+const _genRecent = new Set();
+const _genDedup = key => {
+  if (_genRecent.has(key)) return false;
+  _genRecent.add(key);
+  if (_genRecent.size > 120) _genRecent.delete(_genRecent.values().next().value);
+  return true;
+};
+
 /* ---------- Generators ---------- */
 
 function _genLevel(area) {
@@ -41,75 +50,83 @@ function _pickTemplate(area, difficulty) {
 }
 
 function generateQuick(area) {
-  const tmpl = _pickTemplate(area, 'quick');
-  if (!tmpl) return null;
-  const item = _genPick(tmpl.bank);
-  const subj = tmpl.subj ? _genPick(tmpl.subj) : item.subj || '';
-  const correct = item[tmpl.f];
-  const wrongs = tmpl.wrongs(correct, item);
-  const prompt = _fill(tmpl.tpl, item, subj);
-  const english = _fill(tmpl.en, item, subj);
-  const speak = prompt.replace('___', correct);
-  const level = _genLevel(area);
-  const skill = tmpl.skill || 'grammatik';
-  const isHear = tmpl.hear && state.snd;
+  for (let _try = 0; _try < 5; _try++) {
+    const tmpl = _pickTemplate(area, 'quick');
+    if (!tmpl) return null;
+    const item = _genPick(tmpl.bank);
+    const subj = tmpl.subj ? _genPick(tmpl.subj) : item.subj || '';
+    const correct = item[tmpl.f];
+    const wrongs = tmpl.wrongs(correct, item);
+    const prompt = _fill(tmpl.tpl, item, subj);
+    const english = _fill(tmpl.en, item, subj);
+    const speak = prompt.replace('___', correct);
+    const level = _genLevel(area);
+    const skill = tmpl.skill || 'grammatik';
+    const isHear = tmpl.hear && state.snd;
 
-  const result = {
-    label: `<span class="tag">${level} · ${_skillLabel[skill] || skill}</span> ${tmpl.p}`,
-    big: isHear
-      ? `<button id="sp">Play again</button><p>${english}</p>`
-      : `<p class="de" lang="de">${prompt}</p><p>${english}</p>`,
-    options: shuffle([correct, ...wrongs]),
-    ok: correct,
-    explain: `${speak}<br>${tmpl.tip(item)}`,
-    speak,
-    layout: wrongs.length + 1 === 3 ? 'three' : '',
-    silent: isHear
-  };
-  if (isHear) {
-    result.events = { '#sp': () => say(speak) };
-    result.onShow = () => say(speak);
+    const result = {
+      label: `<span class="tag">${level} · ${_skillLabel[skill] || skill}</span> ${tmpl.p}`,
+      big: isHear
+        ? `<button id="sp">Play again</button><p>${english}</p>`
+        : `<p class="word de" lang="de">${prompt}</p><p>${english}</p>`,
+      options: shuffle([correct, ...wrongs]),
+      ok: correct,
+      explain: `${speak}<br>${tmpl.tip(item)}`,
+      speak,
+      layout: wrongs.length + 1 === 3 ? 'three' : '',
+      silent: isHear
+    };
+    if (isHear) {
+      result.events = { '#sp': () => say(speak) };
+      result.onShow = () => say(speak);
+    }
+    if (_genDedup('q:' + prompt + correct)) return result;
   }
-  return result;
+  return null;
 }
 
 function generateStrong(area) {
-  const tmpl = _pickTemplate(area, 'strong');
-  if (!tmpl) return null;
-  const item = _genPick(tmpl.bank);
-  const subj = tmpl.subj ? _genPick(tmpl.subj) : '';
-  const correct = item[tmpl.f];
-  const prompt = _fill(tmpl.tpl, item, subj);
-  const english = _fill(tmpl.en || '', item, subj);
-  const speak = prompt.replace('___', correct);
-  const level = _genLevel(area);
-  const skill = tmpl.skill || 'grammatik';
-  const isHear = tmpl.hear && state.snd;
+  for (let _try = 0; _try < 5; _try++) {
+    const tmpl = _pickTemplate(area, 'strong');
+    if (!tmpl) return null;
+    const item = _genPick(tmpl.bank);
+    const subj = tmpl.subj ? _genPick(tmpl.subj) : '';
+    const correct = item[tmpl.f];
+    const prompt = _fill(tmpl.tpl, item, subj);
+    const english = _fill(tmpl.en || '', item, subj);
+    const speak = prompt.replace('___', correct);
+    const level = _genLevel(area);
+    const skill = tmpl.skill || 'grammatik';
+    const isHear = tmpl.hear && state.snd;
 
-  const result = {
-    label: `<span class="tag">${level} · ${_skillLabel[skill] || skill}</span> ${tmpl.p}`,
-    big: isHear ? '<button type="button" id="sp">Play again</button>' : prompt,
-    answer: correct,
-    check: a => {
-      const norm = s =>
-        s
-          .trim()
-          .toLowerCase()
-          .replace(/ä/g, 'ae')
-          .replace(/ö/g, 'oe')
-          .replace(/ü/g, 'ue')
-          .replace(/ß/g, 'ss');
-      return { right: norm(a) === norm(correct) };
-    },
-    hint: tmpl.hint ? tmpl.hint(item) : correct.slice(0, 2),
-    explain: `${speak}<br>${english ? english + '<br>' : ''}${tmpl.tip(item)}`,
-    speak
-  };
-  if (isHear) {
-    result.events = { '#sp': () => say(speak) };
-    result.long = true;
+    const result = {
+      label: `<span class="tag">${level} · ${_skillLabel[skill] || skill}</span> ${tmpl.p}`,
+      big: isHear
+        ? '<button type="button" id="sp">Play again</button>'
+        : `<span class="word">${prompt}</span>`,
+      answer: correct,
+      check: a => {
+        const norm = s =>
+          s
+            .trim()
+            .toLowerCase()
+            .replace(/ä/g, 'ae')
+            .replace(/ö/g, 'oe')
+            .replace(/ü/g, 'ue')
+            .replace(/ß/g, 'ss');
+        return { right: norm(a) === norm(correct) };
+      },
+      hint: tmpl.hint ? tmpl.hint(item) : correct.slice(0, 2),
+      explain: `${speak}<br>${english ? english + '<br>' : ''}${tmpl.tip(item)}`,
+      speak
+    };
+    if (isHear) {
+      result.events = { '#sp': () => say(speak) };
+      result.long = true;
+    }
+    if (_genDedup('s:' + prompt + correct)) return result;
   }
-  return result;
+  return null;
 }
 
 function generateSentence(area) {
