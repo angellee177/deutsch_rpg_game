@@ -1,20 +1,162 @@
-/* ---------- AI Tutor: licht-german-tutor via transformers.js ----------
-   Loads on demand when a player first clicks "Quiz me!" on an NPC.
-   Generates contextual German grammar quizzes using the NPC's vocabulary.
-   Falls back to static folk questions if the model can't load.
-   Runs entirely in-browser via WebGPU — nothing leaves the device. */
+/* ---------- AI Tutor + Whisper STT via transformers.js ----------
+   Two models, both loaded on demand, both run in-browser via WebGPU:
+   1. licht-german-tutor (3B, 2.2 GB) — German grammar quizzes and speaking exam partner
+   2. Xenova/whisper-small (244M, 184 MB) — speech-to-text for German dictation
+   Falls back to static questions / browser SpeechRecognition if models can't load.
+   Nothing leaves the device. */
 
 const AI_MODEL = 'lamplitlabs/licht-german-tutor';
 const AI_REVISION = 'v16';
+const WHISPER_MODEL = 'Xenova/whisper-small';
 let _aiPipeline = null;
 let _aiLoading = false;
 let _aiReady = false;
 let _aiFailed = false;
+let _whisperPipeline = null;
+let _whisperLoading = false;
+let _whisperReady = false;
+let _whisperFailed = false;
+let _transformers = null;
 
 /* Check if the browser supports WebGPU */
 const aiSupported = () => typeof navigator !== 'undefined' && !!navigator.gpu;
 
-/* Load transformers.js and the model on demand */
+/* Load transformers.js library once (shared by all models) */
+async function _loadTransformers() {
+  if (_transformers) return _transformers;
+  _transformers = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3');
+  return _transformers;
+}
+
+/* ============================================================
+   WHISPER: speech-to-text for German dictation
+   ============================================================ */
+
+/* Load Whisper model on demand */
+async function whisperLoad(onProgress) {
+  if (_whisperReady) return true;
+  if (_whisperFailed || _whisperLoading) return false;
+
+  _whisperLoading = true;
+  try {
+    const { pipeline } = await _loadTransformers();
+    if (onProgress) onProgress('Loading speech recognition (184 MB)...', 0);
+
+    _whisperPipeline = await pipeline('automatic-speech-recognition', WHISPER_MODEL, {
+      dtype: 'q8',
+      device: aiSupported() ? 'webgpu' : 'wasm',
+      progress_callback: p => {
+        if (onProgress && p.status === 'progress') {
+          const pct = Math.round((p.loaded / p.total) * 100) || 0;
+          onProgress(`Downloading speech model... ${pct}%`, pct);
+        }
+      }
+    });
+
+    _whisperReady = true;
+    _whisperLoading = false;
+    return true;
+  } catch (e) {
+    console.warn('Whisper failed to load:', e.message);
+    _whisperFailed = true;
+    _whisperLoading = false;
+    return false;
+  }
+}
+
+/* Transcribe audio blob to German text */
+async function whisperTranscribe(audioData) {
+  if (!_whisperReady || !_whisperPipeline) return null;
+  try {
+    const result = await _whisperPipeline(audioData, {
+      language: 'de',
+      task: 'transcribe'
+    });
+    return result?.text?.trim() || null;
+  } catch (e) {
+    console.warn('Whisper transcription failed:', e.message);
+    return null;
+  }
+}
+
+/* Record from microphone, transcribe with Whisper, return text */
+function whisperListen(target) {
+  if (!navigator.mediaDevices?.getUserMedia) {
+    target.problem('Microphone not available in this browser.');
+    return;
+  }
+
+  let mediaRecorder = null;
+  let audioChunks = [];
+  let stream = null;
+
+  target.state('starting');
+  target.problem('');
+
+  navigator.mediaDevices
+    .getUserMedia({ audio: { channelCount: 1, sampleRate: 16000 } })
+    .then(s => {
+      stream = s;
+      mediaRecorder = new MediaRecorder(s, { mimeType: 'audio/webm' });
+      audioChunks = [];
+
+      mediaRecorder.ondataavailable = e => {
+        if (e.data.size > 0) audioChunks.push(e.data);
+      };
+
+      mediaRecorder.onstop = async () => {
+        stream.getTracks().forEach(t => t.stop());
+        target.state('finishing');
+        target.partial('Transcribing...');
+
+        const blob = new Blob(audioChunks, { type: 'audio/webm' });
+        const arrayBuffer = await blob.arrayBuffer();
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
+        const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
+        const float32 = audioBuffer.getChannelData(0);
+
+        const text = await whisperTranscribe(float32);
+        if (text) {
+          target.final(text + ' ');
+        } else {
+          target.problem('Could not understand. Try again.');
+        }
+        target.partial('');
+        target.state('idle');
+        soundMode(false);
+      };
+
+      mediaRecorder.start();
+      target.state('listening');
+
+      /* Store recorder so stopWhisper can access it */
+      window._whisperRecorder = mediaRecorder;
+    })
+    .catch(e => {
+      target.state('idle');
+      soundMode(false);
+      if (e.name === 'NotAllowedError')
+        target.problem('Microphone access denied. Please allow it and try again.');
+      else target.problem('Could not start microphone: ' + e.message);
+    });
+}
+
+function stopWhisper() {
+  if (window._whisperRecorder && window._whisperRecorder.state === 'recording') {
+    window._whisperRecorder.stop();
+    window._whisperRecorder = null;
+    return true;
+  }
+  return false;
+}
+
+const whisperActive = () => window._whisperRecorder?.state === 'recording';
+
+/* ============================================================
+   AI TUTOR: licht-german-tutor for quizzes + speaking exam
+   ============================================================ */
+
+/* Load AI tutor model on demand */
 async function aiLoad(onProgress) {
   if (_aiReady) return true;
   if (_aiFailed) return false;
@@ -26,8 +168,7 @@ async function aiLoad(onProgress) {
 
   _aiLoading = true;
   try {
-    /* Dynamically import transformers.js from CDN */
-    const { pipeline } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3');
+    const { pipeline } = await _loadTransformers();
 
     if (onProgress) onProgress('Loading AI tutor (2.2 GB on first use)...', 0);
 
@@ -117,6 +258,28 @@ async function aiQuizOrFolk(npc) {
   const q = fresh[randomInt(fresh.length)];
   npc._lastAiQ = q;
   return q;
+}
+
+/* AI replacement for Claude's askClaude() — used by speaking exam */
+async function aiSample(prompt, options = {}) {
+  if (!_aiReady) {
+    const ok = await aiLoad();
+    if (!ok) throw { code: 'unavailable', message: 'AI model could not load' };
+  }
+
+  const messages = [
+    { role: 'system', content: prompt.split('\n\n')[0] || prompt },
+    { role: 'user', content: prompt.split('\n\n').slice(1).join('\n\n') || prompt }
+  ];
+
+  const out = await _aiPipeline(messages, {
+    max_new_tokens: 300,
+    do_sample: false
+  });
+
+  const text = out[0].generated_text.at(-1).content;
+  if (options.onText) options.onText({ text });
+  return text;
 }
 
 /* Show loading UI while model downloads, then start quiz */

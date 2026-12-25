@@ -108,7 +108,13 @@ const examBox = $('ex'),
 let examState = null,
   examTimer = 0,
   askClaude;
-const claudeReady = useCapability('sample').then(s => (askClaude = s || null));
+const claudeReady = useCapability('sample').then(s => {
+  askClaude = s || null;
+  /* If Claude is not available, try the free AI tutor as fallback */
+  if (!askClaude && typeof aiSample === 'function') {
+    askClaude = (prompt, options) => aiSample(prompt, options);
+  }
+});
 const examNote = t => {
   const n = $('nt');
   if (n) n.textContent = t;

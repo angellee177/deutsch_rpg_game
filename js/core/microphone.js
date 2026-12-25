@@ -56,13 +56,15 @@ useCapability('dictation').then(d => {
     micTarget?.state(['idle', 'starting', 'listening'].includes(name) ? name : 'finishing');
   });
 });
-const micActive = () => !!dictation?.active() || !!recogniser;
+const micActive = () =>
+  !!dictation?.active() || !!recogniser || (typeof whisperActive === 'function' && whisperActive());
 /* Call this straight from a click: browsers only open the microphone then */
 function startMic(target) {
   micTarget = target;
   stopSpeaking();
   soundMode(true);
   target.problem('');
+  /* Priority 1: Claude dictation (when running inside Claude) */
   if (dictation)
     return void dictation.start({ language: 'de' }).catch(e => {
       if (e?.code == 'stopped') return;
@@ -70,6 +72,12 @@ function startMic(target) {
       target.state('idle');
       target.problem(e?.code == 'unavailable' ? KEYBOARD_HINT : MIC_TEXT[e?.code] || MIC_TEXT.other);
     });
+  /* Priority 2: Whisper (free, in-browser, high accuracy) */
+  if (typeof _whisperReady !== 'undefined' && _whisperReady) {
+    micReport = 'whisper';
+    return whisperListen(target);
+  }
+  /* Priority 3: Browser SpeechRecognition */
   const Recogniser = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!Recogniser || recogniserBlocked) {
     if (!Recogniser) micReport = 'no speech recognition in this browser';
@@ -143,6 +151,7 @@ function startMic(target) {
 /* Resolves when the last words have arrived */
 function stopMic() {
   if (dictation?.active()) return dictation.stop().catch(() => {});
+  if (typeof stopWhisper === 'function' && stopWhisper()) return Promise.resolve();
   if (!recogniser) return Promise.resolve();
   const r = recogniser;
   return new Promise(done => {
