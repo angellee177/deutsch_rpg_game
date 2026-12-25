@@ -151,6 +151,7 @@ function useThing(o) {
     if (bossReadyFull(state.a))
       return state.a == 8 && !seenScene('pre8') ? playScene('pre8', () => fight(null, 1)) : fight(null, 1);
     if (bossReady(state.a) && !grammarGateCheck(state.a).ready) return grammarGateBlock(state.a);
+    if (bossReady(state.a) && !kapitelGateCheck(state.a).ready) return kapitelGateBlock(state.a);
     return talk(A.boss.n, 'Du bist noch zu schwach!', 'You are still too weak! ' + quest(), [
       ['Step back', () => explore()]
     ]);
