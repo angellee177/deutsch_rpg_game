@@ -88,10 +88,10 @@ function askStrong() {
   if (state.tu < 4) return askWordTyped();
   // Always try Kapitel exercise first when DB data is available
   if (typeof askKapitelStrong === 'function' && askKapitelStrong()) return;
-  // Try grammar pool ~30% of the time
+  // Try grammar pool
   if (Math.random() < 0.3 && typeof askGrammarPoolStrong === 'function' && askGrammarPoolStrong()) return;
-  // Try generated strong exercise (mixed skills per CEFR level) ~35% of the time
-  if (Math.random() < 0.35 && typeof generateStrong === 'function') {
+  // Always try generated exercise first — avoids repeating the same few words at low levels
+  if (typeof generateStrong === 'function') {
     const gen = generateStrong(questionArea());
     if (gen) {
       askTyped(gen);

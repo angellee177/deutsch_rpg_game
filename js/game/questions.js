@@ -224,10 +224,10 @@ function askQuestion() {
   if (!ruleOf('grammar') && !ruleOf('articles') && askChapter()) return;
   // Always try Kapitel exercise first when DB data is available
   if (askKapitelQuick()) return;
-  // Try grammar pool ~30% of the time for extra variety
+  // Try grammar pool
   if (Math.random() < 0.3 && askGrammarPoolQuick()) return;
-  // Try generated exercise (mixed skills per CEFR level) ~40% of the time
-  if (Math.random() < 0.4 && typeof generateQuick === 'function') {
+  // Always try generated exercise — ensures variety even with few learned words
+  if (typeof generateQuick === 'function') {
     const gen = generateQuick(questionArea());
     if (gen) {
       askChoice(gen);
@@ -559,9 +559,8 @@ function askSentence() {
   battle.done = 0;
   battle.w = null;
   // Try generated sentence (K7-K12) ~30% of the time, then Kapitel, then static
-  const genSent = Math.random() < 0.3 && typeof generateSentence === 'function'
-    ? generateSentence(questionArea())
-    : null;
+  const genSent =
+    Math.random() < 0.3 && typeof generateSentence === 'function' ? generateSentence(questionArea()) : null;
   const kap = currentKapitel();
   const kapSents = kap && window.KAPITEL_SENTENCES?.[kap.id];
   const chapter = chapterNow(),
