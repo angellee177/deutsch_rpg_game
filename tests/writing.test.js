@@ -86,7 +86,8 @@ test('strong questions vary, do not repeat, and can all be answered', async () =
       kinds[label] = (kinds[label] || 0) + 1;
       const wordEl = panelBox.querySelector('.word');
       const word = wordEl ? wordEl.textContent : panelBox.querySelector('p.de')?.textContent || '';
-      if (/^(A1|A2|B1|B2) /.test(label) && !label.includes('Listen') && word) tasks.push(label + word);
+      if (/^(A1|A2|B1|B2) /.test(label) && !label.includes('Listen') && word)
+        tasks.push(label + word + battle.ok);
       $('ans').value = battle.ok;
       $('fm').requestSubmit();
       if (!panelBox.querySelector('.fb.y')) return 'not accepted: ' + label + word + ' / ' + battle.ok;
