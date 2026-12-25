@@ -343,7 +343,39 @@ const CHARACTERS = [
       'Guten Morgen! Der Wortfresser hat unsere Wörter gestohlen.',
       'Good morning! The Wortfresser has stolen our words. Take my first ones.'
     ],
-    b: ['Du lernst schnell!', 'You learn fast!']
+    b: ['Du lernst schnell!', 'You learn fast!'],
+    folk: [
+      [
+        'Was bedeutet "danke"?',
+        'What does "danke" mean?',
+        ['thank you', 'please', 'good morning'],
+        'danke = thank you.'
+      ],
+      [
+        'Was bedeutet "bitte"?',
+        'What does "bitte" mean?',
+        ['please', 'thank you', 'goodbye'],
+        "bitte = please or you're welcome."
+      ],
+      [
+        'Ist "Frau" maskulin oder feminin?',
+        'Is "Frau" masculine or feminine?',
+        ['feminin: die Frau', 'maskulin: der Frau', 'neutral: das Frau'],
+        'die Frau = feminine.'
+      ],
+      [
+        'Was ist der Plural von "Kind"?',
+        'What is the plural of "Kind"?',
+        ['Kinder', 'Kinds', 'Kindern'],
+        'das Kind, die Kinder.'
+      ],
+      [
+        'Wie sagt man "good morning"?',
+        'How do you say "good morning"?',
+        ['guten Morgen', 'guten Tag', 'guten Abend'],
+        'guten Morgen = good morning.'
+      ]
+    ]
   },
   {
     a: 0,
@@ -358,7 +390,34 @@ const CHARACTERS = [
       d: '#c9bfb2'
     },
     t: ['Hast du Hunger? Hier ist Brot!', 'Are you hungry? Here is some bread! Learn the food words.'],
-    b: ['Guten Appetit!', 'Enjoy your meal!']
+    b: ['Guten Appetit!', 'Enjoy your meal!'],
+    folk: [
+      [
+        'Was isst man zum Frühstück?',
+        'What do you eat for breakfast?',
+        ['Brot mit Käse', 'Brot mit Auto', 'Käse mit Haus'],
+        'Brot = bread, Käse = cheese.'
+      ],
+      [
+        'Was ist "Apfel" auf Englisch?',
+        'What is "Apfel" in English?',
+        ['apple', 'egg', 'water'],
+        'der Apfel = apple.'
+      ],
+      [
+        'Welcher Artikel hat "Wasser"?',
+        'Which article does "Wasser" take?',
+        ['das', 'der', 'die'],
+        'das Wasser = neuter.'
+      ],
+      [
+        'Was ist der Plural von "Apfel"?',
+        'What is the plural of "Apfel"?',
+        ['Äpfel', 'Appeln', 'Apfels'],
+        'der Apfel, die Äpfel (umlaut).'
+      ],
+      ['Ich ___ Milch.', 'I drink milk.', ['trinke', 'trinkst', 'trinken'], 'ich trinke (ich takes -e).']
+    ]
   },
   {
     a: 0,
@@ -372,7 +431,34 @@ const CHARACTERS = [
       d: '#a02a4d'
     },
     t: ['Willkommen in meinem Haus!', 'Welcome to my house! Let me show you what is inside.'],
-    b: ['Bis bald!', 'See you soon!']
+    b: ['Bis bald!', 'See you soon!'],
+    folk: [
+      [
+        'Was ist "Tür" auf Englisch?',
+        'What is "Tür" in English?',
+        ['door', 'table', 'chair'],
+        'die Tür = door.'
+      ],
+      [
+        'Was ist der Plural von "Stuhl"?',
+        'What is the plural of "Stuhl"?',
+        ['Stühle', 'Stuhle', 'Stühlen'],
+        'der Stuhl, die Stühle (umlaut + e).'
+      ],
+      ['Das Haus ist sehr ___.', 'The house is very big.', ['groß', 'klein', 'rot'], 'groß = big.'],
+      [
+        'Was ist das Gegenteil von "groß"?',
+        'What is the opposite of "groß"?',
+        ['klein', 'rot', 'gut'],
+        'groß = big, klein = small.'
+      ],
+      [
+        'Welcher Artikel hat "Fenster"?',
+        'Which article does "Fenster" take?',
+        ['das', 'der', 'die'],
+        'das Fenster = neuter.'
+      ]
+    ]
   },
   {
     a: 1,
@@ -387,7 +473,34 @@ const CHARACTERS = [
       d: '#33562a'
     },
     t: ['Leise! Hörst du die Tiere?', 'Quiet! Can you hear the animals?'],
-    b: ['Viel Glück!', 'Good luck!']
+    b: ['Viel Glück!', 'Good luck!'],
+    folk: [
+      [
+        'Wie heißt "dog" auf Deutsch?',
+        'How do you say "dog" in German?',
+        ['der Hund', 'die Katze', 'der Vogel'],
+        'der Hund = dog.'
+      ],
+      [
+        'Was ist der Plural von "Hund"?',
+        'What is the plural of "Hund"?',
+        ['Hunde', 'Hünde', 'Hunds'],
+        'der Hund, die Hunde.'
+      ],
+      [
+        'Was bedeutet "sehen"?',
+        'What does "sehen" mean?',
+        ['to see', 'to hear', 'to run'],
+        'sehen = to see, hören = to hear.'
+      ],
+      ['Er ___ einen Vogel.', 'He sees a bird.', ['sieht', 'seht', 'sehen'], 'sehen: er sieht (e→ie).'],
+      [
+        'Welches Tier kann fliegen?',
+        'Which animal can fly?',
+        ['der Vogel', 'der Hund', 'der Fisch'],
+        'der Vogel = bird.'
+      ]
+    ]
   },
   {
     a: 1,
@@ -401,7 +514,39 @@ const CHARACTERS = [
       d: '#38918b'
     },
     t: ['Die Natur hat viele Namen.', 'Nature has many names. Listen closely.'],
-    b: ['Der Wald dankt dir.', 'The forest thanks you.']
+    b: ['Der Wald dankt dir.', 'The forest thanks you.'],
+    folk: [
+      [
+        'Was ist "Baum" auf Englisch?',
+        'What is "Baum" in English?',
+        ['tree', 'flower', 'river'],
+        'der Baum = tree.'
+      ],
+      [
+        'Welcher Artikel hat "Blume"?',
+        'Which article does "Blume" take?',
+        ['die', 'der', 'das'],
+        'die Blume = feminine.'
+      ],
+      [
+        'Was ist der Plural von "Berg"?',
+        'What is the plural of "Berg"?',
+        ['Berge', 'Bürge', 'Bergs'],
+        'der Berg, die Berge.'
+      ],
+      [
+        'Die Sonne ___ am Himmel.',
+        'The sun shines in the sky.',
+        ['scheint', 'regnet', 'schneit'],
+        'scheinen = to shine.'
+      ],
+      [
+        'Es regnet. Was braucht man?',
+        'It is raining. What do you need?',
+        ['einen Regenschirm', 'eine Sonne', 'einen Berg'],
+        'der Regen = rain.'
+      ]
+    ]
   },
   {
     a: 1,
@@ -419,7 +564,24 @@ const CHARACTERS = [
       'Ich gehe durch die ganze Welt!',
       'I walk all around the world! These words are about colours and movement.'
     ],
-    b: ['Gute Reise!', 'Have a good trip!']
+    b: ['Gute Reise!', 'Have a good trip!'],
+    folk: [
+      ['Welche Farbe hat der Himmel?', 'What colour is the sky?', ['blau', 'rot', 'grün'], 'blau = blue.'],
+      [
+        'Was ist das Gegenteil von "gehen"?',
+        'What is the opposite of "gehen"?',
+        ['kommen', 'laufen', 'schlafen'],
+        'gehen = to go, kommen = to come.'
+      ],
+      ['Er ___ sehr schnell.', 'He runs very fast.', ['läuft', 'lauft', 'laufen'], 'laufen: er läuft (a→ä).'],
+      [
+        'Was bedeutet "schlafen"?',
+        'What does "schlafen" mean?',
+        ['to sleep', 'to run', 'to go'],
+        'schlafen = to sleep.'
+      ],
+      ['Welche Farbe hat Gras?', 'What colour is grass?', ['grün', 'blau', 'rot'], 'grün = green.']
+    ]
   },
   {
     a: 2,
@@ -434,7 +596,34 @@ const CHARACTERS = [
       d: '#5d6780'
     },
     t: ['Halt! Die Burg ist gefährlich.', 'Stop! The castle is dangerous. You will need these words.'],
-    b: ['Sei mutig!', 'Be brave!']
+    b: ['Sei mutig!', 'Be brave!'],
+    folk: [
+      [
+        'Was ist "Schlüssel" auf Englisch?',
+        'What is "Schlüssel" in English?',
+        ['key', 'book', 'letter'],
+        'der Schlüssel = key.'
+      ],
+      [
+        'Was ist der Plural von "Buch"?',
+        'What is the plural of "Buch"?',
+        ['Bücher', 'Buchs', 'Büche'],
+        'das Buch, die Bücher (umlaut + er).'
+      ],
+      [
+        'Ich ___ einen Brief.',
+        'I write a letter.',
+        ['schreibe', 'schreibst', 'schreiben'],
+        'ich schreibe (ich takes -e).'
+      ],
+      [
+        'Was bedeutet "öffnen"?',
+        'What does "öffnen" mean?',
+        ['to open', 'to read', 'to write'],
+        'öffnen = to open.'
+      ],
+      ['Er ___ ein Buch.', 'He reads a book.', ['liest', 'lest', 'lesen'], 'lesen: er liest (e→ie).']
+    ]
   },
   {
     a: 2,
@@ -448,7 +637,34 @@ const CHARACTERS = [
       d: '#243f66'
     },
     t: ['Keine Zeit, keine Zeit!', 'No time, no time! Quick, learn the time words.'],
-    b: ['Tick, tack!', 'Tick, tock!']
+    b: ['Tick, tack!', 'Tick, tock!'],
+    folk: [
+      [
+        'Was bedeutet "heute"?',
+        'What does "heute" mean?',
+        ['today', 'tomorrow', 'yesterday'],
+        'heute = today.'
+      ],
+      [
+        'Was ist das Gegenteil von "gestern"?',
+        'What is the opposite of "gestern"?',
+        ['morgen', 'heute', 'jetzt'],
+        'gestern = yesterday, morgen = tomorrow.'
+      ],
+      [
+        'Wie viel Uhr ist es? 7:00',
+        'What time is it?',
+        ['sieben Uhr', 'acht Uhr', 'sechs Uhr'],
+        "sieben Uhr = 7 o'clock."
+      ],
+      ['Was bedeutet "Nacht"?', 'What does "Nacht" mean?', ['night', 'day', 'time'], 'die Nacht = night.'],
+      [
+        'Er fragt: "___ ist es?"',
+        'He asks: "What time is it?"',
+        ['Wie viel Uhr', 'Wo', 'Warum'],
+        'Wie viel Uhr ist es? = What time is it?'
+      ]
+    ]
   },
   {
     a: 2,
@@ -463,7 +679,19 @@ const CHARACTERS = [
       d: '#b54379'
     },
     t: ['Kannst du uns helfen?', 'Can you help us? These are the last words of the castle.'],
-    b: ['Du bist unser Held!', 'You are our hero!']
+    b: ['Du bist unser Held!', 'You are our hero!'],
+    folk: [
+      ['___ ist das?', 'Who is that?', ['Wer', 'Wo', 'Warum'], 'Wer = who, Wo = where, Warum = why.'],
+      ['Was bedeutet "müde"?', 'What does "müde" mean?', ['tired', 'happy', 'hungry'], 'müde = tired.'],
+      [
+        'Was ist das Gegenteil von "müde"?',
+        'What is the opposite of "müde"?',
+        ['wach', 'glücklich', 'traurig'],
+        'müde = tired, wach = awake.'
+      ],
+      ['Er ___ mir.', 'He helps me.', ['hilft', 'helft', 'helfen'], 'helfen: er hilft (e→i).'],
+      ['Ich bin sehr ___.', 'I am very happy.', ['glücklich', 'müde', 'groß'], 'glücklich = happy.']
+    ]
   },
   /* --- New NPCs: Netzwerk Neu A1 vocabulary --- */
   {
@@ -477,7 +705,34 @@ const CHARACTERS = [
       'Hallo! Woher kommst du?',
       'Hello! Where are you from? Learn about languages, countries and hobbies.'
     ],
-    b: ['Tschüss! Bis bald!', 'Bye! See you soon!']
+    b: ['Tschüss! Bis bald!', 'Bye! See you soon!'],
+    folk: [
+      ['Woher ___ du?', 'Where do you come from?', ['kommst', 'komme', 'kommen'], 'du takes -st: kommst.'],
+      [
+        'Welcher Artikel hat "Hobby"?',
+        'Which article does "Hobby" take?',
+        ['das', 'der', 'die'],
+        'das Hobby = neuter.'
+      ],
+      [
+        'Was bedeutet "arbeiten"?',
+        'What does "arbeiten" mean?',
+        ['to work', 'to play', 'to live'],
+        'arbeiten = to work.'
+      ],
+      [
+        'Ich ___ Deutsch und Englisch.',
+        'I speak German and English.',
+        ['spreche', 'sprichst', 'sprechen'],
+        'ich spreche (ich takes -e).'
+      ],
+      [
+        'Was ist "Beruf" auf Englisch?',
+        'What is "Beruf" in English?',
+        ['profession', 'hobby', 'sport'],
+        'der Beruf = profession.'
+      ]
+    ]
   },
   {
     a: 0,
@@ -488,7 +743,34 @@ const CHARACTERS = [
     hat: '#d9822b',
     p: { h: '#c8502a', c: '#4b7a3c', d: '#33562a' },
     t: ['Willkommen auf dem Markt!', 'Welcome to the market! Learn the food and cooking words.'],
-    b: ['Alles frisch!', 'Everything is fresh!']
+    b: ['Alles frisch!', 'Everything is fresh!'],
+    folk: [
+      [
+        'Was ist "Kartoffel" auf Englisch?',
+        'What is "Kartoffel" in English?',
+        ['potato', 'tomato', 'egg'],
+        'die Kartoffel = potato.'
+      ],
+      [
+        'Welcher Artikel hat "Gemüse"?',
+        'Which article does "Gemüse" take?',
+        ['das', 'der', 'die'],
+        'das Gemüse = neuter.'
+      ],
+      [
+        'Was bedeutet "kochen"?',
+        'What does "kochen" mean?',
+        ['to cook', 'to eat', 'to drink'],
+        'kochen = to cook.'
+      ],
+      ['Er ___ gern Kuchen.', 'He likes baking cake.', ['backt', 'backe', 'backen'], 'backen: er backt.'],
+      [
+        'Was ist der Plural von "Ei"?',
+        'What is the plural of "Ei"?',
+        ['Eier', 'Eis', 'Eien'],
+        'das Ei, die Eier.'
+      ]
+    ]
   },
   {
     a: 1,
@@ -498,7 +780,39 @@ const CHARACTERS = [
     w: [80, 90],
     p: { h: '#c8502a', c: '#c23b4e', d: '#8b2435' },
     t: ['Meine Familie ist groß!', 'My family is big! Learn the family and time words.'],
-    b: ['Bis morgen!', 'See you tomorrow!']
+    b: ['Bis morgen!', 'See you tomorrow!'],
+    folk: [
+      [
+        'Was ist "Schwester" auf Englisch?',
+        'What is "Schwester" in English?',
+        ['sister', 'brother', 'mother'],
+        'die Schwester = sister.'
+      ],
+      [
+        'Der Vater ___ um sechs Uhr auf.',
+        'The father gets up at six.',
+        ['steht', 'stehe', 'stehen'],
+        'aufstehen: er steht ... auf.'
+      ],
+      [
+        'Was bedeutet "frühstücken"?',
+        'What does "frühstücken" mean?',
+        ['to have breakfast', 'to get up', 'to sleep'],
+        'frühstücken = to have breakfast.'
+      ],
+      [
+        'Wie viel Uhr ist es? 6:30',
+        'What time is it? 6:30',
+        ['halb sieben', 'halb sechs', 'sechs Uhr'],
+        'halb sieben = half past six (6:30).'
+      ],
+      [
+        'Was ist der Plural von "Mutter"?',
+        'What is the plural of "Mutter"?',
+        ['Mütter', 'Mutters', 'Muttern'],
+        'die Mutter, die Mütter (umlaut).'
+      ]
+    ]
   },
   {
     a: 1,
@@ -508,7 +822,29 @@ const CHARACTERS = [
     w: [90, 100],
     p: { h: '#e4dfea', c: '#ffffff', d: '#c9d4e2' },
     t: ['Wo tut es weh?', 'Where does it hurt? Learn the body parts and health words.'],
-    b: ['Gute Besserung!', 'Get well soon!']
+    b: ['Gute Besserung!', 'Get well soon!'],
+    folk: [
+      ['Was bedeutet "Kopf"?', 'What does "Kopf" mean?', ['head', 'arm', 'leg'], 'der Kopf = head.'],
+      ['Mein Bauch tut ___.', 'My belly hurts.', ['weh', 'gut', 'schön'], 'wehtun: tut weh = hurts.'],
+      [
+        'Was ist "Krankenhaus" auf Englisch?',
+        'What is "Krankenhaus" in English?',
+        ['hospital', 'pharmacy', 'doctor'],
+        'das Krankenhaus = hospital.'
+      ],
+      [
+        'Was ist der Plural von "Hand"?',
+        'What is the plural of "Hand"?',
+        ['Hände', 'Hands', 'Handen'],
+        'die Hand, die Hände (umlaut + e).'
+      ],
+      [
+        'Du ___ eine Tablette nehmen.',
+        'You should take a pill.',
+        ['sollst', 'musst', 'darfst'],
+        "sollen: du sollst (doctor's advice)."
+      ]
+    ]
   },
   {
     a: 2,
@@ -518,7 +854,39 @@ const CHARACTERS = [
     w: [100, 110],
     p: { h: '#e2a02d', c: '#5cc7c0', d: '#38918b' },
     t: ['Wie sieht dein Zimmer aus?', 'What does your room look like? Learn rooms, furniture and colours.'],
-    b: ['Schön gemütlich!', 'Nice and cosy!']
+    b: ['Schön gemütlich!', 'Nice and cosy!'],
+    folk: [
+      [
+        'Welcher Artikel hat "Küche"?',
+        'Which article does "Küche" take?',
+        ['die', 'der', 'das'],
+        'die Küche = feminine.'
+      ],
+      [
+        'Was ist das Gegenteil von "weiß"?',
+        'What is the opposite of "weiß"?',
+        ['schwarz', 'gelb', 'rot'],
+        'weiß = white, schwarz = black.'
+      ],
+      [
+        'Das Bild hängt ___ der Wand.',
+        'The picture hangs on the wall.',
+        ['an', 'auf', 'in'],
+        'Wo? an + Dativ: an der Wand.'
+      ],
+      [
+        'Ich ___ die Lampe auf den Tisch.',
+        'I put the lamp on the table.',
+        ['stelle', 'stehe', 'lege'],
+        'stellen = put upright (action).'
+      ],
+      [
+        'Was bedeutet "gemütlich"?',
+        'What does "gemütlich" mean?',
+        ['cosy', 'cheap', 'dark'],
+        'gemütlich = cosy.'
+      ]
+    ]
   },
   {
     a: 2,
@@ -529,6 +897,33 @@ const CHARACTERS = [
     hat: '#2c5a35',
     p: { h: '#7a4422', c: '#d9822b', d: '#a35c17' },
     t: ['Ich fahre gern mit dem Zug!', 'I like travelling by train! Learn clothing and transport words.'],
-    b: ['Gute Reise!', 'Have a good trip!']
+    b: ['Gute Reise!', 'Have a good trip!'],
+    folk: [
+      [
+        'Wie heißt "train" auf Deutsch?',
+        'How do you say "train" in German?',
+        ['der Zug', 'das Auto', 'das Fahrrad'],
+        'der Zug = train.'
+      ],
+      ['Wir fahren ___ dem Zug.', 'We travel by train.', ['mit', 'auf', 'in'], 'mit + Dativ: mit dem Zug.'],
+      [
+        'Was bedeutet "kaufen"?',
+        'What does "kaufen" mean?',
+        ['to buy', 'to wear', 'to drive'],
+        'kaufen = to buy.'
+      ],
+      [
+        'Was ist der Plural von "Schuh"?',
+        'What is the plural of "Schuh"?',
+        ['Schuhe', 'Schühe', 'Schuhs'],
+        'der Schuh, die Schuhe.'
+      ],
+      [
+        'Ich ___ eine schwarze Jacke.',
+        'I wear a black jacket.',
+        ['trage', 'trägst', 'tragen'],
+        'tragen: ich trage (no umlaut for ich).'
+      ]
+    ]
   }
 ];
