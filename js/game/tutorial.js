@@ -302,7 +302,7 @@ function talkTo(i) {
         ['Not now', () => explore()]
       ]
     );
-  if (CHARACTERS[i].folk) return chatWith(CHARACTERS[i]);
+  if (CHARACTERS[i].folk && !CHARACTERS[i].w) return chatWith(CHARACTERS[i]);
   const n = CHARACTERS[i],
     L = n.gr ? grammar : lesson;
   state.npc[i]
