@@ -110,8 +110,8 @@ let examState = null,
   askClaude;
 const claudeReady = useCapability('sample').then(s => {
   askClaude = s || null;
-  /* If Claude is not available, try the free AI tutor as fallback */
-  if (!askClaude && typeof aiSample === 'function') {
+  /* If Claude is not available and the browser supports WebGPU, use the free AI tutor */
+  if (!askClaude && typeof aiSample === 'function' && typeof aiSupported === 'function' && aiSupported()) {
     askClaude = (prompt, options) => aiSample(prompt, options);
   }
 });
