@@ -135,10 +135,6 @@ let examState = null,
   askClaude;
 const claudeReady = useCapability('sample').then(s => {
   askClaude = s || null;
-  /* If Claude is not available and the AI tutor model is loaded, use it as fallback */
-  if (!askClaude && typeof _aiReady !== 'undefined' && _aiReady) {
-    askClaude = (prompt, options) => aiSample(prompt, options);
-  }
 });
 const examNote = msg => {
   const n = $('nt');
@@ -290,6 +286,10 @@ async function speak() {
     showExamPage(`<p>${t('gettingReady')}</p>`);
     await claudeReady;
     if (examState !== me) return;
+  }
+  /* If Claude is not available, try the free AI tutor as fallback (only for the exam) */
+  if (!askClaude && typeof _aiReady !== 'undefined' && _aiReady) {
+    askClaude = (prompt, options) => aiSample(prompt, options);
   }
   examState.log[p] = [];
   examState.stage =
