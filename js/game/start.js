@@ -112,8 +112,10 @@ canvas.onclick = e => {
   if (!walkPath.length && state.a < 9 && x > bossX(state.a) - 1) walkPath = findPath(bossX(state.a), 7);
 };
 function bookLv(l) {
+  const tabs = [...Object.keys(STARTS), ...(OFFICE_DATA ? ['Work'] : []), 'Course', t('mistakes')];
   $('bl').innerHTML =
-    `<div class="row">${[...Object.keys(STARTS), ...(OFFICE_DATA ? ['Work'] : []), 'Course'].map(k => `<button data-k="${k}" class="${k == l ? 'go' : ''}" aria-pressed="${k == l}">${k}</button>`).join('')}</div>` +
+    `<div class="row">${tabs.map(k => `<button data-k="${k}" class="${k == l ? 'go' : ''}" aria-pressed="${k == l}">${k}</button>`).join('')}</div>` +
+    (l == t('mistakes') && typeof mistakeJournal === 'function' ? mistakeJournal() : '') +
     (l == 'Course' ? '<div id="cp"></div>' : '') +
     CHARACTERS.map((n, i) =>
       LEVEL_OF_AREA[n.a] != l || n.folk

@@ -2891,6 +2891,80 @@ const L10N = {
     uk: 'Код резервної копії',
     es: 'Código de respaldo',
     id: 'Kode cadangan'
+  },
+
+  /* ---- Mistake journal ---- */
+  mistakeJournal: {
+    en: 'Mistake Journal',
+    tr: 'Hata Günlüğü',
+    ar: 'سجل الأخطاء',
+    uk: 'Журнал помилок',
+    es: 'Diario de errores',
+    id: 'Jurnal Kesalahan'
+  },
+  mistakes: {
+    en: 'Mistakes',
+    tr: 'Hatalar',
+    ar: 'أخطاء',
+    uk: 'Помилки',
+    es: 'Errores',
+    id: 'Kesalahan'
+  },
+  noMistakesYet: {
+    en: 'No mistakes yet. Keep fighting monsters!',
+    tr: 'Henüz hata yok. Canavarlarla savaşmaya devam et!',
+    ar: 'لا أخطاء بعد. استمر في محاربة الوحوش!',
+    uk: 'Помилок ще немає. Продовжуй битися з монстрами!',
+    es: '¡Sin errores aún! ¡Sigue luchando con monstruos!',
+    id: 'Belum ada kesalahan. Terus lawan monster!'
+  },
+  mistakeIntro: {
+    en: 'Your last 30 mistakes. Review them before a boss fight!',
+    tr: 'Son 30 hatanız. Patron savaşından önce tekrarlayın!',
+    ar: 'آخر 30 خطأ. راجعها قبل معركة الرئيس!',
+    uk: 'Останні 30 помилок. Переглянь перед боєм з босом!',
+    es: 'Tus últimos 30 errores. ¡Repásalos antes del jefe!',
+    id: 'Terakhir 30 kesalahan. Tinjau sebelum bertarung bos!'
+  },
+  yourAnswer: {
+    en: 'Your answer',
+    tr: 'Cevabın',
+    ar: 'إجابتك',
+    uk: 'Твоя відповідь',
+    es: 'Tu respuesta',
+    id: 'Jawabanmu'
+  },
+  correctAnswer: {
+    en: 'Correct',
+    tr: 'Doğru',
+    ar: 'الصحيح',
+    uk: 'Правильна',
+    es: 'Correcta',
+    id: 'Benar'
+  },
+  today_: {
+    en: 'Today',
+    tr: 'Bugün',
+    ar: 'اليوم',
+    uk: 'Сьогодні',
+    es: 'Hoy',
+    id: 'Hari ini'
+  },
+  yesterday_: {
+    en: 'Yesterday',
+    tr: 'Dün',
+    ar: 'أمس',
+    uk: 'Вчора',
+    es: 'Ayer',
+    id: 'Kemarin'
+  },
+  nDaysAgo: {
+    en: '{n} days ago',
+    tr: '{n} gün önce',
+    ar: 'منذ {n} أيام',
+    uk: '{n} днів тому',
+    es: 'Hace {n} días',
+    id: '{n} hari lalu'
   }
 };
 

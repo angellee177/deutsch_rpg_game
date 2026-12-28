@@ -273,6 +273,17 @@ function result({ right, part, note = '', explain, word, speak, isNew, silent })
     }
     beep(200, 140);
     text = isNew ? t('nowYouKnow') : note ? '' : t('notQuite');
+    /* Record mistake in journal */
+    if (!isNew && typeof recordMistake === 'function') {
+      recordMistake({
+        de: speak || word?.full || '',
+        en: explain || '',
+        right: battle.ok || '',
+        given: '',
+        tip: explain || '',
+        kind: kind === 'special' ? 'sentence' : word ? 'vocabulary' : 'grammar'
+      });
+    }
     if (rule.poison && !isNew) battle.poison = rule.poison;
     if (rule.freeze && !isNew) battle.frozen = rule.freeze + 1;
     if (rule.heal && !isNew) {

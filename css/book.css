@@ -55,3 +55,47 @@
   padding: 0 10px;
   font-size: 14px;
 }
+.mistakes {
+  margin-top: 8px;
+}
+.mistake {
+  background: var(--soft);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+.mistake-q {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.mistake-q .tag {
+  font-size: 10px;
+  vertical-align: middle;
+}
+.mistake-en {
+  font-size: 13px;
+  color: var(--dim);
+  margin-bottom: 4px;
+}
+.mistake-a {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.mistake-wrong {
+  color: var(--no);
+}
+.mistake-right {
+  color: var(--ok);
+}
+.mistake-tip {
+  font-size: 12px;
+  color: var(--dim);
+  font-style: italic;
+}
+.mistake small {
+  font-size: 11px;
+  color: var(--dim);
+}

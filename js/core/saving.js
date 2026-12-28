@@ -159,6 +159,19 @@ function unpackSave(d) {
         s: toInt(d.ks[k].s, 0, 1e5, 0),
         t: toInt(d.ks[k].t, 0, 1e5, 0)
       };
+  if (Array.isArray(d.mj))
+    s.mj = d.mj
+      .filter(m => isObject(m) && typeof m.de === 'string')
+      .slice(0, 30)
+      .map(m => ({
+        de: String(m.de).slice(0, 120),
+        en: String(m.en || '').slice(0, 120),
+        right: String(m.right || '').slice(0, 60),
+        given: String(m.given || '').slice(0, 60),
+        tip: String(m.tip || '').slice(0, 200),
+        kind: String(m.kind || 'grammar').slice(0, 20),
+        d: toInt(m.d, 0, 1e6, 0)
+      }));
   if (isObject(d.qd)) {
     s.qd = {
       d: toInt(d.qd.d, 0, 1e6, 0),
