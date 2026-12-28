@@ -40,11 +40,13 @@ h2 {
   margin: 0;
 }
 button,
-input {
+input,
+select {
   font: inherit;
   color: inherit;
 }
-button {
+button,
+select {
   min-height: 44px;
   border: 2px solid var(--plum);
   background: #fff;
@@ -55,7 +57,8 @@ button {
   touch-action: manipulation;
 }
 @media (hover: hover) {
-  button:hover {
+  button:hover,
+  select:hover {
     background: var(--soft);
   }
 }

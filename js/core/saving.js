@@ -544,7 +544,7 @@ function showMenu(o) {
     `<div class="hd"><h2>${t('menu')}</h2><button class="go" id="mx">${t('close')}</button></div><h3>${t('yourProgress')}</h3><p id="cst" role="status"></p>${pendingCloudSave ? `<button id="mc">${t('chooseWhichSave')}</button>` : ''}
 ${localJson ? `<h3>${t('backupCode')}</h3><p>${t('backupExplain')}</p><div class="row"><button id="mb">${t('makeBackup')}</button></div><div id="bc" hidden><textarea id="bcode" rows="4" readonly aria-label="${t('backupCode')}"></textarea><button id="bcp">${t('copyCode')}</button></div>` : ''}
 <h3>${t('restoreProgress')}</h3><p>${t('pasteBackup')}${localJson ? t('replacesProgress') : ''}</p><textarea id="rcode" rows="3" aria-label="${t('pasteBackup')}" autocomplete="off" spellcheck="false"></textarea><p id="rmsg" class="fb n" role="status"></p><button id="mr">${t('restore_')}</button>
-<h3>${t('settings')}</h3><div class="row"><button id="m1"></button><label>${t('language')}: <select id="m5">${Object.entries(
+<h3>${t('settings')}</h3><div class="row"><button id="m1"></button><select id="m5" aria-label="${t('language')}">${Object.entries(
       LANG_NAMES
     )
       .map(
@@ -553,7 +553,7 @@ ${localJson ? `<h3>${t('backupCode')}</h3><p>${t('backupExplain')}</p><div class
       )
       .join(
         ''
-      )}</select></label><button id="m2"></button><button id="m4"></button>${screenMode == 'map' ? `<button id="m3">${t('takeTest')}</button>` : ''}</div>
+      )}</select><button id="m2"></button><button id="m4"></button>${screenMode == 'map' ? `<button id="m3">${t('takeTest')}</button>` : ''}</div>
 <h3>${t('testingGame')}</h3><p>${t('testReport')}</p><textarea id="rep" rows="7" aria-label="Test report"></textarea><button id="mt">${t('copyReport')}</button>
 ${G ? `<h3>${t('leaveGame')}</h3><button id="mq">${t('saveAndQuit')}</button><h3>${t('startOver')}</h3><p>${t('eraseExplain')}</p><button id="me">${t('eraseBtn')}</button>` : ''}`,
     {
