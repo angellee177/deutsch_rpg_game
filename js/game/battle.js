@@ -315,6 +315,10 @@ function result({ right, part, note = '', explain, word, speak, isNew, silent })
   $('ct').onclick = blitzNext ? () => askQuestion() : nextTurn;
   $('ct').focus();
   $('ct').scrollIntoView({ block: 'nearest' });
+  /* Pronunciation bonus: "Say it!" after correct answer */
+  if (right && !blocking && !inBlitz && speak && typeof showSayItButton === 'function') {
+    showSayItButton(speak);
+  }
 }
 function blocked() {
   battle.guard = 1;

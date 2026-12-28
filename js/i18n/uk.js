@@ -468,6 +468,7 @@ _registerLang('uk', {
   checkYourself: 'Перевір себе',
   selfCheckIntro: 'Позначте те, що вдалося. Потім порівняйте текст із фразами.',
   selfCheckItems: [
+    ,
     'Я охопив кожен пункт завдання',
     'Я навів причини з weil, denn або deshalb',
     'Я використав щонайменше три корисні фрази',
@@ -686,5 +687,14 @@ _registerLang('uk', {
   bigStone: 'Це великий камінь. Напрямки можуть починатися звідси.',
   oldStatue: 'Це стара статуя. Напрямки можуть починатися звідси.',
   whichAnimalAmI: 'Яка я тварина?',
-  onlyWind: 'Це був лише вітер.'
+  onlyWind: 'Це був лише вітер.',
+  /* ---- Pronunciation ---- */
+  perfectPronunciation: 'Ідеальна вимова!',
+  pronunciationScore: '{n} з {total} слів вірно. Спробуй: {missed}',
+  sayIt: 'Скажи! +2 XP',
+  speakNow: 'Говори зараз',
+  listening: 'Слухаю',
+  youSaid: 'Ти сказав',
+  practise_: 'Практикуй',
+  pronunciationPractice: 'Практика вимови'
 });

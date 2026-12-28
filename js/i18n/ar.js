@@ -462,6 +462,7 @@ _registerLang('ar', {
   checkYourself: 'تحقق بنفسك',
   selfCheckIntro: 'ضع علامة على ما نجحت فيه. ثم قارن نصك بالعبارات.',
   selfCheckItems: [
+    ,
     'غطيت كل نقطة في المهمة',
     'ذكرت أسباباً باستخدام weil أو denn أو deshalb',
     'استخدمت ثلاث عبارات مفيدة على الأقل',
@@ -678,5 +679,14 @@ _registerLang('ar', {
   bigStone: 'هذا هو الحجر الكبير. قد تبدأ الاتجاهات من هنا.',
   oldStatue: 'هذا هو التمثال القديم. قد تبدأ الاتجاهات من هنا.',
   whichAnimalAmI: 'أي حيوان أنا؟',
-  onlyWind: 'كان مجرد الريح.'
+  onlyWind: 'كان مجرد الريح.',
+  /* ---- Pronunciation ---- */
+  perfectPronunciation: 'نطق مثالي!',
+  pronunciationScore: '{n} من {total} صحيح. جرب: {missed}',
+  sayIt: 'قلها! +2 نقطة',
+  speakNow: 'تحدث الآن',
+  listening: 'الاستماع',
+  youSaid: 'قلت',
+  practise_: 'تدرب',
+  pronunciationPractice: 'تدريب النطق'
 });

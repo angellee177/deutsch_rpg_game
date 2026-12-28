@@ -466,6 +466,7 @@ _registerLang('tr', {
   checkYourself: 'Kendini kontrol et',
   selfCheckIntro: 'Başardıklarını işaretle. Sonra metnini ifadelerle karşılaştır.',
   selfCheckItems: [
+    ,
     'Görevin her noktasını kapsadım',
     'weil, denn veya deshalb ile nedenler verdim',
     'Faydalı ifadelerden en az üçünü kullandım',
@@ -687,5 +688,14 @@ _registerLang('tr', {
   bigStone: 'Bu büyük taş. Yol tarifi buradan başlayabilir.',
   oldStatue: 'Bu eski heykel. Yol tarifi buradan başlayabilir.',
   whichAnimalAmI: 'Hangi hayvanım ben?',
-  onlyWind: 'Sadece rüzgârdı.'
+  onlyWind: 'Sadece rüzgârdı.',
+  /* ---- Pronunciation ---- */
+  perfectPronunciation: 'Mükemmel telaffuz!',
+  pronunciationScore: '{total} kelimeden {n} doğru. Dene: {missed}',
+  sayIt: 'Söyle! +2 XP',
+  speakNow: 'Şimdi konuş',
+  listening: 'Dinleniyor',
+  youSaid: 'Söylediğin',
+  practise_: 'Pratik yap',
+  pronunciationPractice: 'Telaffuz pratiği'
 });

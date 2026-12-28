@@ -130,12 +130,27 @@ function bookLv(l) {
               : `<div class="wl">${WORDS.slice(...n.w)
                   .map(
                     w =>
-                      `<div><span><b lang="de">${wordHtml(w)}</b><br>${w.id}${w.pl ? `<small>${t('pluralDie', { pl: w.pl }).toLowerCase()}</small>` : ''}<small>${dueText(state.w[w.i].n)}</small></span><meter max="5" value="${state.w[w.i].s}" aria-label="${t('memoryNofFive', { n: state.w[w.i].s })}"></meter><button data-w="${w.i}" aria-label="${t('listenToWord', { word: w.de })}">${t('listen')}</button></div>`
+                      `<div><span><b lang="de">${wordHtml(w)}</b><br>${w.id}${w.pl ? `<small>${t('pluralDie', { pl: w.pl }).toLowerCase()}</small>` : ''}<small>${dueText(state.w[w.i].n)}</small></span><meter max="5" value="${state.w[w.i].s}" aria-label="${t('memoryNofFive', { n: state.w[w.i].s })}"></meter><button data-w="${w.i}" aria-label="${t('listenToWord', { word: w.de })}">${t('listen')}</button>${typeof practisePronunciation === 'function' ? `<button data-pr="${w.i}" class="pr-btn">${t('practise_')}</button>` : ''}</div>`
                   )
                   .join('')}</div>`)
     ).join('');
   if (l == 'Course') coursePage();
   for (const b of $('bl').querySelectorAll('[data-w]')) b.onclick = () => say(WORDS[b.dataset.w].full);
+  for (const b of $('bl').querySelectorAll('[data-pr]'))
+    b.onclick = () => {
+      const w = WORDS[b.dataset.pr];
+      b.disabled = true;
+      b.textContent = t('listening') + '...';
+      practisePronunciation(w.full, result => {
+        if (result) {
+          b.insertAdjacentHTML('afterend', pronunciationHtml(result));
+          b.textContent = result.score + '%';
+        } else {
+          b.textContent = t('practise_');
+        }
+        b.disabled = false;
+      });
+    };
   for (const b of $('bl').querySelectorAll('[data-k]')) b.onclick = () => bookLv(b.dataset.k);
 }
 function book(o) {

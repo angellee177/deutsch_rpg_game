@@ -471,6 +471,7 @@ _registerLang('es', {
   checkYourself: 'Comprueba tú mismo',
   selfCheckIntro: 'Marca lo que lograste. Luego compara tu texto con las frases.',
   selfCheckItems: [
+    ,
     'Cubrí todos los puntos de la tarea',
     'Di razones con weil, denn o deshalb',
     'Usé al menos tres de las frases útiles',
@@ -690,5 +691,14 @@ _registerLang('es', {
   bigStone: 'Esta es la gran piedra. Las direcciones pueden empezar aquí.',
   oldStatue: 'Esta es la estatua vieja. Las direcciones pueden empezar aquí.',
   whichAnimalAmI: '¿Qué animal soy?',
-  onlyWind: 'Solo era el viento.'
+  onlyWind: 'Solo era el viento.',
+  /* ---- Pronunciation ---- */
+  perfectPronunciation: '¡Pronunciación perfecta!',
+  pronunciationScore: '{n} de {total} correctas. Intenta: {missed}',
+  sayIt: '¡Dilo! +2 XP',
+  speakNow: 'Habla ahora',
+  listening: 'Escuchando',
+  youSaid: 'Dijiste',
+  practise_: 'Practicar',
+  pronunciationPractice: 'Práctica de pronunciación'
 });

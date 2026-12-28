@@ -470,6 +470,7 @@ _registerLang('id', {
   checkYourself: 'Periksa dirimu',
   selfCheckIntro: 'Centang yang kamu capai. Lalu bandingkan teksmu dengan frasa.',
   selfCheckItems: [
+    ,
     'Saya mencakup setiap poin tugas',
     'Saya memberi alasan dengan weil, denn, atau deshalb',
     'Saya menggunakan setidaknya tiga frasa berguna',
@@ -693,5 +694,14 @@ _registerLang('id', {
   bigStone: 'Ini batu besar. Petunjuk arah bisa dimulai dari sini.',
   oldStatue: 'Ini patung tua. Petunjuk arah bisa dimulai dari sini.',
   whichAnimalAmI: 'Hewan apa saya?',
-  onlyWind: 'Hanya angin.'
+  onlyWind: 'Hanya angin.',
+  /* ---- Pronunciation ---- */
+  perfectPronunciation: 'Pengucapan sempurna!',
+  pronunciationScore: '{n} dari {total} kata benar. Coba: {missed}',
+  sayIt: 'Ucapkan! +2 XP',
+  speakNow: 'Bicara sekarang',
+  listening: 'Mendengarkan',
+  youSaid: 'Kamu bilang',
+  practise_: 'Latihan',
+  pronunciationPractice: 'Latihan pengucapan'
 });

@@ -159,6 +159,13 @@ function unpackSave(d) {
         s: toInt(d.ks[k].s, 0, 1e5, 0),
         t: toInt(d.ks[k].t, 0, 1e5, 0)
       };
+  if (isObject(d.pr))
+    s.pr = {
+      total: toInt(d.pr.total, 0, 1e6, 0),
+      good: toInt(d.pr.good, 0, 1e6, 0),
+      best: toInt(d.pr.best, 0, 100, 0),
+      streak: toInt(d.pr.streak, 0, 9999, 0)
+    };
   if (Array.isArray(d.mj))
     s.mj = d.mj
       .filter(m => isObject(m) && typeof m.de === 'string')

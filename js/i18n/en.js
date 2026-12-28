@@ -477,6 +477,7 @@ _registerLang('en', {
   checkYourself: 'Check yourself',
   selfCheckIntro: 'Tick what you managed. Then compare your text with the phrases.',
   selfCheckItems: [
+    ,
     'I covered every point of the task',
     'I gave reasons with weil, denn or deshalb',
     'I used at least three of the useful phrases',
@@ -702,5 +703,14 @@ _registerLang('en', {
   bigStone: 'This is the big stone. Directions may start here.',
   oldStatue: 'This is the old statue. Directions may start here.',
   whichAnimalAmI: 'Which animal am I?',
-  onlyWind: 'It was only the wind.'
+  onlyWind: 'It was only the wind.',
+  /* ---- Pronunciation ---- */
+  perfectPronunciation: 'Perfect pronunciation!',
+  pronunciationScore: '{n} of {total} words correct. Try: {missed}',
+  sayIt: 'Say it! +2 XP',
+  speakNow: 'Speak now',
+  listening: 'Listening',
+  youSaid: 'You said',
+  practise_: 'Practise',
+  pronunciationPractice: 'Pronunciation practice'
 });
