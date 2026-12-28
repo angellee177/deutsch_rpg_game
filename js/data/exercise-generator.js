@@ -110,10 +110,13 @@ function generateStrong(area) {
           s
             .trim()
             .toLowerCase()
+            .replace(/[.,;:!?]/g, '')
             .replace(/ä/g, 'ae')
             .replace(/ö/g, 'oe')
             .replace(/ü/g, 'ue')
-            .replace(/ß/g, 'ss');
+            .replace(/ß/g, 'ss')
+            .replace(/\s+/g, ' ')
+            .trim();
         return { right: norm(a) === norm(correct) };
       },
       hint: tmpl.hint ? tmpl.hint(item) : correct.slice(0, 2),

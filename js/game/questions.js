@@ -152,10 +152,13 @@ function askKapitelStrong() {
         s
           .trim()
           .toLowerCase()
+          .replace(/[.,;:!?]/g, '')
           .replace(/ä/g, 'ae')
           .replace(/ö/g, 'oe')
           .replace(/ü/g, 'ue')
-          .replace(/ß/g, 'ss');
+          .replace(/ß/g, 'ss')
+          .replace(/\s+/g, ' ')
+          .trim();
       const right = norm(a) === norm(e.correct_answer);
       trackKapitel(kid, 's', right);
       return { right };
@@ -207,10 +210,13 @@ function askGrammarPoolStrong() {
         s
           .trim()
           .toLowerCase()
+          .replace(/[.,;:!?]/g, '')
           .replace(/ä/g, 'ae')
           .replace(/ö/g, 'oe')
           .replace(/ü/g, 'ue')
-          .replace(/ß/g, 'ss');
+          .replace(/ß/g, 'ss')
+          .replace(/\s+/g, ' ')
+          .trim();
       return { right: norm(a) === norm(e.correct_answer) };
     },
     hint: e.hint || e.correct_answer.slice(0, 2),
