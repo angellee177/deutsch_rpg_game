@@ -15,6 +15,7 @@ const fresh = () => ({
   b: Array(9).fill(0),
   ch: {},
   g: {},
+  lang: 'en',
   snd: 1,
   gold: 20,
   lk: {

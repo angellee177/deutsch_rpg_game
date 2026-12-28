@@ -120,6 +120,7 @@ function unpackSave(d) {
       };
   }
   if (d.top !== undefined) s.top = toInt(d.top, 0, 8, 0);
+  if (typeof LANG_NAMES !== 'undefined' && d.lang && LANG_NAMES[d.lang]) s.lang = d.lang;
   s.snd = d.snd === 0 ? 0 : 1;
   if ([5, 10, 15, 20].includes(d.dg)) s.dg = d.dg;
   if ([0, 1, 2].includes(d.tm)) s.tm = d.tm;
@@ -513,15 +514,29 @@ function showMenu(o) {
   }
   const G = screenMode != 'title',
     L = () => {
-      $('m1').textContent = 'Sound: ' + (state.snd ? 'on' : 'off');
-      $('m4').textContent = 'Battle time limits: ' + TIME_LIMITS[state.tm][0];
-      $('m2').textContent = 'Arrow buttons: ' + (padsOn() ? 'on' : 'off');
+      $('m1').textContent =
+        (typeof t === 'function' ? t('sound') : 'Sound') +
+        ': ' +
+        (state.snd ? (typeof t === 'function' ? t('on') : 'on') : typeof t === 'function' ? t('off') : 'off');
+      $('m4').textContent =
+        (typeof t === 'function' ? t('battleTimeLimits') : 'Battle time limits') +
+        ': ' +
+        TIME_LIMITS[state.tm][0];
+      $('m2').textContent =
+        (typeof t === 'function' ? t('arrowButtons') : 'Arrow buttons') +
+        ': ' +
+        (padsOn() ? (typeof t === 'function' ? t('on') : 'on') : typeof t === 'function' ? t('off') : 'off');
+      if ($('m5'))
+        $('m5').textContent =
+          (typeof t === 'function' ? t('language') : 'Language') +
+          ': ' +
+          (typeof LANG_NAMES !== 'undefined' ? LANG_NAMES[state.lang || 'en'] : 'English');
     };
   overlay(
     `<div class="hd"><h2>Menu</h2><button class="go" id="mx">Close</button></div><h3>Your progress</h3><p id="cst" role="status"></p>${pendingCloudSave ? '<button id="mc">Choose which save to keep</button>' : ''}
 ${localJson ? '<h3>Backup code</h3><p>Copy this code to move your progress to another device or browser, or to keep it safe.</p><div class="row"><button id="mb">Make a backup code</button></div><div id="bc" hidden><textarea id="bcode" rows="4" readonly aria-label="Backup code"></textarea><button id="bcp">Copy the code</button></div>' : ''}
 <h3>Restore progress</h3><p>Paste a backup code here.${localJson ? ' It replaces the progress on this device.' : ''}</p><textarea id="rcode" rows="3" aria-label="Paste a backup code" autocomplete="off" spellcheck="false"></textarea><p id="rmsg" class="fb n" role="status"></p><button id="mr">Restore</button>
-<h3>Settings</h3><div class="row"><button id="m1"></button><button id="m2"></button><button id="m4"></button>${screenMode == 'map' ? '<button id="m3">Take the placement test</button>' : ''}</div>
+<h3>${typeof t === 'function' ? t('settings') : 'Settings'}</h3><div class="row"><button id="m1"></button><button id="m5"></button><button id="m2"></button><button id="m4"></button>${screenMode == 'map' ? '<button id="m3">Take the placement test</button>' : ''}</div>
 <h3>Testing the game?</h3><p>Describe the problem, then send this report to the person who shared the game with you.</p><textarea id="rep" rows="7" aria-label="Test report"></textarea><button id="mt">Copy the report</button>
 ${G ? '<h3>Leave the game</h3><button id="mq">Save and go to the main menu</button><h3>Start over</h3><p>All progress on this device will be erased, and in the cloud too if you use it.</p><button id="me">Erase progress</button>' : ''}`,
     {
@@ -565,6 +580,16 @@ ${G ? '<h3>Leave the game</h3><button id="mq">Save and go to the main menu</butt
       '#m3': () => {
         showMenu(0);
         placementTest(1);
+      },
+      '#m5': () => {
+        if (typeof LANG_NAMES !== 'undefined') {
+          const langs = Object.keys(LANG_NAMES);
+          const i = langs.indexOf(state.lang || 'en');
+          state.lang = langs[(i + 1) % langs.length];
+          document.documentElement.dir = LANG_DIR?.[state.lang] || 'ltr';
+          if (G) save();
+          L();
+        }
       },
       '#m2': () => {
         storage.set('wortheld_pad', padsOn() ? '0' : '1');
