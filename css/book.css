@@ -99,3 +99,36 @@
   font-size: 11px;
   color: var(--dim);
 }
+.badges {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.badge {
+  background: var(--soft);
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+.badge.earned {
+  background: linear-gradient(135deg, #ffd03b22, #ff6b3522);
+  border: 1px solid var(--sun);
+}
+.badge.locked {
+  opacity: 0.4;
+}
+.badge-icon {
+  font-size: 28px;
+  display: block;
+  margin-bottom: 4px;
+}
+.badge b {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+.badge small {
+  font-size: 11px;
+  color: var(--dim);
+}

@@ -112,9 +112,16 @@ canvas.onclick = e => {
   if (!walkPath.length && state.a < 9 && x > bossX(state.a) - 1) walkPath = findPath(bossX(state.a), 7);
 };
 function bookLv(l) {
-  const tabs = [...Object.keys(STARTS), ...(OFFICE_DATA ? ['Work'] : []), 'Course', t('mistakes')];
+  const tabs = [
+    ...Object.keys(STARTS),
+    ...(OFFICE_DATA ? ['Work'] : []),
+    'Course',
+    t('mistakes'),
+    t('achievements')
+  ];
   $('bl').innerHTML =
     `<div class="row">${tabs.map(k => `<button data-k="${k}" class="${k == l ? 'go' : ''}" aria-pressed="${k == l}">${k}</button>`).join('')}</div>` +
+    (l == t('achievements') && typeof badgesHtml === 'function' ? badgesHtml() : '') +
     (l == t('mistakes') && typeof mistakeJournal === 'function' ? mistakeJournal() : '') +
     (l == 'Course' ? '<div id="cp"></div>' : '') +
     CHARACTERS.map((n, i) =>

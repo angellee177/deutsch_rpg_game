@@ -441,6 +441,7 @@ function winBattle() {
   }
   beep(520, 660, 780, 1040);
   tutorialEvent('win');
+  if (typeof checkBadges === 'function') checkBadges();
   const was = state.a;
   if (b && LEVEL_OF_AREA[was] != LEVEL_OF_AREA[was + 1])
     msg += '  ' + t('levelComplete', { level: LEVEL_OF_AREA[was] });

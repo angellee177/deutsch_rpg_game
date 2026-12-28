@@ -159,6 +159,7 @@ function unpackSave(d) {
         s: toInt(d.ks[k].s, 0, 1e5, 0),
         t: toInt(d.ks[k].t, 0, 1e5, 0)
       };
+  if (Array.isArray(d.ach)) s.ach = d.ach.filter(k => typeof k === 'string').slice(0, 50);
   if (isObject(d.pr))
     s.pr = {
       total: toInt(d.pr.total, 0, 1e6, 0),
