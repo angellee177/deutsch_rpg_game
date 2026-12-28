@@ -25,6 +25,7 @@ function enterArea(a, x) {
   state.y = 7;
   placeHero();
   const A = AREAS[a];
+  if (typeof spawnGroundItems === 'function') spawnGroundItems(a);
   const isEliteArea = a < 9 && state.b[a];
   monsters = MAPS[a].m.map(([x, y], i) => {
     const elite = isEliteArea && Math.random() < 0.4;
@@ -114,6 +115,10 @@ const thingAt = (x, y) => {
         y
       };
   }
+  if (typeof groundItemAt === 'function') {
+    const gi = groundItemAt(x, y);
+    if (gi) return { ground: gi };
+  }
   i = MAPS[a].c.findIndex(c => c[0] == x && c[1] == y);
   if (i >= 0)
     return {
@@ -138,6 +143,10 @@ function useThing(o) {
   if (o.beast) return animal(o.beast);
   if (o.jg) return useJungleThing(o);
   if (o.of) return useOfficeThing(o);
+  if (o.ground) {
+    const msg = pickupGroundItem(o.ground.x, o.ground.y);
+    if (msg) return explore(msg);
+  }
   if (o.lm) {
     const c = CITIES[state.a - FIRST_CITY];
     return talk(c.lm, ...c.fact, [['Continue', () => explore()]]);

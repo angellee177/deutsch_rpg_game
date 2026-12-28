@@ -158,6 +158,15 @@ function unpackSave(d) {
         s: toInt(d.ks[k].s, 0, 1e5, 0),
         t: toInt(d.ks[k].t, 0, 1e5, 0)
       };
+  if (isObject(d.qd)) {
+    s.qd = {
+      d: toInt(d.qd.d, 0, 1e6, 0),
+      quests: Array.isArray(d.qd.quests) ? d.qd.quests.filter(q => typeof q === 'string').slice(0, 3) : [],
+      progress: isObject(d.qd.progress) ? d.qd.progress : {},
+      streak: toInt(d.qd.streak, 0, 9999, 0),
+      done: !!d.qd.done
+    };
+  }
   if (isObject(d.dy))
     s.dy = {
       d: toInt(d.dy.d, 0, 1e6, 0),

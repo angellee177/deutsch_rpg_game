@@ -52,6 +52,7 @@ const fresh = () => ({
   fi: {},
   gt: {},
   ks: {},
+  qd: { d: 0, quests: [], progress: {}, streak: 0, done: false },
   tk: [],
   eq: { w: 'holz', r: 'hemd', t: '' },
   og: [],

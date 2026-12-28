@@ -236,6 +236,14 @@ function result({ right, part, note = '', explain, word, speak, isNew, silent })
       r.p = Math.max(0, r.p - 1);
     }
     if (part) r.p = Math.max(1, r.p);
+    /* Track quest progress for correct answers */
+    if (typeof trackQuest === 'function' && !blocking) {
+      if (kind === 'quick' || kind === 'blitz') trackQuest('quick');
+      if (kind === 'strong') trackQuest('strong');
+      if (kind === 'special') trackQuest('special');
+      if (kind === 'blitz') trackQuest('blitz');
+      trackQuest('streak');
+    }
     state.hp = Math.min(maxHp(), state.hp + (state.bf.h ? 5 : 0) + bonus('heal'));
     if (blocking) text = blocked();
     else {
@@ -398,6 +406,12 @@ function winBattle() {
   if (b || eliteBonus || state.bf.l || Math.random() < 0.6) {
     giveItem(sp);
     t += `It dropped: ${ITEMS[sp][0]}. `;
+  }
+  /* Track daily quests */
+  if (typeof trackQuest === 'function') {
+    trackQuest('kills');
+    trackQuest('coinsEarned', au);
+    if (eliteBonus) trackQuest('elites');
   }
   for (const x of state.an) state.pd[x.t] = (state.pd[x.t] || 0) + 1;
   if (state.bf.r) state.hp = Math.min(maxHp(), state.hp + 12);

@@ -277,3 +277,32 @@ button.playing {
   display: block;
   margin: auto;
 }
+
+.quests {
+  margin: 8px 0;
+  padding: 8px;
+  background: var(--soft);
+  border-radius: 6px;
+}
+.quests h3 {
+  font-size: 14px;
+  margin: 0 0 4px;
+}
+.quests small {
+  color: var(--sun);
+  font-size: 11px;
+}
+.quest {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 0;
+  font-size: 13px;
+}
+.quest.done {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+.quest.done span::before {
+  color: var(--ok);
+}

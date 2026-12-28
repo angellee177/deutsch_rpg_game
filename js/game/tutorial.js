@@ -245,8 +245,9 @@ function explore(msg) {
         announceUnlocks();
       }
     };
+  const qh = !tl && typeof questStatusHtml === 'function' ? questStatusHtml() : '';
   showPanel(
-    `<div class="ex">${tl ? `<p class="who" id="q"><span class="tag">Step ${state.tu + 1} of 4</span> ${tl[0]}</p>${msg ? `<p>${msg}</p>` : ''}<p>${tl[1]}</p>` : `<p class="who" id="q">${quest()}</p><p>${msg || hint}</p>`}${bs ? `<p class="sm">Boosts: ${bs}</p>` : ''}${!tl && !P ? '<p class="sm">Move with the arrow keys or WASD, or click the map.</p>' : ''}${P && !tl ? '' : `<div class="row tools">${P ? '' : tools}${tl ? '<button id="sk">Skip the tutorial</button>' : ''}</div>`}</div>`,
+    `<div class="ex">${tl ? `<p class="who" id="q"><span class="tag">Step ${state.tu + 1} of 4</span> ${tl[0]}</p>${msg ? `<p>${msg}</p>` : ''}<p>${tl[1]}</p>` : `<p class="who" id="q">${quest()}</p><p>${msg || hint}</p>`}${bs ? `<p class="sm">Boosts: ${bs}</p>` : ''}${qh}${!tl && !P ? '<p class="sm">Move with the arrow keys or WASD, or click the map.</p>' : ''}${P && !tl ? '' : `<div class="row tools">${P ? '' : tools}${tl ? '<button id="sk">Skip the tutorial</button>' : ''}</div>`}</div>`,
     EV
   );
   $('ov').innerHTML = P ? `<div class="ovt">${tools}</div>${pad}` : '';
@@ -302,6 +303,7 @@ function talkTo(i) {
         ['Not now', () => explore()]
       ]
     );
+  if (typeof trackQuest === 'function') trackQuest('npcs');
   if (CHARACTERS[i].folk && !CHARACTERS[i].w) return chatWith(CHARACTERS[i]);
   const n = CHARACTERS[i],
     L = n.gr ? grammar : lesson;
