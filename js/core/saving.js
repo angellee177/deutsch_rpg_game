@@ -521,7 +521,7 @@ function showMenu(o) {
       $('m4').textContent =
         (typeof t === 'function' ? t('battleTimeLimits') : 'Battle time limits') +
         ': ' +
-        TIME_LIMITS[state.tm][0];
+        (typeof t === 'function' ? t(TIME_LIMITS[state.tm][0]) : TIME_LIMITS[state.tm][0]);
       $('m2').textContent =
         (typeof t === 'function' ? t('arrowButtons') : 'Arrow buttons') +
         ': ' +

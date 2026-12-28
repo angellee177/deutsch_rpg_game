@@ -7,10 +7,7 @@ const extraLevels = () =>
 function fight(m, boss) {
   const a = AREAS[state.a],
     foe = boss ? a.boss : m;
-  if (!Object.keys(state.w).length)
-    return explore(
-      'You have no words to fight with yet. Learn from a villager with an exclamation mark first.'
-    );
+  if (!Object.keys(state.w).length) return explore(t('noWordsYet'));
   screenMode = 'fight';
   heldDirection = null;
   walkPath = [];
@@ -57,9 +54,9 @@ function fight(m, boss) {
     last: 'quick',
     blitz: null,
     news: help
-      ? `Your ${help > 1 ? 'friends have' : 'friend has'} already weakened him.`
+      ? t('helperWeakened', { f: help > 1 ? t('friendsHave') : t('friendHas') })
       : isElite
-        ? 'An Elite monster! Harder questions, but better rewards.'
+        ? t('eliteWarning')
         : '',
     hit: 0,
     hurt: 0,
@@ -70,7 +67,7 @@ function fight(m, boss) {
   $('fname').textContent = battle.n;
   updateFoeBar();
   beep(220, 330, 220);
-  if (state.tu == 2) toast('Choose the right answer to attack. A wrong answer costs HP.');
+  if (state.tu == 2) toast(t('tutorialHint'));
   if (!boss) return chooseAttack();
   talk(foe.n, ...foe.say, [
     [
@@ -86,8 +83,7 @@ function fight(m, boss) {
 function updateFoeBar() {
   $('fhp').style.width = Math.max(0, (battle.hp / battle.max) * 100) + '%';
   $('fnext').hidden = battle.wait == Infinity;
-  $('fnext').textContent =
-    battle.wait > 0 ? `Attacks in ${battle.wait} ${battle.wait == 1 ? 'turn' : 'turns'}` : 'Attacks now!';
+  $('fnext').textContent = battle.wait > 0 ? t('attacksIn', { n: battle.wait }) : t('attacksNow');
   $('fnext').classList.toggle('now', battle.wait <= 0);
 }
 const showDamage = (t, x, y) => {
@@ -121,12 +117,13 @@ function attackDamage(kind, isWord) {
 function notReady(kind) {
   if (kind == 'quick') return '';
   if (kind == 'strong' && !Object.entries(state.w).some(([i, r]) => readyToType(WORDS[i], r)))
-    return 'First get one quick hit right';
-  if (kind == 'special' && sentenceArea() < 0) return 'Finish the lessons here first';
-  if (kind == 'blitz' && battle.st < BLITZ_STREAK) return `Streak: ${battle.st} of ${BLITZ_STREAK}`;
-  if (battle.frozen) return `Frozen for ${battle.frozen} ${battle.frozen == 1 ? 'turn' : 'turns'}`;
+    return t('firstQuickHit');
+  if (kind == 'special' && sentenceArea() < 0) return t('finishLessons');
+  if (kind == 'blitz' && battle.st < BLITZ_STREAK)
+    return t('streakCount', { n: battle.st, need: BLITZ_STREAK });
+  if (battle.frozen) return t('frozenTurns', { n: battle.frozen });
   if (kind == 'special' && battle.charge < chargeNeeded())
-    return `Charge: ${battle.charge} of ${chargeNeeded()}`;
+    return t('chargeCount', { n: battle.charge, need: chargeNeeded() });
   return '';
 }
 const isHeld = kind =>
@@ -140,11 +137,11 @@ function chooseAttack() {
   const news = battle.news;
   battle.news = '';
   const button = kind => {
-    const why = isHeld(kind) ? 'Held this turn' : notReady(kind);
-    return `<button data-a="${kind}" class="act ${kind}" ${why ? 'disabled' : ''}><b>${ATTACKS[kind].name}</b><span>${why || ATTACKS[kind].how}</span><em>${attackDamage(kind)} damage</em></button>`;
+    const why = isHeld(kind) ? t('heldThisTurn') : notReady(kind);
+    return `<button data-a="${kind}" class="act ${kind}" ${why ? 'disabled' : ''}><b>${ATTACKS[kind].name}</b><span>${why || ATTACKS[kind].how}</span><em>${attackDamage(kind)} ${t('damage')}</em></button>`;
   };
   showPanel(
-    `${news ? `<p class="fb">${news}</p>` : ''}<p class="who">Choose your attack</p>${battle.rule.tip ? `<p class="tip">${battle.rule.tip}</p>` : ''}<div class="acts">${Object.keys(ATTACKS).map(button).join('')}</div>${toolButtons()}`,
+    `${news ? `<p class="fb">${news}</p>` : ''}<p class="who">${t('chooseAttack')}</p>${battle.rule.tip ? `<p class="tip">${battle.rule.tip}</p>` : ''}<div class="acts">${Object.keys(ATTACKS).map(button).join('')}</div>${toolButtons()}`,
     { ...toolEvents(), '[data-a]': e => attack(e.dataset.a) }
   );
   (
@@ -218,7 +215,7 @@ function hurtHero(share) {
       );
   state.hp = Math.max(0, state.hp - d);
   battle.hurt = 1;
-  showDamage(d ? '-' + d : 'Blocked!', '22%', '48%');
+  showDamage(d ? '-' + d : t('blocked'), '22%', '48%');
 }
 /* {right, part, note, explain, word, speak, isNew, silent} */
 function result({ right, part, note = '', explain, word, speak, isNew, silent }) {
@@ -253,11 +250,7 @@ function result({ right, part, note = '', explain, word, speak, isNew, silent })
       battle.hit = 1;
       battle.blast = kind == 'quick' ? 0 : 1;
       showDamage('-' + d, '68%', '38%');
-      text = part
-        ? 'Half a hit.'
-        : battle.st > 2
-          ? `Correct! ${battle.st} in a row, your attack grows.`
-          : 'Correct!';
+      text = part ? t('halfHit') : battle.st > 2 ? t('correctStreak', { n: battle.st }) : t('correct');
       halfHealth();
     }
     if (!part && (blocking || kind != 'special')) battle.charge = Math.min(chargeNeeded(), battle.charge + 1);
@@ -279,12 +272,12 @@ function result({ right, part, note = '', explain, word, speak, isNew, silent })
       r.n = Math.min(r.n ?? 0, day());
     }
     beep(200, 140);
-    text = isNew ? 'Now you know it.' : note ? '' : 'Not quite.';
+    text = isNew ? t('nowYouKnow') : note ? '' : t('notQuite');
     if (rule.poison && !isNew) battle.poison = rule.poison;
     if (rule.freeze && !isNew) battle.frozen = rule.freeze + 1;
     if (rule.heal && !isNew) {
       battle.hp = Math.min(battle.max, battle.hp + Math.round(battle.max * rule.heal));
-      battle.news = `${battle.n} ate your mistake and won back some HP.`;
+      battle.news = t('ateYourMistake', { n: battle.n });
     }
   }
   if (blocking) battle.wait = battle.every;
@@ -301,32 +294,32 @@ function result({ right, part, note = '', explain, word, speak, isNew, silent })
   const blitzDone = inBlitz && (battle.blitz.round >= battle.blitz.total || !right);
   if (blitzDone) {
     const h = battle.blitz.hits;
-    const bonus = h === battle.blitz.total ? ' Perfect blitz!' : '';
-    text = `Blitz: ${h} of ${battle.blitz.total} correct.${bonus}`;
+    const bBonus = h === battle.blitz.total ? ' ' + t('perfectBlitz') : '';
+    text = t('blitzResult', { h, total: battle.blitz.total }) + bBonus;
     battle.blitz = null;
   }
   const blitzNext = inBlitz && !blitzDone;
   $('fb').innerHTML =
-    `<p class="fb ${right ? 'y' : 'n'}">${[text, note, !right && word ? 'This word will come back.' : ''].filter(Boolean).join(' ')}</p>${blitzNext ? `<p class="fb y">Blitz ${battle.blitz.round}/${battle.blitz.total}</p>` : ''}<p>${explain}</p><button class="go" id="ct">${blitzNext ? 'Next!' : 'Continue'}</button>`;
+    `<p class="fb ${right ? 'y' : 'n'}">${[text, note, !right && word ? t('wordComesBack') : ''].filter(Boolean).join(' ')}</p>${blitzNext ? `<p class="fb y">${t('blitzProgress', { round: battle.blitz.round, total: battle.blitz.total })}</p>` : ''}<p>${explain}</p><button class="go" id="ct">${blitzNext ? t('next') : t('continue_')}</button>`;
   $('ct').onclick = blitzNext ? () => askQuestion() : nextTurn;
   $('ct').focus();
   $('ct').scrollIntoView({ block: 'nearest' });
 }
 function blocked() {
   battle.guard = 1;
-  showDamage('Blocked!', '22%', '40%');
-  let text = 'Blocked! No damage.';
+  showDamage(t('blocked'), '22%', '40%');
+  let text = t('blockedNoDamage');
   if (bonus('counter')) {
     const d = attackDamage('quick');
     battle.hp -= d;
     battle.hit = 1;
     showDamage('-' + d, '68%', '38%');
-    text = 'Blocked, and you hit back!';
+    text = t('blockedCounter');
     halfHealth();
   }
   if (!armoured()) return text;
   battle.open = battle.rule.reopen ? battle.rule.reopen + 1 : Infinity;
-  return 'Blocked, and the armour breaks! Now hit hard.';
+  return t('blockedArmour');
 }
 /* Some bosses change at half health */
 function halfHealth() {
