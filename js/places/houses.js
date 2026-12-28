@@ -145,21 +145,21 @@ const HOUSE_TASKS = {
   },
   apotheke() {
     const d = pick(DOSES),
-      t = pick(TIMES),
+      tm = pick(TIMES),
       m = pick(MEALS),
       other = (list, x) => pick(list.filter(y => y != x)),
       text = (a, b, c) => `${a[1]}, ${b[1]}, ${c[1]}`;
     return {
-      key: d[0] + t[0] + m[0],
-      de: `Nehmen Sie ${t[0]} ${d[0]} ${m[0]}.`,
+      key: d[0] + tm[0] + m[0],
+      de: `Nehmen Sie ${tm[0]} ${d[0]} ${m[0]}.`,
       label: t('whatLabelSay'),
       options: [
-        [text(d, t, m), 1],
-        [text(d, other(TIMES, t), m)],
-        [text(d, t, other(MEALS, m))],
-        [text(other(DOSES, d), t, m)]
+        [text(d, tm, m), 1],
+        [text(d, other(TIMES, tm), m)],
+        [text(d, tm, other(MEALS, m))],
+        [text(other(DOSES, d), tm, m)]
       ],
-      why: `${t[0]} = ${t[1]}, ${m[0]} = ${m[1]}.`
+      why: `${tm[0]} = ${tm[1]}, ${m[0]} = ${m[1]}.`
     };
   },
   rathaus() {

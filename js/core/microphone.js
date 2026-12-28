@@ -78,29 +78,28 @@ function startMic(target) {
     micReport = 'whisper';
     return whisperListen(target);
   }
-  /* Priority 2b: Offer to download Whisper if not loaded yet */
-  if (
-    typeof whisperLoad === 'function' &&
-    typeof _whisperReady !== 'undefined' &&
-    !_whisperReady &&
-    typeof _whisperFailed !== 'undefined' &&
-    !_whisperFailed &&
-    !_whisperOfferDeclined
-  ) {
-    soundMode(false);
-    target.state('idle');
-    target.problem('');
-    const note = document.querySelector('#nt') || document.querySelector('.fb');
-    if (note) {
-      note.innerHTML = `<p>${t('whisperOffer')}</p><div class="row"><button id="wh-yes" class="go">${t('whisperDownload')}</button><button id="wh-no">${t('whisperSkip')}</button></div><div id="wh-bar" hidden><div class="bar" style="width:100%;background:var(--soft)"><i id="wh-prog" style="width:0%;background:var(--ok)"></i></div><small id="wh-status"></small></div>`;
-      const yes = note.querySelector('#wh-yes');
-      const no = note.querySelector('#wh-no');
-      if (yes)
-        yes.onclick = () => {
-          yes.disabled = true;
-          no.hidden = true;
-          const bar = note.querySelector('#wh-bar');
-          if (bar) bar.hidden = false;
+  /* Priority 3: Browser SpeechRecognition */
+  const Recogniser = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Recogniser || recogniserBlocked) {
+    /* No browser speech — offer Whisper download if available and mic not blocked */
+    if (
+      !PHONE &&
+      !recogniserBlocked &&
+      typeof whisperLoad === 'function' &&
+      typeof _whisperReady !== 'undefined' &&
+      !_whisperReady &&
+      !_whisperFailed &&
+      !_whisperOfferDeclined
+    ) {
+      soundMode(false);
+      target.state('idle');
+      const note = document.querySelector('#nt') || document.querySelector('.fb');
+      if (note) {
+        note.innerHTML = `<p>${t('whisperOffer')}</p><div class="row"><button id="wh-yes" class="go">${t('whisperDownload')}</button><button id="wh-no">${t('whisperSkip')}</button></div><div id="wh-bar" hidden><div class="bar" style="width:100%;background:var(--soft)"><i id="wh-prog" style="width:0%;background:var(--ok)"></i></div><small id="wh-status"></small></div>`;
+        note.querySelector('#wh-yes').onclick = () => {
+          note.querySelector('#wh-yes').disabled = true;
+          note.querySelector('#wh-no').hidden = true;
+          note.querySelector('#wh-bar').hidden = false;
           whisperLoad((msg, pct) => {
             const prog = document.querySelector('#wh-prog');
             const stat = document.querySelector('#wh-status');
@@ -111,24 +110,18 @@ function startMic(target) {
               note.innerHTML = '';
               startMic(target);
             } else {
-              note.innerHTML = `<p>${t('whisperFailed')}</p>`;
               _whisperOfferDeclined = true;
-              setTimeout(() => startMic(target), 1500);
+              target.problem(KEYBOARD_HINT);
             }
           });
         };
-      if (no)
-        no.onclick = () => {
+        note.querySelector('#wh-no').onclick = () => {
           _whisperOfferDeclined = true;
-          note.innerHTML = '';
-          startMic(target);
+          target.problem(KEYBOARD_HINT);
         };
+        return;
+      }
     }
-    return;
-  }
-  /* Priority 3: Browser SpeechRecognition */
-  const Recogniser = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!Recogniser || recogniserBlocked) {
     if (!Recogniser) micReport = 'no speech recognition in this browser';
     soundMode(false);
     return target.problem(KEYBOARD_HINT);

@@ -1,6 +1,7 @@
-node_modules/
 .DS_Store
 .claude/
-config.js
-.envdocs/references/
 .env
+config.js
+node_modules/
+docs/references/
+CLAUDE.md

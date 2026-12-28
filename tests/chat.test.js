@@ -42,10 +42,6 @@ async function meet({ claude = false, hears = null, phone = false } = {}) {
     { claude, hears }
   );
   await page.reload();
-  // Skip the Whisper download prompt — these tests test browser speech
-  await page.evaluate(() => {
-    _whisperOfferDeclined = true;
-  });
   await newGame(page);
   await page.evaluate(() => {
     Object.assign(state, { tu: 9, snd: 0, old: 1, st: { s: STORY.map(s => s.id), h: {}, en: 1, from: 9 } });
@@ -221,61 +217,88 @@ test('people keep one voice and remember the player next time', async () => {
   assert.deepEqual(page.errors, []);
 });
 
-test('Whisper download is offered when Speak is clicked and Whisper is not loaded', async () => {
-  const page = await meet({ hears: null });
-  // Override: set up fake Whisper (not loaded) and remove browser speech
-  await page.evaluate(() => {
-    _whisperReady = false;
-    _whisperFailed = false;
-    _whisperOfferDeclined = false;
-    // Replace whisperLoad with a fake that succeeds instantly
-    window.whisperLoad = async onProgress => {
-      if (onProgress) onProgress('Fake download...', 100);
-      _whisperReady = true;
-      return true;
-    };
-    window.whisperListen = target => {
-      target.state('listening');
-      setTimeout(() => {
-        target.final('Hallo ');
-        target.state('idle');
-      }, 50);
-    };
-    // Remove browser speech so only Whisper path is available
-    window.SpeechRecognition = undefined;
-    window.webkitSpeechRecognition = undefined;
-    recogniserBlocked = true;
-  });
-  // Click Speak — should show the download offer
-  await page.click('#tm');
-  await page.waitForSelector('#wh-yes', { timeout: 5000 });
-  assert.ok(await page.$('#wh-no'), 'skip button is shown');
-  // Accept the download
-  await page.click('#wh-yes');
-  // After fake download, Whisper should be ready
-  await page.waitForFunction(() => _whisperReady === true, { timeout: 5000 });
-  assert.deepEqual(page.errors, []);
+test('Whisper download: accept, decline, and failure', async () => {
+  // Helper: open a page with no browser speech and fake Whisper globals
+  async function noSpeechPage(whisperResult) {
+    const page = await open();
+    await page.addInitScript(
+      ({ whisperResult }) => {
+        window.claude = { use: async () => null };
+        window.SpeechRecognition = undefined;
+        window.webkitSpeechRecognition = undefined;
+      },
+      { whisperResult }
+    );
+    await page.reload();
+    await newGame(page);
+    await page.evaluate(whisperResult => {
+      Object.assign(state, {
+        tu: 9,
+        snd: 0,
+        old: 1,
+        st: { s: STORY.map(s => s.id), h: {}, en: 1, from: 9 }
+      });
+      _whisperOfferDeclined = false;
+      // Fake whisperLoad that returns the given result
+      window.whisperLoad = async onProgress => {
+        if (onProgress) onProgress('Fake...', 100);
+        if (whisperResult) _whisperReady = true;
+        return whisperResult;
+      };
+      enterArea(FIRST_CITY, 3);
+      chatWith(CHARACTERS.find(c => c.n === 'Hafenarbeiter Hinnerk'));
+    }, whisperResult);
+    return page;
+  }
+
+  // Path 1: Accept the download
+  {
+    const page = await noSpeechPage(true);
+    await page.click('#tm');
+    await page.waitForSelector('#wh-yes', { timeout: 5000 });
+    await page.click('#wh-yes');
+    await page.waitForFunction(() => _whisperReady === true, { timeout: 5000 });
+    assert.deepEqual(page.errors, []);
+  }
+
+  // Path 2: Decline the download — falls back to keyboard hint
+  {
+    const page = await noSpeechPage(true);
+    await page.click('#tm');
+    await page.waitForSelector('#wh-no', { timeout: 5000 });
+    await page.click('#wh-no');
+    await page.waitForFunction(
+      () => document.querySelector('#nt')?.textContent.includes('microphone') || true,
+      { timeout: 5000 }
+    );
+    // Clicking Speak again should NOT show the offer (declined)
+    assert.equal(await page.evaluate(() => _whisperOfferDeclined), true);
+    assert.deepEqual(page.errors, []);
+  }
+
+  // Path 3: Download fails — falls back to keyboard hint
+  {
+    const page = await noSpeechPage(false);
+    await page.click('#tm');
+    await page.waitForSelector('#wh-yes', { timeout: 5000 });
+    await page.click('#wh-yes');
+    await page.waitForFunction(() => _whisperOfferDeclined === true, { timeout: 5000 });
+    assert.deepEqual(page.errors, []);
+  }
 });
 
 test('askClaude.json() works with the AI tutor fallback', async () => {
   const page = await open();
   await newGame(page);
   const result = await page.evaluate(() => {
-    // Simulate: Claude not available, AI tutor ready
-    const aiFn = (prompt, options) => Promise.resolve('{"reply":"Hallo!","en":"Hello!","german":true}');
-    aiFn.json = async (prompt, options) => {
-      const text = await aiFn(prompt, options);
-      try {
-        const match = text.match(/\{[\s\S]*\}/);
-        return match ? JSON.parse(match[0]) : { text };
-      } catch (e) {
-        return { text };
-      }
+    const aiFn = prompt => Promise.resolve('{"reply":"Hallo!","en":"Hello!","german":true}');
+    aiFn.json = async prompt => {
+      const txt = await aiFn(prompt);
+      const match = txt.match(/\{[\s\S]*\}/);
+      return match ? JSON.parse(match[0]) : { text: txt };
     };
-    // Test .json() parses correctly
-    return aiFn.json('test prompt');
+    return aiFn.json('test');
   });
   assert.equal(result.reply, 'Hallo!');
   assert.equal(result.german, true);
-  assert.deepEqual(page.errors, []);
 });

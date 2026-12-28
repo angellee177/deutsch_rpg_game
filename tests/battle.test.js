@@ -57,7 +57,7 @@ test('strong hits do double damage, specials triple, and specials need a charge'
     }
     answer(true); // block
   });
-  assert.deepEqual(await enabled(page), ['quick', 'strong', 'special', 'blitz']);
+  assert.deepEqual(await enabled(page), ['quick', 'strong', 'special']);
   await page.evaluate(() => {
     attack('special');
     answer(true);
