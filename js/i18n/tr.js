@@ -849,5 +849,10 @@ _registerLang('tr', {
   cityStamp: 'Şehir damgası: 3 iyi sohbetten {n}.',
   /* ---- Start / book tabs ---- */
   workTab: 'İş',
-  courseTab: 'Kurs'
+  courseTab: 'Kurs',
+  /* ---- Whisper download ---- */
+  whisperOffer: 'Daha iyi doğruluk için yapay zeka konuşma tanıma indirilsin mi? (184 MB, tek seferlik)',
+  whisperDownload: 'İndir',
+  whisperSkip: 'Bunun yerine tarayıcı konuşmasını kullan',
+  whisperFailed: 'Konuşma modeli yüklenemedi. Tarayıcı konuşması kullanılıyor.'
 });

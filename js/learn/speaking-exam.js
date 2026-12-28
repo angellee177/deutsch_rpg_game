@@ -289,7 +289,18 @@ async function speak() {
   }
   /* If Claude is not available, try the free AI tutor as fallback (only for the exam) */
   if (!askClaude && typeof _aiReady !== 'undefined' && _aiReady) {
-    askClaude = (prompt, options) => aiSample(prompt, options);
+    const aiFn = (prompt, options) => aiSample(prompt, options);
+    /* Add .json() to match Claude's API — parses the AI response as JSON */
+    aiFn.json = async (prompt, options) => {
+      const text = await aiSample(prompt, options);
+      try {
+        const match = text.match(/\{[\s\S]*\}/);
+        return match ? JSON.parse(match[0]) : { text };
+      } catch (e) {
+        return { text };
+      }
+    };
+    askClaude = aiFn;
   }
   examState.log[p] = [];
   examState.stage =

@@ -855,5 +855,10 @@ _registerLang('id', {
   cityStamp: 'Cap kota: {n} dari 3 obrolan baik.',
   /* ---- Start / book tabs ---- */
   workTab: 'Kerja',
-  courseTab: 'Kursus'
+  courseTab: 'Kursus',
+  /* ---- Whisper download ---- */
+  whisperOffer: 'Unduh pengenalan suara AI untuk akurasi lebih baik? (184 MB, sekali)',
+  whisperDownload: 'Unduh',
+  whisperSkip: 'Gunakan suara browser',
+  whisperFailed: 'Model suara gagal dimuat. Menggunakan suara browser.'
 });

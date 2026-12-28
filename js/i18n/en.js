@@ -866,5 +866,10 @@ _registerLang('en', {
   cityStamp: 'City stamp: {n} of 3 good chats.',
   /* ---- Start / book tabs ---- */
   workTab: 'Work',
-  courseTab: 'Course'
+  courseTab: 'Course',
+  /* ---- Whisper download ---- */
+  whisperOffer: 'Download AI speech recognition for better accuracy? (184 MB, one-time)',
+  whisperDownload: 'Download',
+  whisperSkip: 'Use browser speech instead',
+  whisperFailed: 'Speech model could not load. Using browser speech.'
 });

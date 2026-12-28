@@ -840,5 +840,10 @@ _registerLang('ar', {
   cityStamp: 'ختم المدينة: {n} من 3 محادثات جيدة.',
   /* ---- Start / book tabs ---- */
   workTab: 'عمل',
-  courseTab: 'دورة'
+  courseTab: 'دورة',
+  /* ---- Whisper download ---- */
+  whisperOffer: 'تحميل التعرف على الكلام بالذكاء الاصطناعي لدقة أفضل؟ (184 ميغابايت، مرة واحدة)',
+  whisperDownload: 'تحميل',
+  whisperSkip: 'استخدم كلام المتصفح بدلاً من ذلك',
+  whisperFailed: 'تعذر تحميل نموذج الكلام. استخدام كلام المتصفح.'
 });

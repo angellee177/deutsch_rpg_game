@@ -852,5 +852,10 @@ _registerLang('es', {
   cityStamp: 'Sello de ciudad: {n} de 3 buenas charlas.',
   /* ---- Start / book tabs ---- */
   workTab: 'Trabajo',
-  courseTab: 'Curso'
+  courseTab: 'Curso',
+  /* ---- Whisper download ---- */
+  whisperOffer: '¿Descargar reconocimiento de voz IA para mejor precisión? (184 MB, una vez)',
+  whisperDownload: 'Descargar',
+  whisperSkip: 'Usar voz del navegador',
+  whisperFailed: 'No se pudo cargar el modelo. Usando voz del navegador.'
 });
