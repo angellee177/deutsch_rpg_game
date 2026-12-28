@@ -970,15 +970,15 @@ GEN.A2 = [
     d: 'strong',
     p: 'Vergleiche schreiben',
     f: 'answer',
-    tpl: 'Write: "Berlin is bigger than Hamburg." in German.',
+    tpl: 'Write: "{en}" in German.',
     en: 'Write the comparison sentence.',
     bank: [
-      { answer: 'Berlin ist groBer als Hamburg' },
-      { answer: 'Munchen ist schoner als Frankfurt' },
-      { answer: 'Der Sommer ist warmer als der Winter' },
-      { answer: 'Ein Auto ist schneller als ein Fahrrad' },
-      { answer: 'Deutsch ist schwerer als Englisch' },
-      { answer: 'Ein Haus ist teurer als eine Wohnung' }
+      { answer: 'Berlin ist groBer als Hamburg', en: 'Berlin is bigger than Hamburg.' },
+      { answer: 'Munchen ist schoner als Frankfurt', en: 'Munich is more beautiful than Frankfurt.' },
+      { answer: 'Der Sommer ist warmer als der Winter', en: 'Summer is warmer than winter.' },
+      { answer: 'Ein Auto ist schneller als ein Fahrrad', en: 'A car is faster than a bicycle.' },
+      { answer: 'Deutsch ist schwerer als Englisch', en: 'German is harder than English.' },
+      { answer: 'Ein Haus ist teurer als eine Wohnung', en: 'A house is more expensive than an apartment.' }
     ],
     hint: item => item.answer.split(' ').slice(0, 3).join(' '),
     tip: item => `Correct: <i>${item.answer}</i>`
@@ -1308,15 +1308,15 @@ GEN.A2 = [
     d: 'strong',
     p: 'E-Mail schreiben',
     f: 'answer',
-    tpl: 'Start a formal email: "Dear Mr. Muller" in German.',
+    tpl: 'Write the email greeting: "{en}" in German.',
     en: 'Write the formal greeting.',
     bank: [
-      { answer: 'Sehr geehrter Herr Muller' },
-      { answer: 'Sehr geehrte Frau Schmidt' },
-      { answer: 'Sehr geehrte Damen und Herren' },
-      { answer: 'Liebe Frau Meier' },
-      { answer: 'Lieber Herr Weber' },
-      { answer: 'Hallo Frau Fischer' }
+      { answer: 'Sehr geehrter Herr Muller', en: 'Dear Mr. Muller' },
+      { answer: 'Sehr geehrte Frau Schmidt', en: 'Dear Mrs. Schmidt' },
+      { answer: 'Sehr geehrte Damen und Herren', en: 'Dear Sir or Madam' },
+      { answer: 'Liebe Frau Meier', en: 'Dear Mrs. Meier' },
+      { answer: 'Lieber Herr Weber', en: 'Dear Mr. Weber' },
+      { answer: 'Hallo Frau Fischer', en: 'Hello Mrs. Fischer' }
     ],
     hint: item => item.answer.split(' ').slice(0, 2).join(' '),
     tip: item => `Correct: <i>${item.answer}</i>. Formal: "Sehr geehrte/r", Semi-formal: "Liebe/r".`

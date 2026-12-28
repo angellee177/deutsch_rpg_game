@@ -878,15 +878,15 @@ GEN.A1 = [
     d: 'strong',
     p: 'Satze schreiben',
     f: 'answer',
-    tpl: 'Translate: "I live in Berlin."',
+    tpl: 'Translate: "{en}"',
     en: 'Write the German sentence.',
     bank: [
-      { answer: 'Ich wohne in Berlin' },
-      { answer: 'Ich komme aus Deutschland' },
-      { answer: 'Ich bin zwanzig Jahre alt' },
-      { answer: 'Ich lerne Deutsch' },
-      { answer: 'Ich arbeite in einem Buro' },
-      { answer: 'Ich habe zwei Geschwister' }
+      { answer: 'Ich wohne in Berlin', en: 'I live in Berlin.' },
+      { answer: 'Ich komme aus Deutschland', en: 'I come from Germany.' },
+      { answer: 'Ich bin zwanzig Jahre alt', en: 'I am twenty years old.' },
+      { answer: 'Ich lerne Deutsch', en: 'I learn German.' },
+      { answer: 'Ich arbeite in einem Buro', en: 'I work in an office.' },
+      { answer: 'Ich habe zwei Geschwister', en: 'I have two siblings.' }
     ],
     hint: item => item.answer.split(' ')[0] + ' ' + item.answer.split(' ')[1],
     tip: item => `Correct: <i>${item.answer}</i>`
@@ -896,15 +896,15 @@ GEN.A1 = [
     d: 'strong',
     p: 'Fragen schreiben',
     f: 'answer',
-    tpl: 'Write the question: "What is your name?" (formal)',
+    tpl: 'Write the question: "{en}" (formal)',
     en: 'Write the German question.',
     bank: [
-      { answer: 'Wie heiBen Sie' },
-      { answer: 'Wo wohnen Sie' },
-      { answer: 'Woher kommen Sie' },
-      { answer: 'Was machen Sie beruflich' },
-      { answer: 'Wie alt sind Sie' },
-      { answer: 'Haben Sie Kinder' }
+      { answer: 'Wie heiBen Sie', en: 'What is your name?' },
+      { answer: 'Wo wohnen Sie', en: 'Where do you live?' },
+      { answer: 'Woher kommen Sie', en: 'Where do you come from?' },
+      { answer: 'Was machen Sie beruflich', en: 'What do you do for work?' },
+      { answer: 'Wie alt sind Sie', en: 'How old are you?' },
+      { answer: 'Haben Sie Kinder', en: 'Do you have children?' }
     ],
     hint: item => item.answer.split(' ')[0],
     tip: item => `Correct: <i>${item.answer}?</i>`
