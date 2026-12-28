@@ -116,8 +116,8 @@ let examState = null,
   askClaude;
 const claudeReady = useCapability('sample').then(s => {
   askClaude = s || null;
-  /* If Claude is not available and the browser supports WebGPU, use the free AI tutor */
-  if (!askClaude && typeof aiSample === 'function' && typeof aiSupported === 'function' && aiSupported()) {
+  /* If Claude is not available and the AI tutor model is loaded, use it as fallback */
+  if (!askClaude && typeof _aiReady !== 'undefined' && _aiReady) {
     askClaude = (prompt, options) => aiSample(prompt, options);
   }
 });

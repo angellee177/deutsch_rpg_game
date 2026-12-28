@@ -49,7 +49,7 @@ test('strong hits do double damage, specials triple, and specials need a charge'
   const page = await fightWith('slime');
   assert.deepEqual(await enabled(page), ['quick', 'strong']);
   const damage = await page.evaluate(() => Object.keys(ATTACKS).map(k => attackDamage(k)));
-  assert.deepEqual(damage, [28, 56, 84]);
+  assert.deepEqual(damage, [28, 56, 84, 140]);
   await page.evaluate(() => {
     for (let i = 0; i < 2; i++) {
       attack('quick');
@@ -57,7 +57,7 @@ test('strong hits do double damage, specials triple, and specials need a charge'
     }
     answer(true); // block
   });
-  assert.deepEqual(await enabled(page), ['quick', 'strong', 'special']);
+  assert.deepEqual(await enabled(page), ['quick', 'strong', 'special', 'blitz']);
   await page.evaluate(() => {
     attack('special');
     answer(true);
@@ -259,7 +259,9 @@ test('every boss can be beaten by a player who gets most answers right', async (
           for (let i = 0; i < 300 && battle; i++) {
             if (!battle.blocking) {
               if (state.pot && state.hp < maxHp() * 0.3) potion();
-              const ready = [...document.querySelectorAll('.act:enabled')];
+              const ready = [...document.querySelectorAll('.act:enabled')].filter(
+                b => b.dataset.a !== 'blitz'
+              );
               attack(ready[ready.length - 1].dataset.a);
             }
             answer(i % 6 != 5);

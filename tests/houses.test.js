@@ -222,7 +222,7 @@ test('equipment and skills change the battle', async () => {
     return out;
   });
   assert.deepEqual(r, {
-    axe: [28, 73, 84],
+    axe: [28, 73, 84, 140],
     dragon: 35,
     mail: 48,
     charge: 2,
