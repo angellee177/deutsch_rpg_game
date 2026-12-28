@@ -536,19 +536,24 @@ function showMenu(o) {
   const G = screenMode != 'title',
     L = () => {
       $('m1').textContent = t('sound') + ': ' + (state.snd ? t('on') : t('off'));
-      $('m4').textContent = t('battleTimeLimits') + ': ' + t('time.' + TIME_LIMITS[state.tm][0]);
+      $('m4').textContent = t('battleTimeLimits') + ': ' + t(TIME_LIMITS[state.tm || 0][0]);
       $('m2').textContent = t('arrowButtons') + ': ' + (padsOn() ? t('on') : t('off'));
-      if ($('m5'))
-        $('m5').textContent =
-          t('language') +
-          ': ' +
-          (typeof LANG_NAMES !== 'undefined' ? LANG_NAMES[state.lang || 'en'] : 'English');
+      if ($('m5')) $('m5').value = state.lang || 'en';
     };
   overlay(
     `<div class="hd"><h2>${t('menu')}</h2><button class="go" id="mx">${t('close')}</button></div><h3>${t('yourProgress')}</h3><p id="cst" role="status"></p>${pendingCloudSave ? `<button id="mc">${t('chooseWhichSave')}</button>` : ''}
 ${localJson ? `<h3>${t('backupCode')}</h3><p>${t('backupExplain')}</p><div class="row"><button id="mb">${t('makeBackup')}</button></div><div id="bc" hidden><textarea id="bcode" rows="4" readonly aria-label="${t('backupCode')}"></textarea><button id="bcp">${t('copyCode')}</button></div>` : ''}
 <h3>${t('restoreProgress')}</h3><p>${t('pasteBackup')}${localJson ? t('replacesProgress') : ''}</p><textarea id="rcode" rows="3" aria-label="${t('pasteBackup')}" autocomplete="off" spellcheck="false"></textarea><p id="rmsg" class="fb n" role="status"></p><button id="mr">${t('restore_')}</button>
-<h3>${t('settings')}</h3><div class="row"><button id="m1"></button><button id="m5"></button><button id="m2"></button><button id="m4"></button>${screenMode == 'map' ? `<button id="m3">${t('takeTest')}</button>` : ''}</div>
+<h3>${t('settings')}</h3><div class="row"><button id="m1"></button><label>${t('language')}: <select id="m5">${Object.entries(
+      LANG_NAMES
+    )
+      .map(
+        ([code, name]) =>
+          `<option value="${code}" ${code === (state.lang || 'en') ? 'selected' : ''}>${name}</option>`
+      )
+      .join(
+        ''
+      )}</select></label><button id="m2"></button><button id="m4"></button>${screenMode == 'map' ? `<button id="m3">${t('takeTest')}</button>` : ''}</div>
 <h3>${t('testingGame')}</h3><p>${t('testReport')}</p><textarea id="rep" rows="7" aria-label="Test report"></textarea><button id="mt">${t('copyReport')}</button>
 ${G ? `<h3>${t('leaveGame')}</h3><button id="mq">${t('saveAndQuit')}</button><h3>${t('startOver')}</h3><p>${t('eraseExplain')}</p><button id="me">${t('eraseBtn')}</button>` : ''}`,
     {
@@ -592,16 +597,6 @@ ${G ? `<h3>${t('leaveGame')}</h3><button id="mq">${t('saveAndQuit')}</button><h3
         showMenu(0);
         placementTest(1);
       },
-      '#m5': () => {
-        if (typeof LANG_NAMES !== 'undefined') {
-          const langs = Object.keys(LANG_NAMES);
-          const i = langs.indexOf(state.lang || 'en');
-          state.lang = langs[(i + 1) % langs.length];
-          document.documentElement.dir = LANG_DIR?.[state.lang] || 'ltr';
-          if (G) save();
-          L();
-        }
-      },
       '#m2': () => {
         storage.set('wortheld_pad', padsOn() ? '0' : '1');
         setPads();
@@ -624,6 +619,13 @@ ${G ? `<h3>${t('leaveGame')}</h3><button id="mq">${t('saveAndQuit')}</button><h3
     }
   );
   L();
+  if ($('m5'))
+    $('m5').onchange = () => {
+      state.lang = $('m5').value;
+      document.documentElement.dir = LANG_DIR?.[state.lang] || 'ltr';
+      if (G) save();
+      showMenu(1);
+    };
   showSaveStatus();
   $('rep').value =
     `What happened:\nWhat did you expect:\n\nVersion ${VERSION}\nPlace: ${screenMode == 'title' ? 'title screen' : AREAS[state.a].n}, level ${state.lv}\nScreen: ${innerWidth} x ${innerHeight}\nBrowser: ${navigator.userAgent}\nVoice: ${voiceNote}\nSpeaking: ${micReport}\nErrors: ${recentErrors.slice(-3).join(' | ') || 'none'}`;
