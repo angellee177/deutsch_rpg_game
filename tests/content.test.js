@@ -236,3 +236,92 @@ test('no two files use the same function name', () => {
   }
   assert.deepEqual(twice, []);
 });
+
+test('exercise generator: answers use proper German and templates match bank items', () => {
+  // Provide mocks for runtime globals the gen files need
+  vm.runInContext('var t = function(k) { return k; }; var state = { snd: 0 };', page);
+  const GEN = vm.runInContext('GEN', page);
+  const errors = [];
+
+  // Words that should NEVER appear without umlauts in German answers
+  const BAD_ASCII = [
+    [/\bhort\b/i, 'hört'], [/\bhore\b/i, 'höre'], [/\bhorst\b/i, 'hörst'],
+    [/\bgehort\b/i, 'gehört'], [/\bmochte\b/i, 'möchte'],
+    [/\bgroBe/i, 'größe'], [/\bheiBe/i, 'heiße'], [/\bheiBt\b/i, 'heißt'],
+    [/\bBuro\b/i, 'Büro'], [/\bFuBball\b/i, 'Fußball'], [/\bStraBe\b/i, 'Straße'],
+    [/\bPrasens\b/i, 'Präsens'], [/\bPrateritum\b/i, 'Präteritum'],
+    [/\boffnen\b/i, 'öffnen'], [/\bOffne\b/i, 'Öffne'],
+    [/\bNebensatze\b/i, 'Nebensätze'], [/\bLeseverstandnis\b/i, 'Leseverständnis'],
+    [/\bglucklich\b/i, 'glücklich'], [/\bnaturlich\b/i, 'natürlich'],
+    [/\bMunchen\b/i, 'München'], [/\bPrufung\b/i, 'Prüfung'],
+    [/\bUbung\b/i, 'Übung'], [/\bkummert?\b/i, 'kümmert'],
+    [/\bfuhlt?\b/i, 'fühlt'], [/\bargert\b/i, 'ärgert'],
+  ];
+
+  for (const [level, templates] of Object.entries(GEN)) {
+    for (let ti = 0; ti < templates.length; ti++) {
+      const tmpl = templates[ti];
+      const label = `${level} #${ti} "${tmpl.p}"`;
+
+      // 1. Check bank answers for ASCII German
+      for (const item of tmpl.bank) {
+        const answer = item[tmpl.f] || item.answer || '';
+        for (const [rx, fix] of BAD_ASCII) {
+          if (rx.test(answer)) {
+            errors.push(`${label}: answer "${answer}" should use "${fix}"`);
+          }
+        }
+        // Also check template text in bank items
+        for (const key of ['sent', 'en', 'rest', 'text']) {
+          if (item[key] && typeof item[key] === 'string') {
+            for (const [rx, fix] of BAD_ASCII) {
+              if (rx.test(item[key])) {
+                errors.push(`${label}: bank.${key} "${item[key].slice(0, 40)}..." should use "${fix}"`);
+              }
+            }
+          }
+        }
+      }
+
+      // 2. Check that quick templates have wrongs() that returns an array
+      if (tmpl.d === 'quick' && tmpl.wrongs) {
+        const item = tmpl.bank[0];
+        const correct = item[tmpl.f];
+        try {
+          const w = tmpl.wrongs(correct, item);
+          if (!Array.isArray(w)) {
+            errors.push(`${label}: wrongs() returned ${typeof w}, expected array`);
+          }
+        } catch (e) {
+          errors.push(`${label}: wrongs() threw: ${e.message}`);
+        }
+      }
+
+      // 3. Check strong templates: if tpl has no {placeholder}, all bank answers must be identical
+      //    (otherwise the prompt doesn't match the random answer)
+      if (tmpl.d === 'strong' && typeof tmpl.tpl === 'string' && !tmpl.tpl.includes('{')) {
+        const answers = tmpl.bank.map(item => item[tmpl.f]);
+        const unique = new Set(answers);
+        if (unique.size > 1 && !tmpl.tpl.includes('___')) {
+          errors.push(`${label}: hardcoded tpl "${tmpl.tpl.slice(0, 50)}..." but ${unique.size} different answers`);
+        }
+      }
+
+      // 4. Check exercise labels (p:) for missing umlauts
+      if (tmpl.p) {
+        for (const [rx, fix] of BAD_ASCII) {
+          if (rx.test(tmpl.p)) {
+            errors.push(`${label}: label "${tmpl.p}" should use "${fix}"`);
+          }
+        }
+      }
+    }
+  }
+
+  if (errors.length) {
+    console.log(`  ${errors.length} exercise issues found:`);
+    for (const e of errors.slice(0, 10)) console.log(`    ${e}`);
+    if (errors.length > 10) console.log(`    ... and ${errors.length - 10} more`);
+  }
+  assert.deepEqual(errors, []);
+});
