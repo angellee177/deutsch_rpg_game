@@ -49,7 +49,19 @@ function _pickTemplate(area, difficulty) {
   return _genPick(templates);
 }
 
+/* ---------- AI look-ahead: pre-generate exercises in the background ---------- */
+const _aiCache = { quick: [], strong: [] };
+function _aiRefill(area) {
+  if (typeof _aiReady === 'undefined' || !_aiReady) return;
+  if (_aiCache.quick.length < 2 && typeof aiGenerateQuick === 'function')
+    aiGenerateQuick(area).then(q => q && _aiCache.quick.push(q)).catch(() => {});
+  if (_aiCache.strong.length < 2 && typeof aiGenerateStrong === 'function')
+    aiGenerateStrong(area).then(q => q && _aiCache.strong.push(q)).catch(() => {});
+}
+
 function generateQuick(area) {
+  _aiRefill(area);
+  if (_aiCache.quick.length) return _aiCache.quick.shift();
   for (let _try = 0; _try < 5; _try++) {
     const tmpl = _pickTemplate(area, 'quick');
     if (!tmpl) return null;
@@ -86,6 +98,8 @@ function generateQuick(area) {
 }
 
 function generateStrong(area) {
+  _aiRefill(area);
+  if (_aiCache.strong.length) return _aiCache.strong.shift();
   for (let _try = 0; _try < 5; _try++) {
     const tmpl = _pickTemplate(area, 'strong');
     if (!tmpl) return null;

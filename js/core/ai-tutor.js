@@ -282,6 +282,101 @@ async function aiSample(prompt, options = {}) {
   return text;
 }
 
+/* ---------- AI-generated battle exercises ----------
+   When the model is loaded, generate exercises instead of using static templates.
+   Returns the same format as generateQuick/generateStrong so the battle system works unchanged.
+   Falls back to null so the caller uses static templates. */
+
+const _AI_SKILLS = ['Grammatik', 'Lesen', 'Schreiben'];
+
+async function aiGenerateQuick(area) {
+  if (!_aiReady || !_aiPipeline) return null;
+  const level = (typeof LEVEL_OF_AREA !== 'undefined' && LEVEL_OF_AREA[Math.min(area, 8)]) || 'A1';
+  const skill = _AI_SKILLS[randomInt(_AI_SKILLS.length)];
+  try {
+    const out = await _aiPipeline(
+      [
+        {
+          role: 'system',
+          content:
+            `Du bist ein Deutsch-Tutor. Erstelle eine Multiple-Choice-Frage (${skill}) auf Niveau ${level}. ` +
+            'Antworte NUR als JSON:\n' +
+            '{"de":"Satz mit ___","en":"English","right":"richtig","w1":"falsch","w2":"falsch","tip":"Erklärung auf Englisch","skill":"' +
+            skill +
+            '"}'
+        },
+        { role: 'user', content: `${skill}-Frage, Niveau ${level}.` }
+      ],
+      { max_new_tokens: 200, do_sample: false, temperature: 0.7 }
+    );
+    const match = out[0].generated_text.at(-1).content.match(/\{[\s\S]*?\}/);
+    if (!match) return null;
+    const q = JSON.parse(match[0]);
+    if (!q.de || !q.right || !q.w1 || !q.w2) return null;
+    const speak = q.de.replace('___', q.right);
+    return {
+      label: `<span class="tag">${level} · ${q.skill || skill}</span> AI`,
+      big: `<p class="word de" lang="de">${q.de}</p><p>${q.en || ''}</p>`,
+      options: shuffle([q.right, q.w1, q.w2]),
+      ok: q.right,
+      explain: `${speak}<br>${q.tip || ''}`,
+      speak,
+      layout: 'three'
+    };
+  } catch (e) {
+    console.warn('AI quick exercise failed:', e.message);
+    return null;
+  }
+}
+
+async function aiGenerateStrong(area) {
+  if (!_aiReady || !_aiPipeline) return null;
+  const level = (typeof LEVEL_OF_AREA !== 'undefined' && LEVEL_OF_AREA[Math.min(area, 8)]) || 'A1';
+  try {
+    const out = await _aiPipeline(
+      [
+        {
+          role: 'system',
+          content:
+            `Du bist ein Deutsch-Tutor. Erstelle eine Lückentext-Frage auf Niveau ${level}, ` +
+            'bei der der Spieler das fehlende Wort eintippen muss. Antworte NUR als JSON:\n' +
+            '{"de":"Satz mit ___","en":"English translation","answer":"richtige Antwort","hint":"erste 2 Buchstaben","tip":"Erklärung auf Englisch"}'
+        },
+        { role: 'user', content: `Lückentext-Frage, Niveau ${level}.` }
+      ],
+      { max_new_tokens: 200, do_sample: false, temperature: 0.7 }
+    );
+    const match = out[0].generated_text.at(-1).content.match(/\{[\s\S]*?\}/);
+    if (!match) return null;
+    const q = JSON.parse(match[0]);
+    if (!q.de || !q.answer) return null;
+    const speak = q.de.replace('___', q.answer);
+    const norm = s =>
+      s
+        .trim()
+        .toLowerCase()
+        .replace(/[.,;:!?]/g, '')
+        .replace(/ä/g, 'ae')
+        .replace(/ö/g, 'oe')
+        .replace(/ü/g, 'ue')
+        .replace(/ß/g, 'ss')
+        .replace(/\s+/g, ' ')
+        .trim();
+    return {
+      label: `<span class="tag">${level} · Grammatik</span> AI`,
+      big: `<span class="word">${q.de}</span>`,
+      answer: q.answer,
+      check: a => ({ right: norm(a) === norm(q.answer) }),
+      hint: q.hint || q.answer.slice(0, 2),
+      explain: `${speak}<br>${q.en ? q.en + '<br>' : ''}${q.tip || ''}`,
+      speak
+    };
+  } catch (e) {
+    console.warn('AI strong exercise failed:', e.message);
+    return null;
+  }
+}
+
 /* Show loading UI while model downloads, then start quiz */
 function aiChatWith(npc) {
   if (_aiReady) {
