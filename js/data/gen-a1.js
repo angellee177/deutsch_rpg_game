@@ -1,17 +1,17 @@
 /* ---------- A1 exercise templates ---------- */
 GEN.A1 = [
   /* ================================================================
-     1. Konjugation Prasens — sein/haben/regular/irregular
+     1. Konjugation Präsens — sein/haben/regular/irregular
      ================================================================ */
   {
     skill: 'grammatik',
     d: 'quick',
-    p: 'Konjugation Prasens',
+    p: 'Konjugation Präsens',
     f: 'answer',
     tpl: '{subj} ___ {rest}.',
     en: '{subj} {enVerb} {enRest}.',
     bank: [
-      { answer: 'bin', rest: 'mude', enVerb: 'am', enRest: 'tired', conj: 'ich' },
+      { answer: 'bin', rest: 'müde', enVerb: 'am', enRest: 'tired', conj: 'ich' },
       { answer: 'bist', rest: 'nett', enVerb: 'are', enRest: 'nice', conj: 'du' },
       { answer: 'ist', rest: 'hier', enVerb: 'is', enRest: 'here', conj: 'er/sie/es' },
       { answer: 'sind', rest: 'fertig', enVerb: 'are', enRest: 'done', conj: 'wir' },
@@ -30,7 +30,7 @@ GEN.A1 = [
   {
     skill: 'grammatik',
     d: 'quick',
-    p: 'Konjugation Prasens',
+    p: 'Konjugation Präsens',
     f: 'answer',
     tpl: '{subj} ___ in Berlin.',
     en: '{subj} {enVerb} in Berlin.',
@@ -52,24 +52,24 @@ GEN.A1 = [
   {
     skill: 'grammatik',
     d: 'strong',
-    p: 'Konjugation Prasens',
+    p: 'Konjugation Präsens',
     f: 'answer',
-    tpl: '{subj} ___ gern Musik. (horen)',
+    tpl: '{subj} ___ gern Musik. (hören)',
     en: '{subj} likes to listen to music.',
     bank: [
-      { answer: 'hort', subj: 'Er' },
-      { answer: 'hore', subj: 'Ich' },
-      { answer: 'horen', subj: 'Wir' },
-      { answer: 'horst', subj: 'Du' },
-      { answer: 'hort', subj: 'Sie' },
-      { answer: 'hort', subj: 'Ihr' }
+      { answer: 'hört', subj: 'Er' },
+      { answer: 'höre', subj: 'Ich' },
+      { answer: 'hören', subj: 'Wir' },
+      { answer: 'hörst', subj: 'Du' },
+      { answer: 'hört', subj: 'Sie' },
+      { answer: 'hört', subj: 'Ihr' }
     ],
-    tip: item => `<b>horen</b> — ${item.subj}: <i>${item.answer}</i>`
+    tip: item => `<b>hören</b> — ${item.subj}: <i>${item.answer}</i>`
   },
   {
     skill: 'horen',
     d: 'quick',
-    p: 'Konjugation Prasens',
+    p: 'Konjugation Präsens',
     f: 'answer',
     tpl: '{subj} ___ in Berlin.',
     en: 'What did you hear?',
@@ -251,7 +251,7 @@ GEN.A1 = [
       },
       {
         answer: 'nicht',
-        sent: 'Sie ist ___ mude.',
+        sent: 'Sie ist ___ müde.',
         enSent: 'She is not tired.'
       },
       {
@@ -261,7 +261,7 @@ GEN.A1 = [
       },
       {
         answer: 'nicht',
-        sent: 'Er arbeitet ___ in Munchen.',
+        sent: 'Er arbeitet ___ in München.',
         enSent: 'He does not work in Munich.'
       },
       {
@@ -297,7 +297,7 @@ GEN.A1 = [
     bank: [
       { answer: 'nicht', sent: 'Er spricht ___ Deutsch.', reason: 'negates verb+noun without article' },
       { answer: 'kein', sent: 'Das ist ___ Problem.', reason: 'noun with no article' },
-      { answer: 'nicht', sent: 'Ich bin ___ glucklich.', reason: 'negates adjective' },
+      { answer: 'nicht', sent: 'Ich bin ___ glücklich.', reason: 'negates adjective' },
       { answer: 'keine', sent: 'Wir brauchen ___ Hilfe.', reason: 'negates feminine noun' },
       { answer: 'nicht', sent: 'Sie kommt ___ heute.', reason: 'negates adverb' },
       { answer: 'keinen', sent: 'Er hat ___ Plan.', reason: 'negates maskulin Akkusativ' }
@@ -361,7 +361,7 @@ GEN.A1 = [
   },
 
   /* ================================================================
-     6. Modalverben — konnen/mussen/durfen/sollen/wollen
+     6. Modalverben — können/müssen/dürfen/sollen/wollen
      ================================================================ */
   {
     skill: 'grammatik',
@@ -376,11 +376,11 @@ GEN.A1 = [
       { answer: 'darf', enModal: 'may' },
       { answer: 'soll', enModal: 'should' },
       { answer: 'will', enModal: 'wants to' },
-      { answer: 'mochte', enModal: 'would like to' }
+      { answer: 'möchte', enModal: 'would like to' }
     ],
     subj: _subj,
     wrongs: (c, item) => {
-      const pool = ['kann', 'muss', 'darf', 'soll', 'will', 'mochte'];
+      const pool = ['kann', 'muss', 'darf', 'soll', 'will', 'möchte'];
       return shuffle(pool.filter(x => x !== c)).slice(0, 2);
     },
     tip: item => `Modalverb: er/sie <i>${item.answer}</i>`
@@ -393,12 +393,12 @@ GEN.A1 = [
     tpl: '{subj} ___ Deutsch lernen. ({inf})',
     en: '{subj} {enModal} learn German.',
     bank: [
-      { answer: 'kann', inf: 'konnen', subj: 'Er', enModal: 'can' },
-      { answer: 'kannst', inf: 'konnen', subj: 'Du', enModal: 'can' },
-      { answer: 'konnen', inf: 'konnen', subj: 'Wir', enModal: 'can' },
-      { answer: 'muss', inf: 'mussen', subj: 'Er', enModal: 'must' },
-      { answer: 'musst', inf: 'mussen', subj: 'Du', enModal: 'must' },
-      { answer: 'mussen', inf: 'mussen', subj: 'Wir', enModal: 'must' },
+      { answer: 'kann', inf: 'können', subj: 'Er', enModal: 'can' },
+      { answer: 'kannst', inf: 'können', subj: 'Du', enModal: 'can' },
+      { answer: 'können', inf: 'können', subj: 'Wir', enModal: 'can' },
+      { answer: 'muss', inf: 'müssen', subj: 'Er', enModal: 'must' },
+      { answer: 'musst', inf: 'müssen', subj: 'Du', enModal: 'must' },
+      { answer: 'müssen', inf: 'müssen', subj: 'Wir', enModal: 'must' },
       { answer: 'will', inf: 'wollen', subj: 'Er', enModal: 'wants to' },
       { answer: 'willst', inf: 'wollen', subj: 'Du', enModal: 'want to' }
     ],
@@ -418,10 +418,10 @@ GEN.A1 = [
       { answer: 'darf', subj: 'Das Kind' },
       { answer: 'soll', subj: 'Mein Bruder' },
       { answer: 'will', subj: 'Meine Mutter' },
-      { answer: 'mochte', subj: 'Er' }
+      { answer: 'möchte', subj: 'Er' }
     ],
     wrongs: (c, item) => {
-      const pool = ['kann', 'muss', 'darf', 'soll', 'will', 'mochte'];
+      const pool = ['kann', 'muss', 'darf', 'soll', 'will', 'möchte'];
       return shuffle(pool.filter(x => x !== c)).slice(0, 2);
     },
     tip: item => `You heard: <i>${item.subj} ${item.answer} heute nicht kommen.</i>`
@@ -479,7 +479,7 @@ GEN.A1 = [
     d: 'strong',
     p: 'Trennbare Verben',
     f: 'answer',
-    tpl: 'Ich ___ morgen fruher ___. ({inf})',
+    tpl: 'Ich ___ morgen früher ___. ({inf})',
     en: 'I {enVerb} earlier tomorrow.',
     bank: [
       { answer: 'stehe...auf', inf: 'aufstehen', enVerb: 'get up' },
@@ -535,17 +535,17 @@ GEN.A1 = [
   },
 
   /* ================================================================
-     9. Prateritum war/hatte — past of sein and haben
+     9. Präteritum war/hatte — past of sein and haben
      ================================================================ */
   {
     skill: 'grammatik',
     d: 'quick',
-    p: 'Prateritum war/hatte',
+    p: 'Präteritum war/hatte',
     f: 'answer',
     tpl: 'Gestern ___ {subj} {rest}.',
     en: 'Yesterday {subj} {enRest}.',
     bank: [
-      { answer: 'war', rest: 'mude', enRest: 'was tired' },
+      { answer: 'war', rest: 'müde', enRest: 'was tired' },
       { answer: 'hatte', rest: 'Kopfschmerzen', enRest: 'had a headache' },
       { answer: 'war', rest: 'in Berlin', enRest: 'was in Berlin' },
       { answer: 'hatte', rest: 'keine Zeit', enRest: 'had no time' },
@@ -556,28 +556,28 @@ GEN.A1 = [
     ],
     subj: ['ich', 'er', 'sie'],
     wrongs: c => (c === 'war' ? ['hatte', 'hat'] : ['war', 'ist']),
-    tip: item => `Prateritum: <b>sein → war</b>, <b>haben → hatte</b> (ich/er/sie)`
+    tip: item => `Präteritum: <b>sein → war</b>, <b>haben → hatte</b> (ich/er/sie)`
   },
   {
     skill: 'grammatik',
     d: 'strong',
-    p: 'Prateritum war/hatte',
+    p: 'Präteritum war/hatte',
     f: 'answer',
     tpl: 'Letztes Jahr ___ wir in Spanien.',
     en: 'Last year we were in Spain.',
     bank: [{ answer: 'waren' }, { answer: 'hatten' }],
-    tip: () => `Prateritum Plural: <b>sein → waren</b>, <b>haben → hatten</b>`
+    tip: () => `Präteritum Plural: <b>sein → waren</b>, <b>haben → hatten</b>`
   },
   {
     skill: 'horen',
     d: 'quick',
-    p: 'Prateritum war/hatte',
+    p: 'Präteritum war/hatte',
     f: 'answer',
-    tpl: 'Gestern ___ ich mude.',
+    tpl: 'Gestern ___ ich müde.',
     en: 'What did you hear?',
     hear: true,
     bank: [
-      { answer: 'war', rest: 'mude' },
+      { answer: 'war', rest: 'müde' },
       { answer: 'hatte', rest: 'Hunger' },
       { answer: 'war', rest: 'krank' },
       { answer: 'hatte', rest: 'keine Zeit' },
@@ -826,7 +826,7 @@ GEN.A1 = [
       { answer: 'gesprochen', inf: 'sprechen' },
       { answer: 'gelesen', inf: 'lesen' },
       { answer: 'geschrieben', inf: 'schreiben' },
-      { answer: 'gehort', inf: 'horen' },
+      { answer: 'gehört', inf: 'hören' },
       { answer: 'verstanden', inf: 'verstehen' },
       { answer: 'gefragt', inf: 'fragen' },
       { answer: 'geantwortet', inf: 'antworten' }
@@ -885,7 +885,7 @@ GEN.A1 = [
       { answer: 'Ich komme aus Deutschland', en: 'I come from Germany.' },
       { answer: 'Ich bin zwanzig Jahre alt', en: 'I am twenty years old.' },
       { answer: 'Ich lerne Deutsch', en: 'I learn German.' },
-      { answer: 'Ich arbeite in einem Buro', en: 'I work in an office.' },
+      { answer: 'Ich arbeite in einem Büro', en: 'I work in an office.' },
       { answer: 'Ich habe zwei Geschwister', en: 'I have two siblings.' }
     ],
     hint: item => item.answer.split(' ')[0] + ' ' + item.answer.split(' ')[1],
@@ -899,7 +899,7 @@ GEN.A1 = [
     tpl: 'Write the question: "{en}" (formal)',
     en: 'Write the German question.',
     bank: [
-      { answer: 'Wie heiBen Sie', en: 'What is your name?' },
+      { answer: 'Wie heißen Sie', en: 'What is your name?' },
       { answer: 'Wo wohnen Sie', en: 'Where do you live?' },
       { answer: 'Woher kommen Sie', en: 'Where do you come from?' },
       { answer: 'Was machen Sie beruflich', en: 'What do you do for work?' },
@@ -916,7 +916,7 @@ GEN.A1 = [
   {
     skill: 'lesen',
     d: 'quick',
-    p: 'Leseverstandnis',
+    p: 'Leseverständnis',
     f: 'answer',
     tpl: '{text} — Was ist richtig?',
     en: '{question}',
@@ -943,7 +943,7 @@ GEN.A1 = [
       },
       {
         answer: 'Einen Bruder.',
-        text: 'Tim hat einen Bruder und keine Schwester. Sein Bruder heiBt Max.',
+        text: 'Tim hat einen Bruder und keine Schwester. Sein Bruder heißt Max.',
         question: 'What sibling does Tim have?'
       },
       {
@@ -992,7 +992,7 @@ GEN.A1 = [
         tip: 'Talk about languages you speak and how long you have been learning.'
       },
       {
-        de: 'Meine Hobbys sind Lesen und Schwimmen. Am Wochenende spiele ich FuBball.',
+        de: 'Meine Hobbys sind Lesen und Schwimmen. Am Wochenende spiele ich Fußball.',
         en: 'My hobbies are reading and swimming. On weekends I play football.',
         tip: 'Share your hobbies and weekend activities.'
       },
@@ -1002,7 +1002,7 @@ GEN.A1 = [
         tip: 'Talk about your family members and where they live.'
       },
       {
-        de: 'Ich bin verheiratet und habe zwei Kinder. Wir wohnen in Munchen.',
+        de: 'Ich bin verheiratet und habe zwei Kinder. Wir wohnen in München.',
         en: 'I am married and have two children. We live in Munich.',
         tip: 'Talk about your family status and where you live.'
       }
@@ -1014,7 +1014,7 @@ GEN.A1 = [
     p: 'Fragen stellen',
     bank: [
       {
-        de: 'Wie heiBen Sie? Woher kommen Sie? Wo wohnen Sie?',
+        de: 'Wie heißen Sie? Woher kommen Sie? Wo wohnen Sie?',
         en: 'What is your name? Where are you from? Where do you live?',
         tip: 'Basic formal questions about personal information.'
       },
@@ -1055,9 +1055,9 @@ GEN.A1 = [
     p: 'Im Restaurant',
     bank: [
       {
-        de: 'Ich mochte einen Kaffee, bitte.',
+        de: 'Ich möchte einen Kaffee, bitte.',
         en: 'I would like a coffee, please.',
-        tip: 'Use "Ich mochte" to order politely.'
+        tip: 'Use "Ich möchte" to order politely.'
       },
       {
         de: 'Kann ich bitte die Speisekarte haben?',
@@ -1129,7 +1129,7 @@ GEN.A1 = [
     d: 'quick',
     p: 'Alltagsgesprache',
     f: 'answer',
-    tpl: 'Guten Tag, ich mochte ___, bitte.',
+    tpl: 'Guten Tag, ich möchte ___, bitte.',
     en: 'What is the person ordering?',
     hear: true,
     bank: [
@@ -1151,7 +1151,7 @@ GEN.A1 = [
       ];
       return shuffle(pool.filter(x => x !== c)).slice(0, 2);
     },
-    tip: item => `You heard: <i>Ich mochte ${item.answer}, bitte.</i>`
+    tip: item => `You heard: <i>Ich möchte ${item.answer}, bitte.</i>`
   },
 
   /* ================================================================
@@ -1186,9 +1186,9 @@ GEN.A1 = [
   {
     skill: 'schreiben',
     d: 'strong',
-    p: 'Formular ausfullen',
+    p: 'Formular ausfüllen',
     f: 'answer',
-    tpl: 'Erganzen Sie: "Ich ___ {rest}." ({inf})',
+    tpl: 'Ergänzen Sie: "Ich ___ {rest}." ({inf})',
     en: '{en}',
     bank: [
       {

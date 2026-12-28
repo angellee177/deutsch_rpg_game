@@ -1,7 +1,7 @@
 /* ---------- A2 exercise templates ---------- */
 GEN.A2 = [
   /* ================================================================
-     1. Reflexivverben — sich freuen, sich argern, sich interessieren
+     1. Reflexivverben — sich freuen, sich ärgern, sich interessieren
      ================================================================ */
   {
     skill: 'grammatik',
@@ -12,14 +12,14 @@ GEN.A2 = [
     en: 'I am looking forward to the vacation.',
     bank: [
       { answer: 'freue', inf: 'sich freuen', prep: 'auf' },
-      { answer: 'argere', inf: 'sich argern', prep: 'uber' },
-      { answer: 'interessiere', inf: 'sich interessieren', prep: 'fur' },
+      { answer: 'ärgere', inf: 'sich ärgern', prep: 'über' },
+      { answer: 'interessiere', inf: 'sich interessieren', prep: 'für' },
       { answer: 'erinnere', inf: 'sich erinnern', prep: 'an' },
-      { answer: 'kummere', inf: 'sich kummern', prep: 'um' },
-      { answer: 'beschaftige', inf: 'sich beschaftigen', prep: 'mit' }
+      { answer: 'kümmere', inf: 'sich kümmern', prep: 'um' },
+      { answer: 'beschäftige', inf: 'sich beschäftigen', prep: 'mit' }
     ],
     wrongs: (c, item) => {
-      const pool = ['freue', 'argere', 'interessiere', 'erinnere', 'kummere', 'beschaftige'];
+      const pool = ['freue', 'ärgere', 'interessiere', 'erinnere', 'kümmere', 'beschäftige'];
       return shuffle(pool.filter(x => x !== c)).slice(0, 2);
     },
     tip: item => `<b>${item.inf}</b> + <i>${item.prep}</i>`
@@ -29,7 +29,7 @@ GEN.A2 = [
     d: 'quick',
     p: 'Reflexivverben',
     f: 'answer',
-    tpl: '{subj} ___ {pron} fur Musik.',
+    tpl: '{subj} ___ {pron} für Musik.',
     en: '{subj} is interested in music.',
     bank: [
       { answer: 'interessiert', pron: 'sich', subj: 'Er' },
@@ -50,15 +50,15 @@ GEN.A2 = [
     d: 'strong',
     p: 'Reflexivverben',
     f: 'answer',
-    tpl: 'Er ___ sich uber das Wetter. (argern)',
+    tpl: 'Er ___ sich über das Wetter. (ärgern)',
     en: 'He is annoyed about the weather.',
     bank: [
-      { answer: 'argert', inf: 'sich argern' },
+      { answer: 'ärgert', inf: 'sich ärgern' },
       { answer: 'freut', inf: 'sich freuen' },
       { answer: 'erinnert', inf: 'sich erinnern' },
-      { answer: 'kummert', inf: 'sich kummern' },
+      { answer: 'kümmert', inf: 'sich kümmern' },
       { answer: 'trifft', inf: 'sich treffen' },
-      { answer: 'fuhlt', inf: 'sich fuhlen' }
+      { answer: 'fühlt', inf: 'sich fühlen' }
     ],
     tip: item => `<b>${item.inf}</b> — er/sie: <i>${item.answer} sich</i>`
   },
@@ -72,33 +72,33 @@ GEN.A2 = [
     hear: true,
     bank: [
       { answer: 'freut' },
-      { answer: 'argert' },
+      { answer: 'ärgert' },
       { answer: 'erinnert' },
       { answer: 'interessiert' },
-      { answer: 'kummert' },
-      { answer: 'fuhlt' }
+      { answer: 'kümmert' },
+      { answer: 'fühlt' }
     ],
     wrongs: (c, item) => {
-      const pool = ['freut', 'argert', 'erinnert', 'interessiert', 'kummert', 'fuhlt'];
+      const pool = ['freut', 'ärgert', 'erinnert', 'interessiert', 'kümmert', 'fühlt'];
       return shuffle(pool.filter(x => x !== c)).slice(0, 2);
     },
     tip: item => `You heard: <i>Sie ${item.answer} sich auf die Party.</i>`
   },
 
   /* ================================================================
-     2. Prateritum Modalverben — konnte/musste/durfte/wollte/sollte
+     2. Präteritum Modalverben — konnte/musste/durfte/wollte/sollte
      ================================================================ */
   {
     skill: 'grammatik',
     d: 'quick',
-    p: 'Prateritum Modalverben',
+    p: 'Präteritum Modalverben',
     f: 'answer',
     tpl: 'Als Kind ___ er nicht schwimmen.',
     en: 'As a child he could not swim.',
     bank: [
-      { answer: 'konnte', en: 'could', inf: 'konnen' },
-      { answer: 'musste', en: 'had to', inf: 'mussen' },
-      { answer: 'durfte', en: 'was allowed to', inf: 'durfen' },
+      { answer: 'konnte', en: 'could', inf: 'können' },
+      { answer: 'musste', en: 'had to', inf: 'müssen' },
+      { answer: 'durfte', en: 'was allowed to', inf: 'dürfen' },
       { answer: 'wollte', en: 'wanted to', inf: 'wollen' },
       { answer: 'sollte', en: 'was supposed to', inf: 'sollen' }
     ],
@@ -106,35 +106,35 @@ GEN.A2 = [
       const pool = ['konnte', 'musste', 'durfte', 'wollte', 'sollte'];
       return shuffle(pool.filter(x => x !== c)).slice(0, 2);
     },
-    tip: item => `Prateritum: <b>${item.inf}</b> → <i>${item.answer}</i>`
+    tip: item => `Präteritum: <b>${item.inf}</b> → <i>${item.answer}</i>`
   },
   {
     skill: 'grammatik',
     d: 'strong',
-    p: 'Prateritum Modalverben',
+    p: 'Präteritum Modalverben',
     f: 'answer',
-    tpl: 'Gestern ___ wir fruher gehen. ({inf})',
+    tpl: 'Gestern ___ wir früher gehen. ({inf})',
     en: 'Yesterday we had to leave earlier.',
     bank: [
-      { answer: 'mussten', inf: 'mussen' },
-      { answer: 'konnten', inf: 'konnen' },
-      { answer: 'durften', inf: 'durfen' },
+      { answer: 'mussten', inf: 'müssen' },
+      { answer: 'konnten', inf: 'können' },
+      { answer: 'durften', inf: 'dürfen' },
       { answer: 'wollten', inf: 'wollen' },
       { answer: 'sollten', inf: 'sollen' }
     ],
-    tip: item => `Prateritum Plural: <b>${item.inf}</b> → <i>${item.answer}</i>`
+    tip: item => `Präteritum Plural: <b>${item.inf}</b> → <i>${item.answer}</i>`
   },
   {
     skill: 'grammatik',
     d: 'quick',
-    p: 'Prateritum Modalverben',
+    p: 'Präteritum Modalverben',
     f: 'answer',
     tpl: 'Fruher ___ man hier nicht rauchen.',
     en: 'In the past one was not allowed to smoke here.',
     bank: [
-      { answer: 'durfte', inf: 'durfen', en: 'was allowed to' },
-      { answer: 'konnte', inf: 'konnen', en: 'could' },
-      { answer: 'musste', inf: 'mussen', en: 'had to' },
+      { answer: 'durfte', inf: 'dürfen', en: 'was allowed to' },
+      { answer: 'konnte', inf: 'können', en: 'could' },
+      { answer: 'musste', inf: 'müssen', en: 'had to' },
       { answer: 'sollte', inf: 'sollen', en: 'was supposed to' },
       { answer: 'wollte', inf: 'wollen', en: 'wanted to' }
     ],
@@ -142,7 +142,7 @@ GEN.A2 = [
       const pool = ['durfte', 'konnte', 'musste', 'sollte', 'wollte'];
       return shuffle(pool.filter(x => x !== c)).slice(0, 2);
     },
-    tip: item => `<b>${item.inf}</b> (Prateritum): <i>${item.answer}</i>`
+    tip: item => `<b>${item.inf}</b> (Präteritum): <i>${item.answer}</i>`
   },
 
   /* ================================================================
@@ -156,16 +156,16 @@ GEN.A2 = [
     tpl: 'Berlin ist ___ als Hamburg.',
     en: 'Berlin is {enAdj} than Hamburg.',
     bank: [
-      { answer: 'groBer', enAdj: 'bigger', pos: 'groB' },
+      { answer: 'größer', enAdj: 'bigger', pos: 'groß' },
       { answer: 'alter', enAdj: 'older', pos: 'alt' },
-      { answer: 'schoner', enAdj: 'more beautiful', pos: 'schon' },
+      { answer: 'schöner', enAdj: 'more beautiful', pos: 'schön' },
       { answer: 'teurer', enAdj: 'more expensive', pos: 'teuer' },
-      { answer: 'kalter', enAdj: 'colder', pos: 'kalt' },
-      { answer: 'warmer', enAdj: 'warmer', pos: 'warm' },
+      { answer: 'kälter', enAdj: 'colder', pos: 'kalt' },
+      { answer: 'wärmer', enAdj: 'warmer', pos: 'warm' },
       { answer: 'kleiner', enAdj: 'smaller', pos: 'klein' }
     ],
     wrongs: (c, item) => {
-      const pool = ['groBer', 'alter', 'schoner', 'teurer', 'kalter', 'warmer', 'kleiner', 'billiger'];
+      const pool = ['größer', 'alter', 'schöner', 'teurer', 'kälter', 'wärmer', 'kleiner', 'billiger'];
       return shuffle(pool.filter(x => x !== c)).slice(0, 2);
     },
     tip: item => `Komparativ: <b>${item.pos}</b> → <i>${item.answer}</i> + als`
@@ -178,11 +178,11 @@ GEN.A2 = [
     tpl: 'Der Everest ist der ___ Berg der Welt. ({pos})',
     en: 'Mount Everest is the highest mountain in the world.',
     bank: [
-      { answer: 'hochste', pos: 'hoch' },
-      { answer: 'groBte', pos: 'groB' },
+      { answer: 'höchste', pos: 'hoch' },
+      { answer: 'größte', pos: 'groß' },
       { answer: 'alteste', pos: 'alt' },
-      { answer: 'schonste', pos: 'schon' },
-      { answer: 'langste', pos: 'lang' },
+      { answer: 'schönste', pos: 'schön' },
+      { answer: 'längste', pos: 'lang' },
       { answer: 'beste', pos: 'gut' }
     ],
     tip: item => `Superlativ: <b>${item.pos}</b> → der/die/das <i>${item.answer}</i>`
@@ -217,7 +217,7 @@ GEN.A2 = [
       { answer: 'alte', enAdj: 'old', case: 'Nom mask' },
       { answer: 'nette', enAdj: 'nice', case: 'Nom mask' },
       { answer: 'junge', enAdj: 'young', case: 'Nom mask' },
-      { answer: 'groBe', enAdj: 'tall', case: 'Nom mask' },
+      { answer: 'größe', enAdj: 'tall', case: 'Nom mask' },
       { answer: 'kleine', enAdj: 'small', case: 'Nom mask' }
     ],
     wrongs: (c, item) => {
@@ -238,7 +238,7 @@ GEN.A2 = [
       { answer: 'alten', enAdj: 'old', case: 'Akk mask' },
       { answer: 'neuen', enAdj: 'new', case: 'Akk mask' },
       { answer: 'jungen', enAdj: 'young', case: 'Akk mask' },
-      { answer: 'groBen', enAdj: 'tall', case: 'Akk mask' },
+      { answer: 'größen', enAdj: 'tall', case: 'Akk mask' },
       { answer: 'kleinen', enAdj: 'small', case: 'Akk mask' }
     ],
     wrongs: (c, item) => {
@@ -259,7 +259,7 @@ GEN.A2 = [
       { answer: 'junge', adj: 'jung', enAdj: 'young' },
       { answer: 'neue', adj: 'neu', enAdj: 'new' },
       { answer: 'alte', adj: 'alt', enAdj: 'old' },
-      { answer: 'groBe', adj: 'groB', enAdj: 'tall' },
+      { answer: 'größe', adj: 'groß', enAdj: 'tall' },
       { answer: 'kleine', adj: 'klein', enAdj: 'small' }
     ],
     tip: item => `bestimmter Artikel + Nom fem: <b>${item.adj}</b> → <i>${item.answer}</i>`
@@ -297,7 +297,7 @@ GEN.A2 = [
     tpl: 'Sie hat einen ___ Hund.',
     en: 'She has a {enAdj} dog.',
     bank: [
-      { answer: 'groBen', enAdj: 'big', case: 'Akk mask' },
+      { answer: 'größen', enAdj: 'big', case: 'Akk mask' },
       { answer: 'kleinen', enAdj: 'small', case: 'Akk mask' },
       { answer: 'schwarzen', enAdj: 'black', case: 'Akk mask' },
       { answer: 'braunen', enAdj: 'brown', case: 'Akk mask' },
@@ -305,7 +305,7 @@ GEN.A2 = [
       { answer: 'alten', enAdj: 'old', case: 'Akk mask' }
     ],
     wrongs: (c, item) => {
-      const pool = ['groBen', 'groBer', 'groBe', 'groBes', 'groBem'];
+      const pool = ['größen', 'größer', 'größe', 'größes', 'größem'];
       return shuffle(pool.filter(x => x !== c)).slice(0, 2);
     },
     tip: item => `unbestimmter Artikel + ${item.case}: Adjektiv + <b>-en</b>`
@@ -403,7 +403,7 @@ GEN.A2 = [
     d: 'strong',
     p: 'Nebensatze (weil/dass/wenn/ob)',
     f: 'answer',
-    tpl: 'Ich bin glucklich, weil ich heute frei ___. (haben)',
+    tpl: 'Ich bin glücklich, weil ich heute frei ___. (haben)',
     en: 'I am happy because I have today off.',
     bank: [
       { answer: 'habe', conj: 'weil' },
@@ -673,25 +673,25 @@ GEN.A2 = [
   },
 
   /* ================================================================
-     10. Konjunktiv II — wurde/hatte/ware/konnte
+     10. Konjunktiv II — würde/hätte/wäre/könnte
      ================================================================ */
   {
     skill: 'grammatik',
     d: 'quick',
     p: 'Konjunktiv II',
     f: 'answer',
-    tpl: 'Wenn ich Zeit ___, wurde ich reisen.',
+    tpl: 'Wenn ich Zeit ___, würde ich reisen.',
     en: 'If I had time, I would travel.',
     bank: [
-      { answer: 'hatte', en: 'had (haben)', inf: 'haben' },
-      { answer: 'ware', en: 'were (sein)', inf: 'sein' },
-      { answer: 'konnte', en: 'could (konnen)', inf: 'konnen' },
-      { answer: 'wurde', en: 'would (werden)', inf: 'werden' },
-      { answer: 'musste', en: 'would have to (mussen)', inf: 'mussen' },
-      { answer: 'durfte', en: 'would be allowed (durfen)', inf: 'durfen' }
+      { answer: 'hätte', en: 'had (haben)', inf: 'haben' },
+      { answer: 'wäre', en: 'were (sein)', inf: 'sein' },
+      { answer: 'könnte', en: 'could (können)', inf: 'können' },
+      { answer: 'würde', en: 'would (werden)', inf: 'werden' },
+      { answer: 'müsste', en: 'would have to (müssen)', inf: 'müssen' },
+      { answer: 'dürfte', en: 'would be allowed (dürfen)', inf: 'dürfen' }
     ],
     wrongs: (c, item) => {
-      const pool = ['hatte', 'ware', 'konnte', 'wurde', 'musste', 'durfte'];
+      const pool = ['hätte', 'wäre', 'könnte', 'würde', 'müsste', 'dürfte'];
       return shuffle(pool.filter(x => x !== c)).slice(0, 2);
     },
     tip: item => `Konjunktiv II: <b>${item.inf}</b> → <i>${item.answer}</i>`
@@ -705,38 +705,38 @@ GEN.A2 = [
     en: '{enSent}',
     bank: [
       {
-        answer: 'ware',
-        sent: 'Ich ___ gern Millionar.',
+        answer: 'wäre',
+        sent: 'Ich ___ gern Millionär.',
         enSent: 'I would like to be a millionaire.'
       },
       {
-        answer: 'hatte',
+        answer: 'hätte',
         sent: 'Ich ___ gern einen Hund.',
         enSent: 'I would like to have a dog.'
       },
       {
-        answer: 'konnte',
+        answer: 'könnte',
         sent: 'Ich ___ dir helfen.',
         enSent: 'I could help you.'
       },
       {
-        answer: 'wurde',
+        answer: 'würde',
         sent: 'Ich ___ gern nach Japan fliegen.',
         enSent: 'I would like to fly to Japan.'
       },
       {
-        answer: 'ware',
+        answer: 'wäre',
         sent: 'Das ___ super!',
         enSent: 'That would be great!'
       },
       {
-        answer: 'hatte',
-        sent: 'Wenn ich mehr Geld ___, wurde ich reisen.',
+        answer: 'hätte',
+        sent: 'Wenn ich mehr Geld ___, würde ich reisen.',
         enSent: 'If I had more money, I would travel.'
       }
     ],
     wrongs: (c, item) => {
-      const pool = ['ware', 'hatte', 'konnte', 'wurde', 'musste', 'sollte'];
+      const pool = ['wäre', 'hätte', 'könnte', 'würde', 'müsste', 'sollte'];
       return shuffle(pool.filter(x => x !== c)).slice(0, 2);
     },
     tip: item => `Konjunktiv II: <i>${item.answer}</i>`
@@ -749,12 +749,12 @@ GEN.A2 = [
     tpl: 'An deiner Stelle ___ ich zum Arzt gehen. ({inf})',
     en: 'In your place I would go to the doctor.',
     bank: [
-      { answer: 'wurde', inf: 'werden' },
-      { answer: 'ware', inf: 'sein' },
-      { answer: 'hatte', inf: 'haben' },
-      { answer: 'konnte', inf: 'konnen' },
+      { answer: 'würde', inf: 'werden' },
+      { answer: 'wäre', inf: 'sein' },
+      { answer: 'hätte', inf: 'haben' },
+      { answer: 'könnte', inf: 'können' },
       { answer: 'sollte', inf: 'sollen' },
-      { answer: 'musste', inf: 'mussen' }
+      { answer: 'müsste', inf: 'müssen' }
     ],
     tip: item => `Konjunktiv II: <b>${item.inf}</b> → <i>${item.answer}</i>`
   },
@@ -788,7 +788,7 @@ GEN.A2 = [
     bank: [
       {
         answer: 'deshalb',
-        sent: 'Ich bin mude, ___ gehe ich fruher ins Bett.',
+        sent: 'Ich bin müde, ___ gehe ich früher ins Bett.',
         enSent: 'I am tired, therefore I go to bed earlier.'
       },
       {
@@ -798,7 +798,7 @@ GEN.A2 = [
       },
       {
         answer: 'deshalb',
-        sent: 'Sie hat morgen eine Prufung, ___ lernt sie heute.',
+        sent: 'Sie hat morgen eine Prüfung, ___ lernt sie heute.',
         enSent: 'She has an exam tomorrow, therefore she studies today.'
       },
       {
@@ -825,7 +825,7 @@ GEN.A2 = [
     d: 'quick',
     p: 'deshalb/trotzdem',
     f: 'answer',
-    tpl: 'Sie ist mude, ___ geht sie ins Bett.',
+    tpl: 'Sie ist müde, ___ geht sie ins Bett.',
     en: 'Which connector did you hear?',
     hear: true,
     bank: [{ answer: 'deshalb' }, { answer: 'trotzdem' }, { answer: 'deshalb' }, { answer: 'trotzdem' }],
@@ -846,15 +846,15 @@ GEN.A2 = [
     bank: [
       { answer: 'auf', verb: 'warten', en: 'wait for' },
       { answer: 'an', verb: 'denken', en: 'think of' },
-      { answer: 'uber', verb: 'sprechen', en: 'talk about' },
-      { answer: 'fur', verb: 'sich interessieren', en: 'be interested in' },
+      { answer: 'über', verb: 'sprechen', en: 'talk about' },
+      { answer: 'für', verb: 'sich interessieren', en: 'be interested in' },
       { answer: 'mit', verb: 'anfangen', en: 'begin with' },
       { answer: 'von', verb: 'traumen', en: 'dream of' },
-      { answer: 'uber', verb: 'sich freuen', en: 'be happy about' },
+      { answer: 'über', verb: 'sich freuen', en: 'be happy about' },
       { answer: 'nach', verb: 'fragen', en: 'ask about' }
     ],
     wrongs: (c, item) => {
-      const pool = ['auf', 'an', 'uber', 'fur', 'mit', 'von', 'nach', 'um'];
+      const pool = ['auf', 'an', 'über', 'für', 'mit', 'von', 'nach', 'um'];
       return shuffle(pool.filter(x => x !== c)).slice(0, 2);
     },
     tip: item => `<b>${item.verb}</b> + <i>${item.answer}</i> = ${item.en}`
@@ -878,17 +878,17 @@ GEN.A2 = [
         enSent: 'I am thinking of you.'
       },
       {
-        answer: 'uber',
+        answer: 'über',
         sent: 'Wir sprechen ___ das Problem.',
         enSent: 'We are talking about the problem.'
       },
       {
-        answer: 'uber',
+        answer: 'über',
         sent: 'Er freut sich ___ das Geschenk.',
         enSent: 'He is happy about the present.'
       },
       {
-        answer: 'fur',
+        answer: 'für',
         sent: 'Sie interessiert sich ___ Kunst.',
         enSent: 'She is interested in art.'
       },
@@ -899,7 +899,7 @@ GEN.A2 = [
       }
     ],
     wrongs: (c, item) => {
-      const pool = ['auf', 'an', 'uber', 'fur', 'mit', 'von', 'nach', 'um'];
+      const pool = ['auf', 'an', 'über', 'für', 'mit', 'von', 'nach', 'um'];
       return shuffle(pool.filter(x => x !== c)).slice(0, 2);
     },
     tip: item => `The verb requires the preposition <b>${item.answer}</b>.`
@@ -912,12 +912,12 @@ GEN.A2 = [
     tpl: 'Er hat sich ___ den Film gefreut. (Praposition?)',
     en: 'He was happy about the movie.',
     bank: [
-      { answer: 'uber', verb: 'sich freuen uber' },
+      { answer: 'über', verb: 'sich freuen über' },
       { answer: 'auf', verb: 'sich freuen auf' },
       { answer: 'an', verb: 'denken an' },
-      { answer: 'fur', verb: 'sich entscheiden fur' },
+      { answer: 'für', verb: 'sich entscheiden für' },
       { answer: 'mit', verb: 'sprechen mit' },
-      { answer: 'von', verb: 'erzahlen von' }
+      { answer: 'von', verb: 'erzählen von' }
     ],
     tip: item => `<b>${item.verb}</b>: the preposition is <i>${item.answer}</i>`
   },
@@ -932,13 +932,13 @@ GEN.A2 = [
     bank: [
       { answer: 'auf' },
       { answer: 'an' },
-      { answer: 'uber' },
-      { answer: 'fur' },
+      { answer: 'über' },
+      { answer: 'für' },
       { answer: 'mit' },
       { answer: 'von' }
     ],
     wrongs: (c, item) => {
-      const pool = ['auf', 'an', 'uber', 'fur', 'mit', 'von', 'nach'];
+      const pool = ['auf', 'an', 'über', 'für', 'mit', 'von', 'nach'];
       return shuffle(pool.filter(x => x !== c)).slice(0, 2);
     },
     tip: item => `You heard the preposition: <i>${item.answer}</i>`
@@ -952,7 +952,7 @@ GEN.A2 = [
     d: 'strong',
     p: 'Nebensatze schreiben',
     f: 'answer',
-    tpl: 'Complete: "Ich lerne Deutsch, weil ich in Deutschland ___ mochte." (leben)',
+    tpl: 'Complete: "Ich lerne Deutsch, weil ich in Deutschland ___ möchte." (leben)',
     en: 'Write the verb at the end of the clause.',
     bank: [
       { answer: 'leben' },
@@ -963,7 +963,7 @@ GEN.A2 = [
       { answer: 'reisen' }
     ],
     hint: item => item.answer.slice(0, 3),
-    tip: item => `In a weil-clause, the verb goes to the END: <i>weil ich ... ${item.answer} mochte.</i>`
+    tip: item => `In a weil-clause, the verb goes to the END: <i>weil ich ... ${item.answer} möchte.</i>`
   },
   {
     skill: 'schreiben',
@@ -973,9 +973,9 @@ GEN.A2 = [
     tpl: 'Write: "{en}" in German.',
     en: 'Write the comparison sentence.',
     bank: [
-      { answer: 'Berlin ist groBer als Hamburg', en: 'Berlin is bigger than Hamburg.' },
-      { answer: 'Munchen ist schoner als Frankfurt', en: 'Munich is more beautiful than Frankfurt.' },
-      { answer: 'Der Sommer ist warmer als der Winter', en: 'Summer is warmer than winter.' },
+      { answer: 'Berlin ist größer als Hamburg', en: 'Berlin is bigger than Hamburg.' },
+      { answer: 'München ist schöner als Frankfurt', en: 'Munich is more beautiful than Frankfurt.' },
+      { answer: 'Der Sommer ist wärmer als der Winter', en: 'Summer is wärmer than winter.' },
       { answer: 'Ein Auto ist schneller als ein Fahrrad', en: 'A car is faster than a bicycle.' },
       { answer: 'Deutsch ist schwerer als Englisch', en: 'German is harder than English.' },
       { answer: 'Ein Haus ist teurer als eine Wohnung', en: 'A house is more expensive than an apartment.' }
@@ -990,7 +990,7 @@ GEN.A2 = [
   {
     skill: 'lesen',
     d: 'quick',
-    p: 'Leseverstandnis A2',
+    p: 'Leseverständnis A2',
     f: 'answer',
     tpl: '{text} — Was stimmt?',
     en: '{question}',
@@ -1017,12 +1017,12 @@ GEN.A2 = [
       },
       {
         answer: 'Einen neuen Job.',
-        text: 'Sarah sucht einen neuen Job, weil sie mehr Geld verdienen mochte.',
+        text: 'Sarah sucht einen neuen Job, weil sie mehr Geld verdienen möchte.',
         question: 'What is Sarah looking for?'
       },
       {
         answer: 'Im zweiten Stock.',
-        text: 'Die Bibliothek befindet sich im zweiten Stock. Sie ist taglich von 9 bis 18 Uhr geoffnet.',
+        text: 'Die Bibliothek befindet sich im zweiten Stock. Sie ist täglich von 9 bis 18 Uhr geöffnet.',
         question: 'Where is the library?'
       }
     ],
@@ -1031,7 +1031,7 @@ GEN.A2 = [
         'Seit funf Jahren.',
         'Als Arztin.',
         'Um 10 Uhr.',
-        'Weil er mude ist.',
+        'Weil er müde ist.',
         'Eine neue Wohnung.',
         'Im dritten Stock.',
         'Seit einem Jahr.',
@@ -1051,7 +1051,7 @@ GEN.A2 = [
     bank: [
       {
         answer: 'Am Samstag um 15 Uhr.',
-        text: 'Liebe Anna, ich mochte dich zu meiner Geburtstagsparty einladen. Sie ist am Samstag um 15 Uhr.',
+        text: 'Liebe Anna, ich möchte dich zu meiner Geburtstagsparty einladen. Sie ist am Samstag um 15 Uhr.',
         question: 'Wann ist die Party?'
       },
       {
@@ -1061,13 +1061,13 @@ GEN.A2 = [
       },
       {
         answer: 'Einen Kuchen mitbringen.',
-        text: 'Hallo Tom, kannst du bitte einen Kuchen fur die Feier mitbringen? Danke!',
+        text: 'Hallo Tom, kannst du bitte einen Kuchen für die Feier mitbringen? Danke!',
         question: 'Was soll Tom machen?'
       },
       {
         answer: 'Den Termin verschieben.',
-        text: 'Lieber Herr Schmidt, konnen wir den Termin am Montag auf Dienstag verschieben?',
-        question: 'Was mochte die Person?'
+        text: 'Lieber Herr Schmidt, können wir den Termin am Montag auf Dienstag verschieben?',
+        question: 'Was möchte die Person?'
       },
       {
         answer: 'Eine Wohnung suchen.',
@@ -1104,7 +1104,7 @@ GEN.A2 = [
     d: 'quick',
     p: 'Gesprache verstehen',
     f: 'answer',
-    tpl: 'Ich wurde gern einen Tisch fur zwei Personen ___, bitte.',
+    tpl: 'Ich wurde gern einen Tisch für zwei Personen ___, bitte.',
     en: 'What is the person doing?',
     hear: true,
     bank: [
@@ -1131,17 +1131,17 @@ GEN.A2 = [
     p: 'Alltagssituation: Restaurant',
     bank: [
       {
-        de: 'Ich hatte gern einen Tisch fur zwei Personen.',
+        de: 'Ich hatte gern einen Tisch für zwei Personen.',
         en: 'I would like a table for two.',
         tip: 'Use "hatte gern" or "wurde gern" for polite requests in A2.'
       },
       {
-        de: 'Konnen Sie mir die Speisekarte bringen? Ich mochte bestellen.',
+        de: 'Konnen Sie mir die Speisekarte bringen? Ich möchte bestellen.',
         en: 'Can you bring me the menu? I would like to order.',
         tip: 'Use "Konnen Sie" for polite requests at a restaurant.'
       },
       {
-        de: 'Was konnen Sie empfehlen? Gibt es ein Tagesgericht?',
+        de: 'Was können Sie empfehlen? Gibt es ein Tagesgericht?',
         en: 'What can you recommend? Is there a daily special?',
         tip: 'Ask for recommendations when you are unsure what to order.'
       },
@@ -1188,7 +1188,7 @@ GEN.A2 = [
         tip: 'Ask about the return policy before buying.'
       },
       {
-        de: 'Ich mochte ein Kilo Tomaten und 500 Gramm Kase, bitte.',
+        de: 'Ich möchte ein Kilo Tomaten und 500 Gramm Käse, bitte.',
         en: 'I would like one kilo of tomatoes and 500 grams of cheese, please.',
         tip: 'Use weight units when buying at the market or deli counter.'
       },
@@ -1251,7 +1251,7 @@ GEN.A2 = [
         tip: 'Start by asking what to give as a present.'
       },
       {
-        de: 'Vielleicht konnen wir zusammen etwas kaufen? Das ware gunstiger.',
+        de: 'Vielleicht können wir zusammen etwas kaufen? Das ware gunstiger.',
         en: 'Maybe we can buy something together? That would be cheaper.',
         tip: 'Suggest pooling money for a bigger gift.'
       },
