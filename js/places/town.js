@@ -32,9 +32,7 @@ function quiz(who, de, en, label, op, why, full, cb) {
       op
     )
       .map(o => `<button data-v="${o}" lang="de">${o}</button>`)
-      .join(
-        ''
-      )}</div>${speakable ? answerField('Or say or type one of the replies', 'Answer') : ''}<div id="fb"></div>`,
+      .join('')}</div>${speakable ? answerField(t('orSayOrType'), 'Answer') : ''}<div id="fb"></div>`,
     {
       '[data-v]': e => {
         if (done) return;
@@ -50,7 +48,7 @@ function quiz(who, de, en, label, op, why, full, cb) {
         beep(...(y ? [660, 880] : [200, 140]));
         say(full || ok);
         $('fb').innerHTML =
-          `<p class="fb ${y ? 'y' : 'n'}">${y ? 'Correct!' : 'Not quite.'}</p><p>${why}</p><button class="go" id="ct">Continue</button>`;
+          `<p class="fb ${y ? 'y' : 'n'}">${y ? t('correct') : t('notQuite')}</p><p>${why}</p><button class="go" id="ct">${t('continue_')}</button>`;
         $('ct').onclick = () => cb(y);
         $('ct').focus();
         $('ct').scrollIntoView({

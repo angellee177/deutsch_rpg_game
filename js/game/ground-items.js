@@ -13,9 +13,9 @@ function spawnGroundItems(a) {
   if (!map?.g) return;
   const count = 3 + randomInt(4); // 3-6 items per area
   const types = [
-    { kind: 'coin', weight: 5, label: 'Coins', emoji: '💰' },
-    { kind: 'herb', weight: 3, label: 'Herb', emoji: '🌿' },
-    { kind: 'word', weight: 2, label: 'Lost word', emoji: '📜' }
+    { kind: 'coin', weight: 5, label: t('coins'), emoji: '💰' },
+    { kind: 'herb', weight: 3, label: t('foundHerb'), emoji: '🌿' },
+    { kind: 'word', weight: 2, label: t('foundWord', { word: '' }), emoji: '📜' }
   ];
   const totalWeight = types.reduce((s, t) => s + t.weight, 0);
   for (let i = 0; i < count; i++) {

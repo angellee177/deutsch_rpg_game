@@ -45,7 +45,7 @@ const HOUSE_TASKS = {
       return {
         key: 'price' + cents,
         de,
-        label: 'Which price is it?',
+        label: t('whichPrice'),
         options: [
           [euros(cents), 1],
           [euros(e * 100 + swapped)],
@@ -53,7 +53,7 @@ const HOUSE_TASKS = {
           [euros((e + 1) * 100 + swapped)]
         ],
         layout: 'two',
-        why: `German says the ones first: ${germanNumber(c)} is ${c}.`
+        why: t('germanSaysOnesFirst', { word: germanNumber(c), n: c })
       };
     }
     const [a, b] = someOf(BAKERY, 2),
@@ -63,7 +63,7 @@ const HOUSE_TASKS = {
     return {
       key: a[1] + n,
       de: `Guten Tag! Ich hätte gern ${germanNumber(n)} ${a[1]} und ${b[0]}, bitte.`,
-      label: 'What does the customer want?',
+      label: t('whatCustomerWant'),
       options: [[text([n, a], b), 1], [text([n + 1, a], b)], [text([n, b], a)], [text([n, a], other)]],
       why: `${germanNumber(n)} ${a[1]} = ${n} ${a[3]}, ${b[0]} = one ${b[2]}.`
     };
@@ -73,7 +73,7 @@ const HOUSE_TASKS = {
     return {
       key: p[0],
       de: p[0],
-      label: 'What do you advise?',
+      label: t('whatAdvise'),
       options: [[p[2], 1], [a[2]], [b[2]]],
       why: `${p[1]} ${p[3]}`
     };
@@ -86,7 +86,7 @@ const HOUSE_TASKS = {
     return {
       key: `${f}${s}`,
       de: `Das Paket ist für ${who}. ${family ? 'Sie wohnt' : who.startsWith('Herr') ? 'Er wohnt' : 'Sie wohnt'} ${FLOORS[f][0]} ${SIDES[s][0]}.`,
-      label: 'Tap the right door.',
+      label: t('tapRightDoor'),
       options: FLOORS.flatMap((x, i) =>
         SIDES.map((y, j) => [
           `<i class="door"></i><span class="vh">Row ${i + 1} from the top, door ${j + 1}</span>`,
@@ -117,7 +117,7 @@ const HOUSE_TASKS = {
     return {
       key: 'n' + n,
       de: de.replace('#', germanNumber(n)),
-      label: 'Type the amount in digits.',
+      label: t('typeAmountDigits'),
       typed: String(n),
       why: `${germanNumber(n)} = ${n}. ${en}`
     };
@@ -137,7 +137,7 @@ const HOUSE_TASKS = {
     return {
       key: hair[0] + jacket[0] + hat,
       de: `Die Person hat ${hair[0]} Haare und trägt eine ${jacket[0]} Jacke${hat ? ' und einen Hut' : ', aber keinen Hut'}.`,
-      label: 'Who is it?',
+      label: t('whoIsIt'),
       options: [[face([hair, jacket, hat]), 1], ...others.map(o => [face(o)])],
       layout: 'faces',
       why: `${hair[0]} Haare = ${hair[2]} hair, eine ${jacket[0]} Jacke = a ${jacket[2]} jacket.`
@@ -152,7 +152,7 @@ const HOUSE_TASKS = {
     return {
       key: d[0] + t[0] + m[0],
       de: `Nehmen Sie ${t[0]} ${d[0]} ${m[0]}.`,
-      label: 'What does the label say?',
+      label: t('whatLabelSay'),
       options: [
         [text(d, t, m), 1],
         [text(d, other(TIMES, t), m)],
@@ -178,7 +178,7 @@ const HOUSE_TASKS = {
       key: name,
       de: introduction(first, last, born, home, job, date),
       small: 1,
-      label: `What goes into this field? <span class="field" lang="de">${name}: ________</span>`,
+      label: `${t('whatGoesInField')} <span class="field" lang="de">${name}: ________</span>`,
       options: [
         [right, 1],
         ...someOf(
@@ -189,7 +189,7 @@ const HOUSE_TASKS = {
         ).map(v => [v])
       ],
       layout: 'two',
-      why: `${name} means ${en}.`
+      why: t('fieldMeans', { name, meaning: en })
     };
   }
 };
@@ -199,7 +199,7 @@ function enterHouse(id) {
   const s = SHOPS[id];
   say(s.hello[0], voiceOf(s.k));
   showPanel(
-    `<p class="who">${s.k}</p><p class="de" lang="de">${s.hello[0]}</p><p>${s.hello[1]}</p><p class="sm">${HOUSE_ROUNDS} tasks, ${HOUSE_COINS} coins for each right answer.${state.hs[id] ? ' You have already done this without a mistake.' : ' Do them all without a mistake for a skill point.'}</p><div class="row"><button class="go" id="hj">Gern! (start)</button><button id="by">Auf Wiedersehen!</button></div>`,
+    `<p class="who">${s.k}</p><p class="de" lang="de">${s.hello[0]}</p><p>${s.hello[1]}</p><p class="sm">${t('houseTaskInfo', { rounds: HOUSE_ROUNDS, coins: HOUSE_COINS, extra: state.hs[id] ? t('alreadyDoneNoMistake') : t('doForSkillPoint') })}</p><div class="row"><button class="go" id="hj">Gern! (start)</button><button id="by">Auf Wiedersehen!</button></div>`,
     {
       '#hj': () => houseRound(id, 0, 0, []),
       '#by': () => {
@@ -224,14 +224,14 @@ function houseRound(id, i, right, seen) {
       }
       beep(...(ok ? [660, 880] : [200, 140]));
       $('fb').innerHTML =
-        `<p class="fb ${ok ? 'y' : 'n'}">${ok ? 'Richtig!' : 'Not quite.' + (q.typed ? ` It was ${q.typed}.` : '')}</p><p>${q.why}</p><button class="go" id="ct">Continue</button>`;
+        `<p class="fb ${ok ? 'y' : 'n'}">${ok ? t('richtig') : t('notQuiteHouse') + (q.typed ? t('itWas', { answer: q.typed }) : '')}</p><p>${q.why}</p><button class="go" id="ct">${t('continue_')}</button>`;
       $('ct').onclick = () => houseRound(id, i + 1, right + (ok ? 1 : 0), [...seen, q.key]);
       $('ct').focus();
       $('ct').scrollIntoView({ block: 'nearest' });
     };
   say(q.de, houseVoice(id, q.de));
   showPanel(
-    `<p class="who">${s.n}, task ${i + 1} of ${HOUSE_ROUNDS}</p><p class="de ${q.small ? 'text' : ''}" lang="de">${q.de}</p><div class="row"><button id="sp">Listen</button></div><p class="ask">${q.label}</p>${
+    `<p class="who">${t('taskNofM', { name: s.n, n: i + 1, total: HOUSE_ROUNDS })}</p><p class="de ${q.small ? 'text' : ''}" lang="de">${q.de}</p><div class="row"><button id="sp">Listen</button></div><p class="ask">${q.label}</p>${
       q.typed
         ? '<form class="row" id="hf"><input id="ha" inputmode="numeric" autocomplete="off" aria-label="Amount in digits"><button class="go">Fertig</button></form>'
         : `<div class="opts ${q.layout || 'one'}">${options.map((o, n) => `<button data-n="${n}">${o[0]}</button>`).join('')}</div>`
@@ -254,7 +254,7 @@ function houseDone(id, right) {
   save();
   if (all) beep(520, 660, 780, 1040);
   showPanel(
-    `<p class="who">${SHOPS[id].k}</p><p class="de" lang="de">${all ? 'Ausgezeichnet! Vielen Dank für deine Hilfe.' : right ? 'Danke für deine Hilfe!' : 'Das üben wir noch einmal, ja?'}</p><p>${right} of ${HOUSE_ROUNDS} right${right ? `, so you earned ${right * HOUSE_COINS} coins` : ''}.${star ? ' <b class="fb y">You also got a skill point!</b> Spend it in your bag, under Fähigkeiten.' : ''}</p><div class="row"><button class="go" id="hj">Noch einmal (again)</button><button id="by">Auf Wiedersehen!</button></div>`,
+    `<p class="who">${SHOPS[id].k}</p><p class="de" lang="de">${all ? 'Ausgezeichnet! Vielen Dank für deine Hilfe.' : right ? 'Danke für deine Hilfe!' : 'Das üben wir noch einmal, ja?'}</p><p>${t('nOfRoundsRight', { right, total: HOUSE_ROUNDS })}${right ? t('earnedNCoins', { n: right * HOUSE_COINS }) : ''}.${star ? t('gotSkillPoint') : ''}</p><div class="row"><button class="go" id="hj">${t('nochEinmal')}</button><button id="by">Auf Wiedersehen!</button></div>`,
     { '#hj': () => houseRound(id, 0, 0, []), '#by': () => explore() }
   );
 }

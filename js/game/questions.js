@@ -144,7 +144,7 @@ function askKapitelStrong() {
     kid = kap.id;
   const isGap = e.prompt_de.includes('___');
   askTyped({
-    label: `<span class="tag">${kap.title_de}</span> ${e.prompt_en || 'Type the answer'}`,
+    label: `<span class="tag">${kap.title_de}</span> ${e.prompt_en || t('typeTheAnswer')}`,
     big: isGap ? e.prompt_de : e.prompt_de,
     answer: e.correct_answer,
     check: a => {
@@ -199,7 +199,7 @@ function askGrammarPoolStrong() {
   if (!exercises.length) return false;
   const e = exercises[randomInt(exercises.length)];
   askTyped({
-    label: `<span class="tag">${cat}</span> ${e.prompt_en || 'Type the answer'}`,
+    label: `<span class="tag">${cat}</span> ${e.prompt_en || t('typeTheAnswer')}`,
     big: e.prompt_de,
     answer: e.correct_answer,
     check: a => {
