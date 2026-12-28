@@ -1188,15 +1188,33 @@ GEN.A1 = [
     d: 'strong',
     p: 'Formular ausfullen',
     f: 'answer',
-    tpl: 'Erganzen Sie: "Ich ___ in Deutschland." (leben)',
-    en: 'Complete: "I live in Germany."',
+    tpl: 'Erganzen Sie: "Ich ___ {rest}." ({inf})',
+    en: '{en}',
     bank: [
-      { answer: 'lebe', hint: 'le', inf: 'leben' },
-      { answer: 'wohne', hint: 'wo', inf: 'wohnen' },
-      { answer: 'arbeite', hint: 'ar', inf: 'arbeiten' },
-      { answer: 'studiere', hint: 'st', inf: 'studieren' },
-      { answer: 'lerne', hint: 'le', inf: 'lernen' },
-      { answer: 'spreche', hint: 'sp', inf: 'sprechen' }
+      {
+        answer: 'lebe',
+        hint: 'le',
+        inf: 'leben',
+        rest: 'in Deutschland',
+        en: 'Complete: "I live in Germany."'
+      },
+      { answer: 'wohne', hint: 'wo', inf: 'wohnen', rest: 'in Berlin', en: 'Complete: "I live in Berlin."' },
+      {
+        answer: 'arbeite',
+        hint: 'ar',
+        inf: 'arbeiten',
+        rest: 'bei Siemens',
+        en: 'Complete: "I work at Siemens."'
+      },
+      {
+        answer: 'studiere',
+        hint: 'st',
+        inf: 'studieren',
+        rest: 'Informatik',
+        en: 'Complete: "I study computer science."'
+      },
+      { answer: 'lerne', hint: 'le', inf: 'lernen', rest: 'Deutsch', en: 'Complete: "I learn German."' },
+      { answer: 'spreche', hint: 'sp', inf: 'sprechen', rest: 'Englisch', en: 'Complete: "I speak English."' }
     ],
     hint: item => item.hint,
     tip: item => `<b>${item.inf}</b> — ich: <i>${item.answer}</i>`
