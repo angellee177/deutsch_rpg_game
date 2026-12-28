@@ -9,6 +9,7 @@ _registerLang('tr', {
   menu: 'Menü',
   level: 'Seviye',
   coins: 'Altın',
+  typeFullSentence: 'Tam cümleyi yazın',
   chooseAttack: 'Saldırını seç',
   quick: 'Hızlı',
   strong: 'Güçlü',

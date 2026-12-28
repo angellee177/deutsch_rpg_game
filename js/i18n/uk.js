@@ -9,6 +9,7 @@ _registerLang('uk', {
   menu: 'Меню',
   level: 'Рівень',
   coins: 'Монети',
+  typeFullSentence: 'Напишіть повне речення',
   chooseAttack: 'Обери атаку',
   quick: 'Швидка',
   strong: 'Сильна',

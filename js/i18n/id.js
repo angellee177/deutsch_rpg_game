@@ -9,6 +9,7 @@ _registerLang('id', {
   menu: 'Menu',
   level: 'Level',
   coins: 'Koin',
+  typeFullSentence: 'Ketik kalimat lengkap',
   chooseAttack: 'Pilih serangan',
   quick: 'Cepat',
   strong: 'Kuat',

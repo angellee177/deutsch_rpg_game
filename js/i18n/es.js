@@ -9,6 +9,7 @@ _registerLang('es', {
   menu: 'Menú',
   level: 'Nivel',
   coins: 'Monedas',
+  typeFullSentence: 'Escribe la oración completa',
   chooseAttack: 'Elige tu ataque',
   quick: 'Rápido',
   strong: 'Fuerte',

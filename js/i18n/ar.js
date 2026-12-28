@@ -9,6 +9,7 @@ _registerLang('ar', {
   menu: 'القائمة',
   level: 'مستوى',
   coins: 'عملات',
+  typeFullSentence: 'اكتب الجملة كاملة',
   chooseAttack: 'اختر هجومك',
   quick: 'سريع',
   strong: 'قوي',

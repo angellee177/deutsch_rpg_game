@@ -443,7 +443,7 @@ GEN.A1 = [
       { answer: 'an', start: 'ruft', enVerb: 'calls', inf: 'anrufen' },
       { answer: 'fern', start: 'sieht', enVerb: 'watches TV', inf: 'fernsehen' },
       { answer: 'mit', start: 'kommt', enVerb: 'comes along', inf: 'mitkommen' },
-      { answer: 'ab', start: 'fahrt', enVerb: 'departs', inf: 'abfahren' }
+      { answer: 'ab', start: 'fährt', enVerb: 'departs', inf: 'abfahren' }
     ],
     subj: _subj,
     wrongs: (c, item) => {
@@ -464,12 +464,12 @@ GEN.A1 = [
       { answer: 'kauft...ein', inf: 'einkaufen', enVerb: 'shops' },
       { answer: 'ruft...an', inf: 'anrufen', enVerb: 'calls' },
       { answer: 'sieht...fern', inf: 'fernsehen', enVerb: 'watches TV' },
-      { answer: 'raumt...auf', inf: 'aufraumen', enVerb: 'tidies up' },
-      { answer: 'fangt...an', inf: 'anfangen', enVerb: 'starts' }
+      { answer: 'räumt...auf', inf: 'aufräumen', enVerb: 'tidies up' },
+      { answer: 'fängt...an', inf: 'anfangen', enVerb: 'starts' }
     ],
     subj: ['Er', 'Sie', 'Mein Bruder', 'Meine Mutter'],
     wrongs: (c, item) => {
-      const pool = ['steht...auf', 'kauft...ein', 'ruft...an', 'sieht...fern', 'raumt...auf', 'fangt...an'];
+      const pool = ['steht...auf', 'kauft...ein', 'ruft...an', 'sieht...fern', 'räumt...auf', 'fängt...an'];
       return shuffle(pool.filter(x => x !== c)).slice(0, 2);
     },
     tip: item => `<b>${item.inf}</b> → er/sie <i>${item.answer}</i>`
@@ -479,17 +479,22 @@ GEN.A1 = [
     d: 'strong',
     p: 'Trennbare Verben',
     f: 'answer',
-    tpl: 'Ich ___ morgen früher ___. ({inf})',
-    en: 'I {enVerb} earlier tomorrow.',
+    tpl: '({inf}) — {en}',
+    get en() { return t('typeFullSentence'); },
     bank: [
-      { answer: 'stehe...auf', inf: 'aufstehen', enVerb: 'get up' },
-      { answer: 'kaufe...ein', inf: 'einkaufen', enVerb: 'shop' },
-      { answer: 'rufe...an', inf: 'anrufen', enVerb: 'call' },
-      { answer: 'fange...an', inf: 'anfangen', enVerb: 'start' },
-      { answer: 'komme...mit', inf: 'mitkommen', enVerb: 'come along' },
-      { answer: 'raume...auf', inf: 'aufraumen', enVerb: 'tidy up' }
+      {
+        answer: 'Ich stehe morgen früher auf',
+        inf: 'aufstehen',
+        en: 'I get up earlier tomorrow.'
+      },
+      { answer: 'Ich kaufe morgen ein', inf: 'einkaufen', en: 'I shop tomorrow.' },
+      { answer: 'Ich rufe dich morgen an', inf: 'anrufen', en: 'I call you tomorrow.' },
+      { answer: 'Ich fange morgen an', inf: 'anfangen', en: 'I start tomorrow.' },
+      { answer: 'Ich komme morgen mit', inf: 'mitkommen', en: 'I come along tomorrow.' },
+      { answer: 'Ich räume morgen auf', inf: 'aufräumen', en: 'I tidy up tomorrow.' }
     ],
-    tip: item => `<b>${item.inf}</b> — ich: <i>${item.answer}</i>`
+    hint: item => item.answer.split(' ').slice(0, 2).join(' '),
+    tip: item => `<b>${item.inf}</b>: <i>${item.answer}</i>`
   },
 
   /* ================================================================
@@ -503,15 +508,15 @@ GEN.A1 = [
     tpl: '___ bitte das Fenster! ({form})',
     en: 'Please {enVerb} the window!',
     bank: [
-      { answer: 'Offne', form: 'du', enVerb: 'open', inf: 'offnen' },
-      { answer: 'Offnet', form: 'ihr', enVerb: 'open', inf: 'offnen' },
-      { answer: 'Offnen Sie', form: 'Sie', enVerb: 'open', inf: 'offnen' },
+      { answer: 'Öffne', form: 'du', enVerb: 'open', inf: 'öffnen' },
+      { answer: 'Öffnet', form: 'ihr', enVerb: 'open', inf: 'öffnen' },
+      { answer: 'Öffnen Sie', form: 'Sie', enVerb: 'open', inf: 'öffnen' },
       { answer: 'Mach', form: 'du', enVerb: 'close', inf: 'machen' },
       { answer: 'Macht', form: 'ihr', enVerb: 'close', inf: 'machen' },
       { answer: 'Machen Sie', form: 'Sie', enVerb: 'close', inf: 'machen' }
     ],
     wrongs: (c, item) => {
-      const pool = ['Offne', 'Offnet', 'Offnen Sie', 'Mach', 'Macht', 'Machen Sie'];
+      const pool = ['Öffne', 'Öffnet', 'Öffnen Sie', 'Mach', 'Macht', 'Machen Sie'];
       return shuffle(pool.filter(x => x !== c)).slice(0, 2);
     },
     tip: item => `Imperativ (${item.form}): <b>${item.inf}</b> → <i>${item.answer}</i>`
@@ -1100,7 +1105,7 @@ GEN.A1 = [
     bank: [
       { answer: 'No entry', sign: 'Kein Eingang' },
       { answer: 'Closed', sign: 'Geschlossen' },
-      { answer: 'Open from 9 to 17', sign: 'Geoffnet von 9 bis 17 Uhr' },
+      { answer: 'Open from 9 to 17', sign: 'Geöffnet von 9 bis 17 Uhr' },
       { answer: 'No smoking', sign: 'Rauchen verboten' },
       { answer: 'Sale', sign: 'Ausverkauf' },
       { answer: 'Caution, wet floor', sign: 'Vorsicht, nasser Boden' }
