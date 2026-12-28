@@ -24,6 +24,8 @@ function enterArea(a, x) {
   state.x = x;
   state.y = 7;
   placeHero();
+  /* Preload karlsson voice so the narrator can use it for exercises */
+  if (typeof prepareVoice === 'function') prepareVoice('man');
   const A = AREAS[a];
   if (typeof spawnGroundItems === 'function') spawnGroundItems(a);
   const isEliteArea = a < 9 && state.b[a];
