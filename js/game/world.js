@@ -133,7 +133,9 @@ const thingAt = (x, y) => {
 const SOLID = 'TS~HPKWOVCG<>ZMLbfvqclunmkpDdyhoexjr';
 const isFree = (x, y) => {
   const tile = MAPS[state.a].g[y]?.[x];
-  return tile && !SOLID.includes(tile) && !thingAt(x, y);
+  if (!tile || SOLID.includes(tile)) return false;
+  const thing = thingAt(x, y);
+  return !thing || thing.ground;
 };
 function useThing(o) {
   if (o.npc >= 0) return talkTo(o.npc);

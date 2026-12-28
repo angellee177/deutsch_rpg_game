@@ -17,7 +17,13 @@ const LIVE_PATIENCE = 90000,
 /* thorsten has recordings only (no ONNX in voices/), so live synthesis uses karlsson instead */
 const LIVE_PROXY = { thorsten: 'karlsson' };
 const liveModel = model => LIVE_PROXY[model] || model;
-const canSpeakLive = who => !liveVoice.broken && location.protocol != 'file:';
+const canSpeakLive = who => {
+  if (liveVoice.broken || location.protocol === 'file:') return false;
+  const orig = VOICES[who].model;
+  /* Proxied voices only speak live when the target model is already cached */
+  if (LIVE_PROXY[orig]) return !!liveVoice.ready[liveModel(orig)];
+  return true;
+};
 
 function liveWorker() {
   if (liveVoice.worker) return liveVoice.worker;
