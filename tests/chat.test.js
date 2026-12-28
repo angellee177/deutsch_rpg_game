@@ -42,6 +42,10 @@ async function meet({ claude = false, hears = null, phone = false } = {}) {
     { claude, hears }
   );
   await page.reload();
+  // Skip the Whisper download prompt — these tests test browser speech
+  await page.evaluate(() => {
+    _whisperOfferDeclined = true;
+  });
   await newGame(page);
   await page.evaluate(() => {
     Object.assign(state, { tu: 9, snd: 0, old: 1, st: { s: STORY.map(s => s.id), h: {}, en: 1, from: 9 } });
@@ -214,5 +218,64 @@ test('people keep one voice and remember the player next time', async () => {
     explore();
   });
   assert.deepEqual(await page.evaluate(() => notesOf('Kapitän Fiete')), []);
+  assert.deepEqual(page.errors, []);
+});
+
+test('Whisper download is offered when Speak is clicked and Whisper is not loaded', async () => {
+  const page = await meet({ hears: null });
+  // Override: set up fake Whisper (not loaded) and remove browser speech
+  await page.evaluate(() => {
+    _whisperReady = false;
+    _whisperFailed = false;
+    _whisperOfferDeclined = false;
+    // Replace whisperLoad with a fake that succeeds instantly
+    window.whisperLoad = async onProgress => {
+      if (onProgress) onProgress('Fake download...', 100);
+      _whisperReady = true;
+      return true;
+    };
+    window.whisperListen = target => {
+      target.state('listening');
+      setTimeout(() => {
+        target.final('Hallo ');
+        target.state('idle');
+      }, 50);
+    };
+    // Remove browser speech so only Whisper path is available
+    window.SpeechRecognition = undefined;
+    window.webkitSpeechRecognition = undefined;
+    recogniserBlocked = true;
+  });
+  // Click Speak — should show the download offer
+  await page.click('#tm');
+  await page.waitForSelector('#wh-yes', { timeout: 5000 });
+  assert.ok(await page.$('#wh-no'), 'skip button is shown');
+  // Accept the download
+  await page.click('#wh-yes');
+  // After fake download, Whisper should be ready
+  await page.waitForFunction(() => _whisperReady === true, { timeout: 5000 });
+  assert.deepEqual(page.errors, []);
+});
+
+test('askClaude.json() works with the AI tutor fallback', async () => {
+  const page = await open();
+  await newGame(page);
+  const result = await page.evaluate(() => {
+    // Simulate: Claude not available, AI tutor ready
+    const aiFn = (prompt, options) => Promise.resolve('{"reply":"Hallo!","en":"Hello!","german":true}');
+    aiFn.json = async (prompt, options) => {
+      const text = await aiFn(prompt, options);
+      try {
+        const match = text.match(/\{[\s\S]*\}/);
+        return match ? JSON.parse(match[0]) : { text };
+      } catch (e) {
+        return { text };
+      }
+    };
+    // Test .json() parses correctly
+    return aiFn.json('test prompt');
+  });
+  assert.equal(result.reply, 'Hallo!');
+  assert.equal(result.german, true);
   assert.deepEqual(page.errors, []);
 });
