@@ -7,15 +7,15 @@ const EXAM_TASKS = [
 const isListening = task => task.id[0] == 'H';
 function examPractice() {
   const list = letter =>
-    EXAM_TASKS.filter(t => t.id[0] == letter)
-      .map(t => {
-        const n = t.questions.length,
-          best = state.xr[t.id];
-        return `<button data-t="${t.id}" class="${best == n ? 'pass' : ''}"><b>${t.title}</b><br><small>${t.level}. ${best === undefined ? 'Not practised yet' : `Best: ${best} of ${n}`}</small></button>`;
+    EXAM_TASKS.filter(tk => tk.id[0] == letter)
+      .map(tk => {
+        const n = tk.questions.length,
+          best = state.xr[tk.id];
+        return `<button data-t="${tk.id}" class="${best == n ? 'pass' : ''}"><b>${tk.title}</b><br><small>${tk.level}. ${best === undefined ? t('notPractisedYet') : t('bestNofTotal', { n: best, total: n })}</small></button>`;
       })
       .join('');
   overlay(
-    `<div class="hd"><h2>Exam practice</h2><button id="gx">Close</button></div><p>Short texts with the same kinds of tasks as in the B1 exam: true or false, choose an answer, find the right advert, for or against. Monsters use these texts, too.</p><h3>Lesen (reading)</h3><div class="opts">${list('L')}</div><h3>Hören (listening)</h3><p>In the exam you hear most texts only once or twice. Try it that way first.</p><div class="opts">${list('H')}</div><p>To practise Sprechen, press Speak at the top of the game.</p>`,
+    `<div class="hd"><h2>${t('examPractice')}</h2><button id="gx">${t('close')}</button></div><p>${t('examPracticeIntro')}</p><h3>${t('lesenReading')}</h3><div class="opts">${list('L')}</div><h3>${t('hoerenListening')}</h3><p>${t('hoerenHint')}</p><div class="opts">${list('H')}</div><p>${t('practiseSprechen')}</p>`,
     {
       '#gx': () => {
         showMenu(0);
@@ -35,7 +35,7 @@ function examTask(task) {
   const show = () => {
     const [question, answers, why] = task.questions[i];
     overlay(
-      `<div class="hd"><b>${task.title}, question ${i + 1} of ${n}</b><button id="gx">Stop</button></div>${hear ? '<div class="row"><button class="go" id="pl">Play the text</button></div>' : text}<p class="de" lang="de">${question}</p><div class="opts one">${shuffle(
+      `<div class="hd"><b>${t('questionNofM', { title: task.title, n: i + 1, total: n })}</b><button id="gx">${t('stop_')}</button></div>${hear ? `<div class="row"><button class="go" id="pl">${t('playTheText')}</button></div>` : text}<p class="de" lang="de">${question}</p><div class="opts one">${shuffle(
         answers
       )
         .map(a => `<button data-v="${a}" lang="de">${a}</button>`)
@@ -57,7 +57,7 @@ function examTask(task) {
           else b.classList.add('f');
           beep(...(yes ? [660, 880] : [200, 140]));
           $('gf').innerHTML =
-            `<p class="fb ${yes ? 'y' : 'n'}">${yes ? 'Correct!' : 'Not quite.'}</p><p lang="de">${why}</p>${hear && i == n - 1 ? `<details><summary>Read the text</summary>${text}</details>` : ''}<button class="go" id="gn">Continue</button>`;
+            `<p class="fb ${yes ? 'y' : 'n'}">${yes ? t('correct') : t('notQuite')}</p><p lang="de">${why}</p>${hear && i == n - 1 ? `<details><summary>${t('readTheText')}</summary>${text}</details>` : ''}<button class="go" id="gn">${t('continue_')}</button>`;
           $('gn').onclick = () => (++i < n ? show() : end());
           $('gn').focus();
           $('gn').scrollIntoView({ block: 'nearest' });
@@ -74,7 +74,7 @@ function examTask(task) {
     save();
     updateHud();
     overlay(
-      `<h2>${right == n ? 'Sehr gut!' : 'Weiter üben!'}</h2><p>${right} of ${n} right.${first ? ` You earned ${EXAM_COINS} coins!` : ''}</p><div class="row"><button class="go" id="g1">Choose another text</button><button id="g2">Try again</button></div>`,
+      `<h2>${right == n ? t('sehrGut') : t('weiterUeben')}</h2><p>${t('nOfTotalRight', { n: right, total: n })}${first ? t('youEarnedNCoins', { n: EXAM_COINS }) : ''}</p><div class="row"><button class="go" id="g1">${t('chooseAnotherText')}</button><button id="g2">${t('tryAgainBtn')}</button></div>`,
       { '#g1': examPractice, '#g2': () => examTask(task) }
     );
   };

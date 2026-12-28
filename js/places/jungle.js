@@ -243,7 +243,7 @@ function enterJungle(msg) {
       });
   }
   reveal(5, 24, 5);
-  explore(msg || 'Willkommen im Dschungel! Talk to Rangerin Luisa by the campfire, or just start exploring.');
+  explore(msg || t('jungleWelcome'));
 }
 const jquest = () => {
   const j = state.jg;
@@ -277,116 +277,94 @@ function useJungleThing(o) {
   switch (o.jg) {
     case 'b':
       return usedThings.has(k)
-        ? explore(bilingual('Der Busch ist leer.', 'You have already searched this bush.'))
-        : talk(
-            'Der Busch',
-            'Etwas raschelt im Busch.',
-            'Something is rustling in the bush. What do you do?',
+        ? explore(bilingual('Der Busch ist leer.', t('bushEmpty')))
+        : talk('Der Busch', 'Etwas raschelt im Busch.', t('bushRustle'), [
             [
+              'Im Busch suchen (search it)',
+              () => {
+                usedThings.add(k);
+                const z = Math.random();
+                if (z < 0.4) {
+                  const n = 1 + randomInt(3);
+                  giveItem('beer', n);
+                  beep(660, 880);
+                  return saveAndExplore(
+                    bilingual(
+                      n > 1 ? `Du hast ${NUMBERS[n]} Beeren gefunden.` : 'Du hast eine Beere gefunden.',
+                      `You found ${n} ${n > 1 ? 'berries' : 'berry'}.`
+                    )
+                  );
+                }
+                if (z < 0.6) {
+                  const n = 4 + randomInt(8);
+                  state.gold += n;
+                  beep(880, 1040);
+                  return saveAndExplore(bilingual('Du hast Geld gefunden!', `You found ${n} coins.`));
+                }
+                if (z < 0.72) {
+                  state.pot++;
+                  return saveAndExplore(
+                    bilingual('Du hast einen Heiltrank gefunden.', 'You found a potion.')
+                  );
+                }
+                if (z < 0.86 && Object.keys(state.w).length) {
+                  const A = AREAS[jungleLevel];
+                  return fight({
+                    n: 'Buschgeist',
+                    s: 'ghost',
+                    hp: Math.round(A.hp * 0.8),
+                    d: A.d,
+                    xp: A.xp,
+                    au: 7 + jungleLevel
+                  });
+                }
+                explore(bilingual('Es war nur der Wind.', 'It was only the wind.'));
+              }
+            ],
+            no
+          ]);
+    case 'f':
+      return talk('Der Obstbaum', 'Dieser Baum trägt viele Früchte.', t('fruitTree'), [
+        ...(usedThings.has(k)
+          ? []
+          : [
               [
-                'Im Busch suchen (search it)',
+                'Den Baum schütteln (shake it)',
                 () => {
                   usedThings.add(k);
-                  const z = Math.random();
-                  if (z < 0.4) {
-                    const n = 1 + randomInt(3);
-                    giveItem('beer', n);
-                    beep(660, 880);
-                    return saveAndExplore(
-                      bilingual(
-                        n > 1 ? `Du hast ${NUMBERS[n]} Beeren gefunden.` : 'Du hast eine Beere gefunden.',
-                        `You found ${n} ${n > 1 ? 'berries' : 'berry'}.`
-                      )
-                    );
-                  }
-                  if (z < 0.6) {
-                    const n = 4 + randomInt(8);
-                    state.gold += n;
-                    beep(880, 1040);
-                    return saveAndExplore(bilingual('Du hast Geld gefunden!', `You found ${n} coins.`));
-                  }
-                  if (z < 0.72) {
-                    state.pot++;
-                    return saveAndExplore(
-                      bilingual('Du hast einen Heiltrank gefunden.', 'You found a potion.')
-                    );
-                  }
-                  if (z < 0.86 && Object.keys(state.w).length) {
-                    const A = AREAS[jungleLevel];
-                    return fight({
-                      n: 'Buschgeist',
-                      s: 'ghost',
-                      hp: Math.round(A.hp * 0.8),
-                      d: A.d,
-                      xp: A.xp,
-                      au: 7 + jungleLevel
-                    });
-                  }
-                  explore(bilingual('Es war nur der Wind.', 'It was only the wind.'));
+                  const f = ['bana', 'mang', 'koko'][randomInt(3)],
+                    n = 1 + randomInt(3);
+                  giveItem(f, n);
+                  beep(330, 440, 550);
+                  saveAndExplore(
+                    bilingual(
+                      n > 1
+                        ? `${NUMBERS[n][0].toUpperCase() + NUMBERS[n].slice(1)} ${ITEMS[f][4]} fallen herunter!`
+                        : `${ITEMS[f][2][0].toUpperCase() + ITEMS[f][2].slice(1)} fällt herunter!`,
+                      `You got ${n} x ${ITEMS[f][0]}.`
+                    )
+                  );
                 }
-              ],
-              no
-            ]
-          );
-    case 'f':
-      return talk(
-        'Der Obstbaum',
-        'Dieser Baum trägt viele Früchte.',
-        'This tree has a lot of fruit. What do you do?',
+              ]
+            ]),
         [
-          ...(usedThings.has(k)
-            ? []
-            : [
-                [
-                  'Den Baum schütteln (shake it)',
-                  () => {
-                    usedThings.add(k);
-                    const f = ['bana', 'mang', 'koko'][randomInt(3)],
-                      n = 1 + randomInt(3);
-                    giveItem(f, n);
-                    beep(330, 440, 550);
-                    saveAndExplore(
-                      bilingual(
-                        n > 1
-                          ? `${NUMBERS[n][0].toUpperCase() + NUMBERS[n].slice(1)} ${ITEMS[f][4]} fallen herunter!`
-                          : `${ITEMS[f][2][0].toUpperCase() + ITEMS[f][2].slice(1)} fällt herunter!`,
-                        `You got ${n} x ${ITEMS[f][0]}.`
-                      )
-                    );
-                  }
-                ]
-              ]),
-          [
-            'Auf den Baum klettern (climb it)',
-            () => {
-              reveal(o.x, o.y, 9);
-              save();
-              explore(
-                bilingual(
-                  'Von oben siehst du weit über den Dschungel.',
-                  'From the top you can see far across the jungle. A large part of your map is now uncovered.'
-                )
-              );
-            }
-          ],
-          no
-        ]
-      );
+          'Auf den Baum klettern (climb it)',
+          () => {
+            reveal(o.x, o.y, 9);
+            save();
+            explore(bilingual('Von oben siehst du weit über den Dschungel.', t('climbSeeJungle')));
+          }
+        ],
+        no
+      ]);
     case 'p':
       j.pl.push(PLANKS.findIndex(p => p[0] == o.x && p[1] == o.y));
       rebake();
       beep(660, 880);
-      return saveAndExplore(
-        bilingual(`Du hast ein Brett gefunden!`, `You found a plank: ${j.pl.length} of 3.`)
-      );
+      return saveAndExplore(bilingual(`Du hast ein Brett gefunden!`, t('foundPlank', { n: j.pl.length })));
     case 'q':
       if (j.pl.length < 3)
-        return explore(
-          bilingual(
-            'Die Brücke ist kaputt.',
-            `The bridge is broken. You need three planks and have ${j.pl.length}.`
-          )
-        );
+        return explore(bilingual('Die Brücke ist kaputt.', t('bridgeBroken', { n: j.pl.length })));
       return quiz(
         'Die Brücke',
         '',
@@ -399,14 +377,11 @@ function useJungleThing(o) {
           j.br = 1;
           rebake();
           beep(330, 440, 550, 660);
-          saveAndExplore(bilingual('Die Brücke ist repariert!', 'You can now cross the river.'));
+          saveAndExplore(bilingual('Die Brücke ist repariert!', t('bridgeRepaired')));
         }
       );
     case 'v':
-      if (!j.ma)
-        return explore(
-          bilingual('Die Lianen sind zu dick.', 'The vines are too thick. You need a tool to cut them.')
-        );
+      if (!j.ma) return explore(bilingual('Die Lianen sind zu dick.', t('vinesTooThick')));
       return quiz(
         'Die Lianen',
         '',
@@ -419,7 +394,7 @@ function useJungleThing(o) {
           j.vi = 1;
           rebake();
           beep(220, 330, 440);
-          saveAndExplore(bilingual('Der Weg ist frei!', 'The way to the temple is clear.'));
+          saveAndExplore(bilingual('Der Weg ist frei!', t('wayClear')));
         }
       );
     case 'c':
@@ -429,7 +404,7 @@ function useJungleThing(o) {
           () => {
             state.hp = maxHp();
             beep(440, 550);
-            saveAndExplore(bilingual('Du fühlst dich wieder fit.', 'Your HP is full.'));
+            saveAndExplore(bilingual('Du fühlst dich wieder fit.', t('hpFull')));
           }
         ],
         ...(cheapestFish()
@@ -440,12 +415,7 @@ function useJungleThing(o) {
                   takeItem(cheapestFish(), 1);
                   state.hp = maxHp();
                   state.bf.a = 3;
-                  saveAndExplore(
-                    bilingual(
-                      'Der Fisch schmeckt köstlich!',
-                      'HP is full and your attack is 25% stronger for 3 battles.'
-                    )
-                  );
+                  saveAndExplore(bilingual('Der Fisch schmeckt köstlich!', t('fishGrilled')));
                 }
               ]
             ]
@@ -453,15 +423,11 @@ function useJungleThing(o) {
         no
       ]);
     case 'l':
-      return explore(
-        bilingual('Das ist der große Stein.', 'This is the big stone. Directions may start here.')
-      );
+      return explore(bilingual('Das ist der große Stein.', t('bigStone')));
     case 'u':
-      return explore(
-        bilingual('Das ist die alte Statue.', 'This is the old statue. Directions may start here.')
-      );
+      return explore(bilingual('Das ist die alte Statue.', t('oldStatue')));
     case 'k':
-      return talk('Das Boot', 'Möchtest du den Dschungel verlassen?', 'Do you want to leave the jungle?', [
+      return talk('Das Boot', 'Möchtest du den Dschungel verlassen?', t('leaveJungle'), [
         ['Ja, bitte! (open the world map)', () => openMap()],
         ['Nein, noch nicht. (stay)', () => explore()]
       ]);
@@ -472,10 +438,8 @@ function useJungleThing(o) {
     case 'm':
       return tablet();
     case 'D':
-      if (j.dn)
-        return explore(bilingual('Der Tempel ist offen und leer.', 'You already have the golden idol.'));
-      if (!plate?.ok)
-        return explore(bilingual('Die Tür ist verschlossen.', 'The door is locked. Read the stone tablet.'));
+      if (j.dn) return explore(bilingual('Der Tempel ist offen und leer.', t('templeOpenEmpty')));
+      if (!plate?.ok) return explore(bilingual('Die Tür ist verschlossen.', t('templeDoorLocked')));
       j.dn = 1;
       state.gold += 150;
       giveItem('edel', 2);
@@ -486,14 +450,12 @@ function useJungleThing(o) {
         talk(
           'Der Tempel',
           'Du hast den goldenen Schatz gefunden!',
-          `You found the golden treasure: 150 coins, 2 gemstones and an amulet that raises your max HP by 10. You have explored ${explored()}% of the jungle.`,
+          t('templeGoldenTreasure', { pct: explored() }),
           [['Fantastisch!', () => explore()]]
         )
       );
     case '~':
-      return explore(
-        bilingual('Hier kann man gut angeln.', 'A good place to fish: press the round button with the rod.')
-      );
+      return explore(bilingual('Hier kann man gut angeln.', t('fishingSpot')));
   }
 }
 /* Treasure directions */
@@ -546,58 +508,39 @@ const secret = (who, g, e, extra = []) => {
   );
 };
 const readNote = () =>
-  state.jg.t ? secret('Das Schild', ...directionsTo(state.jg.t)) : explore('The signpost is empty.');
+  state.jg.t ? secret('Das Schild', ...directionsTo(state.jg.t)) : explore(t('signpostEmpty'));
 function dig() {
   const j = state.jg,
-    t = j.t;
+    tr = j.t;
   if (screenMode != 'map' || state.a != JUNGLE) return;
   if (MAPS[JUNGLE].g[state.y][state.x] != '.')
-    return explore(bilingual('Hier kannst du nicht graben.', 'You cannot dig here.'));
-  if (!t)
-    return explore(
-      bilingual(
-        'Hier ist nichts.',
-        'There is nothing here. The signpost north of the bridge tells you where to dig.'
-      )
-    );
-  const d = Math.abs(t.x - state.x) + Math.abs(t.y - state.y);
+    return explore(bilingual('Hier kannst du nicht graben.', t('cannotDigHere')));
+  if (!tr) return explore(bilingual('Hier ist nichts.', t('nothingHereDig')));
+  const d = Math.abs(tr.x - state.x) + Math.abs(tr.y - state.y);
   beep(180, 140);
   if (d)
     return explore(
       d < 3
-        ? bilingual('Heiß! Der Schatz ist ganz nah.', 'Hot! The treasure is very close.')
+        ? bilingual('Heiß! Der Schatz ist ganz nah.', t('hotClose'))
         : d < 7
-          ? bilingual('Warm! Du bist auf dem richtigen Weg.', 'Warm! You are on the right track.')
-          : bilingual(
-              'Kalt! Hier ist nichts.',
-              'Cold! There is nothing here. Read the directions again in your notebook.'
-            )
+          ? bilingual('Warm! Du bist auf dem richtigen Weg.', t('warmRightTrack'))
+          : bilingual('Kalt! Hier ist nichts.', t('coldNothing'))
     );
   j.t = null;
   beep(520, 660, 880, 1040);
   if (!j.ma) {
     j.ma = 1;
     state.gold += 20;
-    return saveAndExplore(
-      bilingual('Du hast eine Machete gefunden!', 'You found a machete and 20 coins. Now you can cut vines.')
-    );
+    return saveAndExplore(bilingual('Du hast eine Machete gefunden!', t('foundMachete')));
   }
   const n = 15 + randomInt(26) + jungleLevel * 3;
   state.gold += n;
   if (randomInt(3) == 0) giveItem('edel');
-  saveAndExplore(
-    bilingual(
-      'Du hast einen Schatz gefunden!',
-      `You found ${n} coins. The signpost has new directions for you.`
-    )
-  );
+  saveAndExplore(bilingual('Du hast einen Schatz gefunden!', t('foundTreasureCoins', { n })));
 }
 /* Temple plates */
 function tablet() {
-  if (state.jg.dn)
-    return explore(
-      bilingual('Die Tafel leuchtet nicht mehr.', 'The tablet no longer glows. You have solved it.')
-    );
+  if (state.jg.dn) return explore(bilingual('Die Tafel leuchtet nicht mehr.', t('tabletSolved')));
   if (!plate || plate.ok !== 1) {
     const o = shuffle([0, 1, 2, 3]),
       [a, b, c, d] = o.map(i => PLATE_COLOURS[i][0]),
@@ -629,8 +572,7 @@ function jstep() {
   reveal(state.x, state.y, 4);
   const c = MAPS[JUNGLE].g[state.y][state.x];
   if (c >= '1' && c <= '4' && !state.jg.dn) {
-    if (!plate)
-      return explore('A coloured plate clicks under your feet. The stone tablet may explain the order.');
+    if (!plate) return explore(t('plateNoTablet'));
     if (plate.ok) return;
     const n = +c - 1;
     if (plate.o[plate.i] == n) {
@@ -640,16 +582,14 @@ function jstep() {
         plate.ok = 1;
         beep(520, 660, 880, 1040);
         walkPath = [];
-        return explore(bilingual('Die Tür ist offen!', 'The temple door is open. Go in!'));
+        return explore(bilingual('Die Tür ist offen!', t('templeDoorOpen')));
       }
-      explore(bilingual(`${PLATE_COLOURS[n][0]} ist richtig!`, `Correct: ${plate.i} of 4.`));
+      explore(bilingual(`${PLATE_COLOURS[n][0]} ist richtig!`, t('plateCorrect', { n: plate.i })));
     } else if (plate.i && plate.o[plate.i - 1] == n) return;
     else {
       plate.i = 0;
       beep(200, 140);
-      explore(
-        bilingual(`${PLATE_COLOURS[n][0]} ist falsch.`, 'Wrong plate. Start again from the first colour.')
-      );
+      explore(bilingual(`${PLATE_COLOURS[n][0]} ist falsch.`, t('plateWrong')));
     }
   }
 }
@@ -665,13 +605,13 @@ function animal(b) {
   quiz(
     'Welches Tier bin ich?',
     A[2],
-    'Which animal am I?',
-    'Choose the animal:',
+    t('whichAnimalAmI'),
+    t('chooseAnimal'),
     [A[0], ...others],
     `${A[3]} <b>${A[0]}</b> means ${A[1]}.`,
     A[0],
     y => {
-      if (!y) return explore('Look at the animal again and try once more.');
+      if (!y) return explore(t('lookAgain'));
       state.jg.an.push(b.id);
       const n = state.jg.an.length;
       state.gold += 6;

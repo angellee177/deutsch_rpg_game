@@ -12,7 +12,7 @@ function intro() {
   $('ttl').hidden = false;
   updateHud();
   showPanel(
-    `<p class="who">Do you already know some German?</p><p>The placement test finds the right starting point for you. It stops as soon as it gets too hard, after 6 to 24 questions.</p><div class="row"><button class="go" id="pl">Take the placement test</button><button id="nw">I'm new to German</button></div>`,
+    `<p class="who">${t('doYouKnowGerman')}</p><p>${t('placementIntro')}</p><div class="row"><button class="go" id="pl">${t('takeTest')}</button><button id="nw">${t('newToGerman')}</button></div>`,
     {
       '#pl': () => placementTest(0),
       '#nw': () => {
@@ -38,18 +38,18 @@ function placementTest(inGame) {
         f = rev ? 'full' : 'id';
       return {
         k: w.i,
-        l: rev ? 'What is it in German?' : 'What does it mean?',
+        l: rev ? t('whatIsInGerman') : t('whatDoesItMean'),
         q: rev ? w.id : wordHtml(w),
         op: shuffle([w, ...o]).map(z => z[f]),
         ok: w[f]
       };
     },
     gq = k => {
-      const t = GRAMMAR[k][randomInt(GRAMMAR[k].length)][3],
-        c = t[randomInt(t.length)];
+      const qs = GRAMMAR[k][randomInt(GRAMMAR[k].length)][3],
+        c = qs[randomInt(qs.length)];
       return {
         k: c[0],
-        l: 'Fill the gap: ' + c[2],
+        l: t('fillTheGap', { hint: c[2] }),
         q: c[0],
         op: shuffle(c[1].split('|')),
         ok: c[1].split('|')[0]
@@ -85,7 +85,7 @@ function placementTest(inGame) {
     }
     const q = qs[i];
     showPanel(
-      `<p>Placement test, question ${l * 6 + i + 1}</p><div class="word" style="font-size:clamp(22px,5vw,32px)">${q.q}</div><p style="margin-top:6px">${q.l}</p><div class="opts ${q.op.length == 3 ? 'three' : ''}">${q.op.map(o => `<button data-v="${o}">${o}</button>`).join('')}</div><div class="row tools"><button id="dk">I don't know</button><button id="qt">Stop the test</button></div>`,
+      `<p>${t('placementQuestion', { n: l * 6 + i + 1 })}</p><div class="word" style="font-size:clamp(22px,5vw,32px)">${q.q}</div><p style="margin-top:6px">${q.l}</p><div class="opts ${q.op.length == 3 ? 'three' : ''}">${q.op.map(o => `<button data-v="${o}">${o}</button>`).join('')}</div><div class="row tools"><button id="dk">${t('iDontKnow')}</button><button id="qt">${t('stopTheTest')}</button></div>`,
       {
         '[data-v]': e => {
           if (e.dataset.v == q.ok) right++;
@@ -105,7 +105,7 @@ function placementTest(inGame) {
       top = inGame ? state.top : 0,
       ahead = !inGame || a > top;
     showPanel(
-      `<p class="who">${l == 3 && right >= 5 ? 'You did well at every level' : 'Your starting point: ' + PLACEMENT_STAGES[l][0]}</p>${res.map((r, k) => `<div class="row" style="margin-bottom:6px"><span class="tag">${PLACEMENT_STAGES[k][0]}</span><div class="bar" style="background:var(--soft);width:160px"><i style="width:${(r / 6) * 100}%;background:${r >= 5 ? 'var(--ok)' : 'var(--die)'}"></i></div>${r} of 6</div>`).join('')}<p>${ahead ? (a ? `You start in ${AREAS[a].n}. Earlier words and Klara's training count as known and will come back as review.` : 'You start in Das Dorf, with the basics.') : 'You have already reached this point in the game, so nothing changes.'} This is a rough guide for the game, not an official result.</p><div class="row"><button class="go" id="go">${ahead ? 'Start here' : 'Back to the game'}</button></div>`,
+      `<p class="who">${l == 3 && right >= 5 ? t('didWellEveryLevel') : t('startingPoint', { level: PLACEMENT_STAGES[l][0] })}</p>${res.map((r, k) => `<div class="row" style="margin-bottom:6px"><span class="tag">${PLACEMENT_STAGES[k][0]}</span><div class="bar" style="background:var(--soft);width:160px"><i style="width:${(r / 6) * 100}%;background:${r >= 5 ? 'var(--ok)' : 'var(--die)'}"></i></div>${t('nOf6', { n: r })}</div>`).join('')}<p>${ahead ? (a ? t('placementStartIn', { area: AREAS[a].n }) : t('placementStartBasics')) : t('placementAlreadyPassed')}${t('placementRoughGuide')}</p><div class="row"><button class="go" id="go">${ahead ? t('startHere') : t('backToGame')}</button></div>`,
       {
         '#go': () => {
           if (!ahead) return explore();
@@ -122,7 +122,7 @@ function placementTest(inGame) {
                 };
           });
           travel(a);
-          explore(`Welcome to ${AREAS[a].id}. Find a villager with an exclamation mark to start learning.`);
+          explore(t('welcomeToArea', { area: AREAS[a].id }));
           announceUnlocks();
         }
       }

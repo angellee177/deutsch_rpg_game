@@ -149,7 +149,7 @@ function useThing(o) {
   }
   if (o.lm) {
     const c = CITIES[state.a - FIRST_CITY];
-    return talk(c.lm, ...c.fact, [['Continue', () => explore()]]);
+    return talk(c.lm, ...c.fact, [[t('continue_'), () => explore()]]);
   }
   if (o.st == '>') {
     beep(330, 262, 220);
@@ -158,7 +158,7 @@ function useThing(o) {
   if (o.st) {
     const f = cave.fl;
     leave();
-    return explore(`You climbed out of the cave from floor ${f}.`);
+    return explore(t('climbedOut', { n: f }));
   }
   const A = AREAS[state.a];
   if (o.boss) {
@@ -166,28 +166,28 @@ function useThing(o) {
       return state.a == 8 && !seenScene('pre8') ? playScene('pre8', () => fight(null, 1)) : fight(null, 1);
     if (bossReady(state.a) && !grammarGateCheck(state.a).ready) return grammarGateBlock(state.a);
     if (bossReady(state.a) && !kapitelGateCheck(state.a).ready) return kapitelGateBlock(state.a);
-    return talk(A.boss.n, 'Du bist noch zu schwach!', 'You are still too weak! ' + quest(), [
-      ['Step back', () => explore()]
+    return talk(A.boss.n, 'Du bist noch zu schwach!', t('bossNotReady', { quest: quest() }), [
+      [t('stepBack'), () => explore()]
     ]);
   }
   if (o.well) {
     state.hp = maxHp();
     beep(440, 550, 660);
-    return explore('Fresh well water. HP fully restored.');
+    return explore(t('wellWater'));
   }
   const cc = state.a == CAVE ? cave.ch : state.ch;
-  if (cc[o.chest]) return explore('This chest is already empty.');
+  if (cc[o.chest]) return explore(t('chestEmpty'));
   cc[o.chest] = 1;
   beep(660, 880, 990);
   if (state.a == CAVE) {
     const au = 8 + randomInt(8) + cave.fl * 2;
     state.gold += au;
     randomInt(2) ? state.pot++ : state.lup++;
-    return explore(`The chest held ${au} coins and a useful item.`);
+    return explore(t('chestCaveCoins', { n: au }));
   }
   state.pot++;
   state.lup++;
-  explore('The chest held 1 potion and 1 magnifying glass.');
+  explore(t('chestPotionGlass'));
 }
 function stepHero(d) {
   tutorialEvent('walk');
@@ -200,19 +200,19 @@ function stepHero(d) {
       if (!unlocked('markt')) {
         walkPath = [];
         heldDirection = null;
-        return explore('This road leads to the market town. ' + LOCKS.markt[0]);
+        return explore(t('roadToMarket', { lock: LOCKS.markt[0] }));
       }
       enterArea(TOWN, mapW(TOWN) - 2);
-      return explore('Welcome to the market town. Go into a shop through its door.');
+      return explore(t('welcomeTown'));
     }
     if (state.a == TOWN) {
       enterArea(0, 1);
-      return explore(`You have arrived in ${AREAS[0].id}.`);
+      return explore(t('arrivedIn', { area: AREAS[0].id }));
     }
     const n = state.a + (x < 0 ? -1 : 1);
     if (n >= 0 && n < 9) {
       enterArea(n, x < 0 ? (state.b[n] ? mapW(n) - 2 : bossX(n) - 1) : 1);
-      return (explore(`You have arrived in ${AREAS[n].id}.`), announceUnlocks());
+      return (explore(t('arrivedIn', { area: AREAS[n].id })), announceUnlocks());
     }
     return;
   }

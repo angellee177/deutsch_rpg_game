@@ -21,7 +21,7 @@ const dress = () => {
     l.s
   );
 };
-const CHOOSE_REPLY = 'Choose the best reply:';
+const CHOOSE_REPLY = t('chooseReply');
 function quiz(who, de, en, label, op, why, full, cb) {
   const ok = op[0];
   const speakable = label == CHOOSE_REPLY;
@@ -74,7 +74,7 @@ const addCoins = n => {
 /* Coins and city stamps after a chat, whichever way it went */
 function finishChat(n, good, coins, tip) {
   if (coins) addCoins(coins);
-  const got = `You got ${coins} coins.`;
+  const got = t('youGotCoins', { n: coins });
   if (good && n.city) {
     const met = (state.ct[n.city] = state.ct[n.city] || []),
       c = CITIES.find(c => c.id == n.city);
@@ -83,20 +83,18 @@ function finishChat(n, good, coins, tip) {
       if (met.length == 3) {
         addCoins(25);
         beep(520, 660, 780, 1040);
-        return explore(
-          `You earned the ${c.n} stamp and 25 coins! Stamps collected: ${stamps().length} of ${CITIES.length}.`
-        );
+        return explore(t('earnedStamp', { city: c.n, stamps: stamps().length, total: CITIES.length }));
       }
       if (met.length == c.people.length) {
         addCoins(60);
         beep(520, 660, 780, 1040, 1320);
-        return explore(`Everyone in ${c.n} knows you now! You got 60 coins.`);
+        return explore(t('everyoneKnows', { city: c.n }));
       }
       save();
-      return explore(`${n.n} enjoyed the chat. ${got} ${cityLeft(c)}`);
+      return explore(t('enjoyedChat', { name: n.n, extra: got + ' ' + cityLeft(c) }));
     }
   }
-  explore(good ? `${n.n} enjoyed the chat. ${got}` : tip);
+  explore(good ? t('enjoyedChat', { name: n.n, extra: got }) : tip);
 }
 function chatQuiz(n, q) {
   screenMode = 'talk';
@@ -105,7 +103,7 @@ function chatQuiz(n, q) {
   updateHud();
   lookAt(n);
   quiz(n.n, q[0], q[1], CHOOSE_REPLY, q[2], q[3], null, y =>
-    finishChat(n, y, y ? 3 : 0, 'Talk to people again to practise more replies.')
+    finishChat(n, y, y ? 3 : 0, t('talkAgainPractise'))
   );
 }
 function chatWith(n) {
@@ -129,7 +127,7 @@ function enterShop(id) {
     q = s.talk[randomInt(s.talk.length)];
   quiz(s.k, q[0], q[1], CHOOSE_REPLY, q[2], q[3], null, y => {
     if (y) addCoins(3);
-    nx(y ? 'Good conversation: you got 3 coins.' : '');
+    nx(y ? t('goodConversation') : '');
   });
 }
 const owned = i => (i[5] == 'o' || i[5] == 'c' ? state.own.includes(i[6]) : 0),
@@ -140,7 +138,7 @@ function showWares(msg) {
   screenMode = 'shop';
   say(s.ask, voiceOf(s.k));
   showPanel(
-    `<p class="who">${s.k}</p><p class="de" lang="de">${s.ask}</p><p>${s.ae} ${msg || s.note}</p><div class="opts">${id == 'farm' ? '<button id="job" class="go"><b>Auf dem Hof helfen</b><br><small>5 tasks, 4 coins for each right answer</small></button><button id="anb"><b>Tiere kaufen</b><br><small>Chickens, sheep and cows</small></button><button id="anm"><b>Meine Tiere</b><br><small>Look after your animals</small></button>' : ''}${s.it.map((i, k) => `<button data-k="${k}" ${state.gold < i[2] || owned(i) || (id == 'hair' && worn(i)) ? 'disabled' : ''}><b${i[5] == 'fx' ? ` lang="de">${i[4].replace(/^(der|die|das) | \(plural\)/g, '')}</b><br><small>${i[1]}</small>` : `>${i[1]}</b>`}<br><small>${owned(i) ? 'In your wardrobe' : id == 'hair' && worn(i) ? 'Your look now' : i[2] + ' coins' + (i[7] && i[5] == 'fx' ? '. ' + i[7] : '')}</small></button>`).join('')}</div><p>You have ${state.gold} coins. Order correctly and you pay a quarter less.</p><button id="by">Auf Wiedersehen!</button>`,
+    `<p class="who">${s.k}</p><p class="de" lang="de">${s.ask}</p><p>${s.ae} ${msg || s.note}</p><div class="opts">${id == 'farm' ? '<button id="job" class="go"><b>Auf dem Hof helfen</b><br><small>5 tasks, 4 coins for each right answer</small></button><button id="anb"><b>Tiere kaufen</b><br><small>Chickens, sheep and cows</small></button><button id="anm"><b>Meine Tiere</b><br><small>Look after your animals</small></button>' : ''}${s.it.map((i, k) => `<button data-k="${k}" ${state.gold < i[2] || owned(i) || (id == 'hair' && worn(i)) ? 'disabled' : ''}><b${i[5] == 'fx' ? ` lang="de">${i[4].replace(/^(der|die|das) | \(plural\)/g, '')}</b><br><small>${i[1]}</small>` : `>${i[1]}</b>`}<br><small>${owned(i) ? t('inWardrobe') : id == 'hair' && worn(i) ? t('yourLookNow') : i[2] + ' coins' + (i[7] && i[5] == 'fx' ? '. ' + i[7] : '')}</small></button>`).join('')}</div><p>You have ${state.gold} coins. Order correctly and you pay a quarter less.</p><button id="by">Auf Wiedersehen!</button>`,
     {
       '#by': () => {
         say('Auf Wiedersehen!');
@@ -158,7 +156,7 @@ function buyItem(i) {
   quiz(
     s.k,
     '',
-    `You want: ${i[1]}. Complete the sentence.`,
+    t('youWant', { item: i[1] }),
     s.v,
     [i[0], ...i[3].split('|')],
     currentShop == 'hair'
@@ -168,7 +166,7 @@ function buyItem(i) {
     y => {
       const c = y ? Math.round(i[2] * 0.75) : i[2];
       state.gold -= c;
-      let m = `You paid ${c} coins. `;
+      let m = t('youPaid', { n: c });
       if (i[5] == 'fx') {
         const f = i[6];
         Object.assign(state.bf, f.b);
@@ -179,7 +177,7 @@ function buyItem(i) {
         state.lk[i[5]] = i[6];
         if (i[5] != 'h' && i[5] != 's') state.own.push(i[6]);
         dress();
-        m += 'It suits you!';
+        m += t('itSuitsYou');
       }
       updateHud();
       save();
@@ -190,7 +188,7 @@ function buyItem(i) {
 function farmJob(q, i, n) {
   if (i == q.length) {
     addCoins(n * 4);
-    return showWares(`Thank you for your help! ${n} of ${q.length} right, so you earned ${n * 4} coins.`);
+    return showWares(t('farmJobDone', { right: n, total: q.length, coins: n * 4 }));
   }
   const [c, en, o, why] = q[i],
     op = o.split('|');
@@ -212,7 +210,7 @@ function market(msg) {
   const L = Object.keys(ITEMS).filter(k => itemCount(k) > 0);
   say('Was möchten Sie verkaufen?', voiceOf(SHOPS.sell.k));
   showPanel(
-    `<p class="who">${SHOPS.sell.k}</p><p class="de" lang="de">Was möchten Sie verkaufen?</p><p>${msg || 'What would you like to sell? Say it correctly and you get a quarter more.'}</p>${L.length ? `<div class="opts">${L.map(k => `<button data-k="${k}">${picture(k, 'small')}<b>${ITEMS[k][0]} x ${itemCount(k)}</b><br><small>${ITEMS[k][1]} coins each</small></button>`).join('')}</div>` : '<p>You have nothing to sell yet. Monsters drop items, and farm animals give eggs, wool and milk.</p>'}<p>You have ${state.gold} coins.</p><button id="by">Auf Wiedersehen!</button>`,
+    `<p class="who">${SHOPS.sell.k}</p><p class="de" lang="de">Was möchten Sie verkaufen?</p><p>${msg || t('whatToSell')}</p>${L.length ? `<div class="opts">${L.map(k => `<button data-k="${k}">${picture(k, 'small')}<b>${ITEMS[k][0]} x ${itemCount(k)}</b><br><small>${ITEMS[k][1]} coins each</small></button>`).join('')}</div>` : '<p>You have nothing to sell yet. Monsters drop items, and farm animals give eggs, wool and milk.</p>'}<p>You have ${state.gold} coins.</p><button id="by">Auf Wiedersehen!</button>`,
     {
       '#by': () => explore(),
       '[data-k]': e => {
@@ -243,7 +241,7 @@ function sell(k, n) {
   quiz(
     SHOPS.sell.k,
     '',
-    `You are selling ${n} x ${i[0]}. Complete the sentence.`,
+    t('youAreSelling', { n, item: i[0] }),
     v,
     [ok, ...(one ? i[3] : i[5]).split('|')],
     one ? `${i[6].split(',')[0]}: as the object it is <b>${ok}</b>.` : `${i[6]}.`,
@@ -253,7 +251,7 @@ function sell(k, n) {
       takeItem(k, n);
       addCoins(c);
       beep(880, 1040);
-      market(`Sold! You got ${c} coins.`);
+      market(t('soldGot', { n: c }));
     }
   );
 }
@@ -266,7 +264,7 @@ function barn(msg) {
   walkPath = [];
   updateHud();
   showPanel(
-    `<p class="who">Meine Tiere</p><p class="de" lang="de">Hier wohnen deine Tiere.</p><p>${msg || 'Your animals produce something as you win battles. Answer one question correctly when you collect and you get one extra.'}</p>${
+    `<p class="who">Meine Tiere</p><p class="de" lang="de">Hier wohnen deine Tiere.</p><p>${msg || t('animalHome')}</p>${
       state.an.length
         ? `<div class="opts">${Object.keys(ANIMALS)
             .filter(t => animalsOf(t).length)
@@ -282,7 +280,7 @@ function barn(msg) {
             })
             .join('')}</div>`
         : '<p>You have no animals yet.</p>'
-    }<div class="row"><button id="buy">Buy animals</button><button id="fm2">Back to the farm shop</button><button id="by">Leave</button></div>`,
+    }<div class="row"><button id="buy">${t('buyAnimals')}</button><button id="fm2">${t('backToFarm')}</button><button id="by">${t('leave_')}</button></div>`,
     {
       '#by': () => explore(),
       '#fm2': () => showWares(),
@@ -306,7 +304,7 @@ function barn(msg) {
             state.pd[t] = 0;
             giveItem(A[4], n + !!y);
             save();
-            barn(`You collected ${n + !!y} x ${ITEMS[A[4]][0]}. Sell it at the market stall.`);
+            barn(t('youCollected', { n: n + !!y, item: ITEMS[A[4]][0] }));
           }
         );
       }
@@ -318,12 +316,12 @@ function animalShop(msg) {
   const s = SHOPS.farm;
   say('Welches Tier möchtest du?', voiceOf(s.k));
   showPanel(
-    `<p class="who">${s.k}</p><p class="de" lang="de">Welches Tier möchtest du?</p><p>${typeof msg == 'string' ? msg : 'Which animal would you like? You can keep up to 3 of each.'}</p><div class="opts">${Object.entries(
+    `<p class="who">${s.k}</p><p class="de" lang="de">Welches Tier möchtest du?</p><p>${typeof msg == 'string' ? msg : t('whichAnimal')}</p><div class="opts">${Object.entries(
       ANIMALS
     )
       .map(
         ([t, A]) =>
-          `<button data-t="${t}" ${state.gold < A[2] || animalsOf(t).length > 2 ? 'disabled' : ''}><b>${A[1]} (${animalsOf(t).length} of 3)</b><br><small>${animalsOf(t).length > 2 ? 'Your pasture is full' : `${A[2]} coins. Gives 1 ${ITEMS[A[4]][0]} every ${A[3]} battles, worth ${ITEMS[A[4]][1]} coins`}</small></button>`
+          `<button data-t="${t}" ${state.gold < A[2] || animalsOf(t).length > 2 ? 'disabled' : ''}><b>${A[1]} (${animalsOf(t).length} of 3)</b><br><small>${animalsOf(t).length > 2 ? t('pastureFull') : `${A[2]} coins. Gives 1 ${ITEMS[A[4]][0]} every ${A[3]} battles, worth ${ITEMS[A[4]][1]} coins`}</small></button>`
       )
       .join(
         ''
@@ -354,7 +352,7 @@ function animalShop(msg) {
             beep(520, 660, 880);
             updateHud();
             save();
-            animalShop(`You paid ${c} coins. ${n} the ${A[1]} now lives in your pasture.`);
+            animalShop(t('animalBought', { coins: c, name: n, animal: A[1] }));
           }
         );
       }
@@ -364,7 +362,7 @@ function animalShop(msg) {
 function home(msg) {
   screenMode = 'shop';
   showPanel(
-    `<p class="who">Mein Haus</p><p class="de" lang="de">Trautes Heim, Glück allein.</p><p>${msg || 'Home sweet home. What would you like to do?'}</p><div class="opts"><button id="bed" class="go"><b>das Bett</b><br><small>Sleep and restore your HP</small></button><button id="war"><b>der Kleiderschrank</b><br><small>Change your clothes</small></button><button id="shf"><b>das Bücherregal</b><br><small>Open your word book</small></button><button id="by"><b>die Tür</b><br><small>Go outside</small></button></div>`,
+    `<p class="who">Mein Haus</p><p class="de" lang="de">Trautes Heim, Glück allein.</p><p>${msg || t('homeSweetHome')}</p><div class="opts"><button id="bed" class="go"><b>das Bett</b><br><small>Sleep and restore your HP</small></button><button id="war"><b>der Kleiderschrank</b><br><small>Change your clothes</small></button><button id="shf"><b>das Bücherregal</b><br><small>Open your word book</small></button><button id="by"><b>die Tür</b><br><small>Go outside</small></button></div>`,
     {
       '#bed': () => {
         state.hp = maxHp();
@@ -372,7 +370,7 @@ function home(msg) {
         save();
         beep(440, 350, 262);
         say('Gute Nacht! Schlaf gut!');
-        home('Gute Nacht! Schlaf gut! You slept well and your HP is full.');
+        home(t('sleptWell'));
       },
       '#shf': () => book(1),
       '#by': () => explore(),
@@ -387,7 +385,7 @@ function wardrobe() {
     ...SHOPS.mode.it.filter(owned).map(i => [i[0], i[1], i[5], i[6]])
   ];
   showPanel(
-    `<p class="who">Der Kleiderschrank</p><p class="de" lang="de">Was ziehst du heute an?</p><p>What are you wearing today?</p><div class="opts">${L.map((i, k) => `<button data-k="${k}" class="${state.lk[i[2]] == i[3] ? 'go' : ''}"><b>${i[1]}</b></button>`).join('')}</div><button id="bk">Close the wardrobe</button>`,
+    `<p class="who">Der Kleiderschrank</p><p class="de" lang="de">Was ziehst du heute an?</p><p>What are you wearing today?</p><div class="opts">${L.map((i, k) => `<button data-k="${k}" class="${state.lk[i[2]] == i[3] ? 'go' : ''}"><b>${i[1]}</b></button>`).join('')}</div><button id="bk">${t('closeWardrobe')}</button>`,
     {
       '[data-k]': e => {
         const i = L[e.dataset.k];
@@ -405,15 +403,9 @@ function caveDoor() {
   talk(
     'Die Höhle',
     'Achtung! Hier wohnen Monster.',
-    `Careful, monsters live here. Every floor is different: the map, the monsters and the German level change each time.${state.deep ? ` Your record is floor ${state.deep}.` : ''}`,
+    t('caveWarning') + (state.deep ? ' ' + t('yourRecord', { n: state.deep }) : ''),
     [
-      [
-        'Enter the cave',
-        () =>
-          Object.keys(state.w).length
-            ? delve(1)
-            : explore('Learn some words in Das Dorf first, then come back to the cave.')
-      ],
+      [t('enterCave'), () => (Object.keys(state.w).length ? delve(1) : explore(t('learnFirstCave')))],
       ['Not now', () => explore()]
     ]
   );
@@ -508,9 +500,7 @@ function delve(fl) {
       au: 4 + ra + fl + (el ? 15 : 0)
     };
   });
-  explore(
-    `Floor ${fl}. The questions here are at level ${LEVEL_OF_AREA[ra]}. Find the stairs down, or take the ladder out.`
-  );
+  explore(t('caveFloor', { floor: fl, level: LEVEL_OF_AREA[ra] }));
 }
 const leave = () => {
   enterArea(TOWN, 2);

@@ -51,7 +51,7 @@ function castRod() {
   updateHud();
   beep(520, 390, 260);
   say('Die Angel fliegt ins Wasser.');
-  fishText('Die Angel fliegt ins Wasser.', 'Wait until the rod shakes.');
+  fishText('Die Angel fliegt ins Wasser.', t('castWait'));
 }
 const waterKind = () =>
   state.a == JUNGLE
@@ -71,7 +71,7 @@ function pickFish() {
 function tapRod() {
   if (!fishing) return canFish() && castRod();
   if (fishing.phase == 'wait' && fishing.time > 500)
-    return endFishing('Zu früh! Da war noch kein Fisch.', 'Too early! There was no fish yet.');
+    return endFishing('Zu früh! Da war noch kein Fisch.', t('tooEarly'));
   if (fishing.phase != 'bite') return;
   fishing.line += FISHING.pull[FISH[fishing.fish].rare];
   fishing.taps = performance.now();
@@ -89,22 +89,17 @@ function updateFishing(dt) {
   f.time += dt;
   if (f.phase == 'cast' && f.time > FISHING.cast) {
     setPhase('wait');
-    fishText('Warte …', 'Wait. Do not pull yet.');
+    fishText('Warte …', t('fishWait'));
   } else if (f.phase == 'wait' && f.time > f.wait) {
     setPhase('bite');
     vibrate([200, 80, 200, 80, 300]);
     beep(880, 660, 880);
     say('Ein Fisch! Zieh!');
-    fishText(
-      'Ein Fisch! Zieh!',
-      FISH[f.fish].rare > 2
-        ? 'It is a strong one! Tap as fast as you can.'
-        : 'A fish! Keep tapping the round button.'
-    );
+    fishText('Ein Fisch! Zieh!', FISH[f.fish].rare > 2 ? t('fishBiteStrong') : t('fishBiteKeep'));
   } else if (f.phase == 'bite') {
     if (Math.floor(f.time / 700) != Math.floor((f.time - dt) / 700)) vibrate(120);
     if (f.time > FISHING.react) f.line -= (FISHING.slack * dt) / 1000;
-    if (f.line <= 0) endFishing('Der Fisch ist weg!', 'The fish got away. Tap faster next time.');
+    if (f.line <= 0) endFishing('Der Fisch ist weg!', t('fishEscaped'));
   }
 }
 function landFish() {
@@ -124,7 +119,7 @@ function landFish() {
   vibrate([60, 60, 60, 60, 250]);
   beep(660, 880, 1040, 1320);
   const de = `Du hast ${oneFish(fish)} gefangen!`,
-    news = first ? 'New in your fish book!' : record ? 'Your longest one so far!' : '';
+    news = first ? t('fishNew') : record ? t('fishRecord') : '';
   say(de);
   showPanel(
     `<p class="de" lang="de">${de}</p><p>${news ? `<span class="tag">${news}</span> ` : ''}You caught a${/^[aeiou]/.test(fish.en) ? 'n' : ''} ${fish.en}: <b lang="de"><span class="${article}">${article}</span> ${name}</b>, ${size} cm, ${fish.price} coins. It is in your bag now.</p><div class="row"><button class="go" id="fa">Noch einmal angeln (again)</button><button id="fb2">Tasche öffnen (bag)</button><button id="fx">Weitergehen (walk on)</button></div>`,
@@ -150,7 +145,7 @@ function updateRodButton() {
     rodLook = look;
     rodButton.hidden = !look;
     rodButton.className = look;
-    rodButton.setAttribute('aria-label', look == 'bite' ? 'Pull the rod' : 'Fishing rod');
+    rodButton.setAttribute('aria-label', look == 'bite' ? t('pullRod') : t('fishingRod'));
     $('cv').classList.toggle('shake', look == 'bite');
     document.body.classList.toggle('pads', padsOn());
   }

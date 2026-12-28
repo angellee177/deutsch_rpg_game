@@ -65,7 +65,7 @@ function freeChat(n, opener) {
     busy: false
   };
   showPanel(
-    `<div class="chatlog" id="cl" aria-live="polite"></div><p class="sm" id="vs" role="status" hidden></p>${answerField('Speak or type in German', 'Send')}<div id="ch"><div class="row tools">${opener ? '<button id="cq">Show me 3 replies</button>' : ''}</div><p class="sm">${n.n} corrects your German as you talk. This uses your Claude allowance.</p></div>`,
+    `<div class="chatlog" id="cl" aria-live="polite"></div><p class="sm" id="vs" role="status" hidden></p>${answerField(t('speakOrType'), 'Send')}<div id="ch"><div class="row tools">${opener ? '<button id="cq">Show me 3 replies</button>' : ''}</div><p class="sm">${n.n} corrects your German as you talk. This uses your Claude allowance.</p></div>`,
     {
       '#cq': () => {
         leaveChat();
@@ -167,7 +167,7 @@ async function askPerson(c, text, spokenNow) {
     busy(false);
     if (c.turn >= CHAT_TURNS) {
       $('ts').disabled = $('tm').disabled = $('ta').disabled = true;
-      $('ce').textContent = 'Finish';
+      $('ce').textContent = t('finish_');
       $('ce').classList.add('go');
       $('ce').focus();
     }
@@ -187,13 +187,13 @@ function helpWith(c, said, better, why, natural, understood) {
   if (better) {
     c.fixes.push([said, better, why]);
     const d = addToLog(
-      `<b>${understood ? 'Better:' : 'In German:'}</b> <span lang="de">${escapeHtml(better)}</span> <button>Listen</button>${why ? `<p>${escapeHtml(why)}</p>` : ''}`,
+      `<b>${understood ? t('betterLabel') : t('inGermanLabel')}</b> <span lang="de">${escapeHtml(better)}</span> <button>Listen</button>${why ? `<p>${escapeHtml(why)}</p>` : ''}`,
       'help'
     );
     d.querySelector('button').onclick = () => say(better, c.voice);
   } else if (understood)
     addToLog(
-      `<b class="fb y">Richtig!</b>${natural && natural != said ? ` A native might say: <span lang="de">${escapeHtml(natural)}</span>` : ''}`,
+      `<b class="fb y">${t('richtigLabel')}</b>${natural && natural != said ? ` A native might say: <span lang="de">${escapeHtml(natural)}</span>` : ''}`,
       'help right'
     );
 }
@@ -202,7 +202,7 @@ function endChat() {
   leaveChat();
   if (!c.turn) return explore();
   const coins = Math.min(10, c.good * 2),
-    done = () => finishChat(c.person, c.good > 1, coins, 'Answer at least twice in German for a good chat.');
+    done = () => finishChat(c.person, c.good > 1, coins, t('answerTwice'));
   if (!c.fixes.length) return done();
   showPanel(
     `<p class="who">What ${c.person.n} taught you</p>${c.fixes

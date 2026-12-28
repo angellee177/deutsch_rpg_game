@@ -122,15 +122,15 @@ function bookLv(l) {
         ? ''
         : `<h3>${n.n}</h3>` +
           (!state.npc[i]
-            ? `<p>Not learned yet. Find them in ${AREAS[n.a].id}.</p>`
+            ? `<p>${t('notLearnedYet', { area: AREAS[n.a].id })}</p>`
             : n.gr
               ? GRAMMAR[n.gr]
-                  .map(t => `<p><b>${t[0]}</b><br>${t[1]}<br><i lang="de">${t[2].join(' ')}</i></p>`)
+                  .map(g => `<p><b>${g[0]}</b><br>${g[1]}<br><i lang="de">${g[2].join(' ')}</i></p>`)
                   .join('')
               : `<div class="wl">${WORDS.slice(...n.w)
                   .map(
                     w =>
-                      `<div><span><b lang="de">${wordHtml(w)}</b><br>${w.id}${w.pl ? `<small>plural: die ${w.pl}</small>` : ''}<small>${dueText(state.w[w.i].n)}</small></span><meter max="5" value="${state.w[w.i].s}" aria-label="Memory ${state.w[w.i].s} of 5"></meter><button data-w="${w.i}" aria-label="Listen to ${w.de}">Listen</button></div>`
+                      `<div><span><b lang="de">${wordHtml(w)}</b><br>${w.id}${w.pl ? `<small>${t('pluralDie', { pl: w.pl }).toLowerCase()}</small>` : ''}<small>${dueText(state.w[w.i].n)}</small></span><meter max="5" value="${state.w[w.i].s}" aria-label="${t('memoryNofFive', { n: state.w[w.i].s })}"></meter><button data-w="${w.i}" aria-label="${t('listenToWord', { word: w.de })}">${t('listen')}</button></div>`
                   )
                   .join('')}</div>`)
     ).join('');
@@ -157,12 +157,12 @@ $('bDay').onclick = daily;
 $('bGr').onclick = () => {
   book(0);
   if (screenMode == 'map') school();
-  else toast('Finish what you are doing first, then open the grammar school.');
+  else toast(t('finishFirstGrammar'));
 };
 $('bEx').onclick = () => {
   book(0);
   if (screenMode == 'map') examPractice();
-  else toast('Finish what you are doing first, then open the exam practice.');
+  else toast(t('finishFirstExam'));
 };
 $('bSt').onclick = () => {
   book(0);
@@ -213,7 +213,7 @@ function start(c) {
     };
     dress();
     state.hp = state.hp || maxHp();
-    return enterJungle('Welcome back! You are at the campfire.');
+    return enterJungle(t('welcomeBackJungle'));
   }
   if (state.a == OFFICE) {
     state.lk = {
@@ -225,7 +225,7 @@ function start(c) {
     };
     dress();
     state.hp = state.hp || maxHp();
-    return enterOffice('Welcome back to the office!');
+    return enterOffice(t('welcomeBackOffice'));
   }
   state.lk = {
     ...fresh().lk,
@@ -249,21 +249,21 @@ function start(c) {
     const m = monsters.find(m => m.x == x && m.y == y);
     if (m) m.dead = performance.now();
   }
-  explore(c ? 'Welcome back!' : '');
+  explore(c ? t('welcomeBack') : '');
   steps = 0;
 }
 function title() {
   screenMode = 'title';
   updateHud();
   showPanel(
-    `<p class="who">A word thief rules this land. Win back ${WORDS.length} German words.</p><p>Learn from villagers, then attack monsters with correct answers on meaning, der/die/das, grammar and word order. One journey takes you from A1 all the way to B2.</p>${saved ? `<p><b>Your save:</b> level ${saved.lv}, ${AREAS[Math.min(saved.top ?? saved.a, 8)].n}</p>` : ''}<div class="row">${saved ? '<button class="go" id="co">Continue</button><button id="st">New game</button>' : '<button class="go" id="st">Start the adventure</button>'}<button id="tm">${saved ? 'Menu' : 'I have a backup code'}</button></div><p id="cs1" style="font-size:14px;margin-top:8px"></p>`,
+    `<p class="who">${t('titleIntro', { n: WORDS.length })}</p><p>${t('titleDesc')}</p>${saved ? `<p><b>${t('yourSave', { lv: saved.lv, area: AREAS[Math.min(saved.top ?? saved.a, 8)].n })}</b></p>` : ''}<div class="row">${saved ? `<button class="go" id="co">${t('continue_')}</button><button id="st">${t('newGame')}</button>` : `<button class="go" id="st">${t('startAdventure')}</button>`}<button id="tm">${saved ? t('menu') : t('iHaveBackup')}</button></div><p id="cs1" style="font-size:14px;margin-top:8px"></p>`,
     {
       '#tm': () => showMenu(1),
       '#co': () => start(1),
       '#st': e => {
         if (saved && !e.dataset.y) {
           e.dataset.y = 1;
-          e.textContent = 'Erase progress and restart?';
+          e.textContent = t('eraseAndRestart');
           return;
         }
         intro();
@@ -286,14 +286,12 @@ function tellMenu() {
   if (!f) return;
   const s = saved,
     note = {
-      checking: 'Looking for your cloud save...',
-      off: s ? 'Saved in this browser.' : '',
-      ok: s ? 'Saved on this device and in the cloud.' : '',
-      wait: 'Saved on this device. The cloud copy follows.',
-      err: s
-        ? 'Saved on this device. The cloud could not be reached.'
-        : 'The cloud save could not be reached.',
-      bad: 'The cloud save could not be read, so it was left unchanged.'
+      checking: t('lookingForCloud'),
+      off: s ? t('savedInBrowser') : '',
+      ok: s ? t('savedDeviceCloud') : '',
+      wait: t('savedDeviceCloudFollows'),
+      err: s ? t('savedDeviceCloudError') : t('cloudNotReached'),
+      bad: t('cloudNotRead')
     }[cloud];
   if (s?.lk) {
     state.lk = {
@@ -306,7 +304,7 @@ function tellMenu() {
       wh: 'menu',
       st: {
         has: !!s,
-        text: s ? `Level ${s.lv}, ${AREAS[Math.min(s.top ?? s.a, 8)].n}` : '',
+        text: s ? t('levelArea', { lv: s.lv, area: AREAS[Math.min(s.top ?? s.a, 8)].n }) : '',
         note,
         hero: heroSprites.right[0].toDataURL()
       }

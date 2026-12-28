@@ -41,9 +41,15 @@ const EXAM_SLIDES = [
   ['Abschluss und Dank', 'Close and thank the listeners']
 ];
 const EXAM_PARTS = {
-    plan: 'Part 1: plan together',
-    talk: 'Part 2: presentation',
-    react: 'Part 3: feedback and questions'
+    get plan() {
+      return t('examPartPlan');
+    },
+    get talk() {
+      return t('examPartTalk');
+    },
+    get react() {
+      return t('examPartReact');
+    }
   },
   EXAM_MINUTES = {
     plan: 3,
@@ -57,7 +63,7 @@ const EXAM_PHRASES = {
     ['Was hältst du davon?', 'What do you think of that?'],
     ['Das ist eine gute Idee, aber …', 'That is a good idea, but …'],
     ['Ich bin damit einverstanden.', 'I agree with that.'],
-    ['Dann machen wir es so.', 'Then let’s do it that way.']
+    ['Dann machen wir es so.', 'Then let\u2019s do it that way.']
   ],
   talk: [
     ['In meiner Präsentation geht es um …', 'My presentation is about …'],
@@ -115,22 +121,19 @@ const claudeReady = useCapability('sample').then(s => {
     askClaude = (prompt, options) => aiSample(prompt, options);
   }
 });
-const examNote = t => {
+const examNote = msg => {
   const n = $('nt');
-  if (n) n.textContent = t;
+  if (n) n.textContent = msg;
 };
 const examMic = () => toggleMic(micInto($('sx'), $('mic'), $('pt2'), $('nt')));
 const errorText = e =>
   ({
-    not_granted: 'Claude is not allowed on this page, so there is no partner or feedback.',
-    sampling_disabled: 'Claude is not available for your account here.',
-    rate_limited:
-      e?.reason == 'usage_limit'
-        ? 'You have reached your Claude usage limit. Try again later.'
-        : 'Too many requests. Wait a moment, then try again.',
-    session_expired: 'Please sign in to Claude again.',
-    refused: 'Claude could not answer that. Try rewording it.'
-  })[e?.code] || 'Something went wrong. Please try again.';
+    not_granted: t('errorNotGranted'),
+    sampling_disabled: t('errorSamplingDisabled'),
+    rate_limited: e?.reason == 'usage_limit' ? t('errorUsageLimit') : t('errorRateLimited'),
+    session_expired: t('errorSessionExpired'),
+    refused: t('errorRefused')
+  })[e?.code] || t('errorGeneric');
 const formatTime = s =>
   (s < 0 ? '-' : '') + Math.floor(Math.abs(s) / 60) + ':' + String(Math.abs(s) % 60).padStart(2, '0');
 function clock(sec) {
@@ -158,7 +161,7 @@ const showExamPage = (h, ev = {}) => {
   $('exam').scrollTop = 0;
 };
 const phraseList = p =>
-  `<details><summary>Useful phrases</summary><ul>${EXAM_PHRASES[p].map(x => `<li><b lang="de">${x[0]}</b><br>${x[1]}</li>`).join('')}</ul></details>`;
+  `<details><summary>${t('usefulPhrases')}</summary><ul>${EXAM_PHRASES[p].map(x => `<li><b lang="de">${x[0]}</b><br>${x[1]}</li>`).join('')}</ul></details>`;
 function showExam(o) {
   $('exam').hidden = !o;
   heldDirection = null;
@@ -187,30 +190,28 @@ function examHall() {
       .slice(0, 6),
     mx = top[0]?.[1] || 1;
   showExamPage(
-    `<h2>Speaking exam hall</h2><p>Practise the three parts of a B1 speaking exam in the Goethe style. Claude plays the other candidate and gives feedback at the end.</p><div class="opts"><button data-m="full" class="go"><b>Full exam</b><br><small>All 3 parts, up to 15 min to prepare</small></button>${['plan', 'talk', 'react'].map(p => `<button data-m="${p}"><b>${EXAM_PARTS[p]}</b><br><small>About ${EXAM_MINUTES[p]} min of speaking</small></button>`).join('')}</div><p id="av"></p>
+    `<h2>${t('speakingExamHall')}</h2><p>${t('speakingExamIntro')}</p><div class="opts"><button data-m="full" class="go"><b>${t('fullExam')}</b><br><small>${t('fullExamDesc')}</small></button>${['plan', 'talk', 'react'].map(p => `<button data-m="${p}"><b>${EXAM_PARTS[p]}</b><br><small>${t('aboutNMin', { n: EXAM_MINUTES[p] })}</small></button>`).join('')}</div><p id="av"></p>
 ${
   L.length
-    ? `<h3>Your mistakes by type</h3>${top.length ? top.map(([k, v]) => `<div class="mb"><span>${escapeHtml(k)}</span><i style="width:${(v / mx) * 55}%"></i>${v}</div>`).join('') : '<p>No mistakes recorded yet.</p>'}<h3>Recent practice</h3>${L.slice(
+    ? `<h3>${t('mistakesByType')}</h3>${top.length ? top.map(([k, v]) => `<div class="mb"><span>${escapeHtml(k)}</span><i style="width:${(v / mx) * 55}%"></i>${v}</div>`).join('') : `<p>${t('noMistakesRecorded')}</p>`}<h3>${t('recentPractice')}</h3>${L.slice(
         -5
       )
         .reverse()
         .map(
           s =>
-            `<div class="mb"><span>${escapeHtml(s.d)}</span>${escapeHtml(s.p)}: ${escapeHtml(s.sc)} of 5</div>`
+            `<div class="mb"><span>${escapeHtml(s.d)}</span>${escapeHtml(s.p)}: ${t('nOfFive', { n: escapeHtml(s.sc) })}</div>`
         )
         .join('')}`
     : ''
 }
-<p class="fine">The topics are original and this is not an official Goethe exam. Pronunciation is not assessed. Partner and feedback use your Claude allowance.</p>`,
+<p class="fine">${t('examDisclaimer')}</p>`,
     {
       '[data-m]': e => prepareExam(e.dataset.m)
     }
   );
   claudeReady.then(s => {
     const a = $('av');
-    if (a && !s)
-      a.textContent =
-        'Claude is not available in this version of the game, so you practise with topics, timers and a self-check list.';
+    if (a && !s) a.textContent = t('claudeNotAvailable');
   });
 }
 function prepareExam(m) {
@@ -234,11 +235,11 @@ function prepareExam(m) {
 function prepView() {
   const q = examState.seq;
   showExamPage(
-    `<div class="hd"><h2>Prepare</h2><b id="ck2" class="ck">${formatTime(examState.left ?? 0)}</b></div><p>Write short notes, not full sentences. In the exam you speak freely.</p>
-${q.includes('plan') ? `<h3>${EXAM_PARTS.plan}</h3><p class="who" lang="de">${examState.plan.t}</p><p lang="de">${examState.plan.s}</p><p class="fine">${examState.plan.e}</p><ul lang="de">${examState.plan.p.map(x => `<li>${x}</li>`).join('')}</ul><button id="np">Other task</button>${phraseList('plan')}` : ''}
-${q.includes('talk') ? `<h3>${EXAM_PARTS.talk}</h3><p>Choose one topic:</p><div class="opts">${examState.two.map((t, i) => `<button data-t="${i}" class="${t == examState.topic ? 'go' : ''}" aria-pressed="${t == examState.topic}"><span lang="de">${t[0]}</span><br><small>${t[1]}</small></button>`).join('')}</div><ol>${EXAM_SLIDES.map(s => `<li><b lang="de">${s[0]}</b><br>${s[1]}</li>`).join('')}</ol>${phraseList('talk')}` : ''}
-${q.includes('react') ? `<h3>${EXAM_PARTS.react}</h3><p>${q.includes('talk') ? 'Your partner asks about your presentation, then gives their own. You give feedback and ask a question.' : 'Your partner gives a short presentation. You give feedback and ask a question.'}</p>${phraseList('react')}` : ''}
-<h3>My notes</h3><textarea id="nts" rows="5" aria-label="My notes"></textarea><div class="row bt"><button class="go" id="gs">Start speaking</button><button id="bk2">Back</button></div>`,
+    `<div class="hd"><h2>${t('prepare')}</h2><b id="ck2" class="ck">${formatTime(examState.left ?? 0)}</b></div><p>${t('prepareNotes')}</p>
+${q.includes('plan') ? `<h3>${EXAM_PARTS.plan}</h3><p class="who" lang="de">${examState.plan.t}</p><p lang="de">${examState.plan.s}</p><p class="fine">${examState.plan.e}</p><ul lang="de">${examState.plan.p.map(x => `<li>${x}</li>`).join('')}</ul><button id="np">${t('otherTask')}</button>${phraseList('plan')}` : ''}
+${q.includes('talk') ? `<h3>${EXAM_PARTS.talk}</h3><p>${t('chooseOneTopic')}</p><div class="opts">${examState.two.map((t, i) => `<button data-t="${i}" class="${t == examState.topic ? 'go' : ''}" aria-pressed="${t == examState.topic}"><span lang="de">${t[0]}</span><br><small>${t[1]}</small></button>`).join('')}</div><ol>${EXAM_SLIDES.map(s => `<li><b lang="de">${s[0]}</b><br>${s[1]}</li>`).join('')}</ol>${phraseList('talk')}` : ''}
+${q.includes('react') ? `<h3>${EXAM_PARTS.react}</h3><p>${q.includes('talk') ? t('partnerAsksPresentation') : t('partnerPresentsListenFeedback')}</p>${phraseList('react')}` : ''}
+<h3>${t('myNotes')}</h3><textarea id="nts" rows="5" aria-label="${t('myNotes')}"></textarea><div class="row bt"><button class="go" id="gs">${t('startSpeaking')}</button><button id="bk2">${t('back_')}</button></div>`,
     {
       '#np': () => {
         keepNotes();
@@ -267,7 +268,7 @@ async function speak() {
     p = examState.seq[examState.i];
   clearInterval(examTimer);
   if (askClaude === undefined) {
-    showExamPage('<p>Getting the exam hall ready…</p>');
+    showExamPage(`<p>${t('gettingReady')}</p>`);
     await claudeReady;
     if (examState !== me) return;
   }
@@ -282,10 +283,10 @@ async function speak() {
   const chat = p != 'talk' && askClaude;
   showExamPage(
     `<div class="hd"><h2>${EXAM_PARTS[p]}</h2><b id="ck2" class="ck"></b></div>
-${p == 'plan' ? `<p class="who" lang="de">${examState.plan.t}</p><p lang="de">${examState.plan.s}</p><p lang="de"><b>${examState.plan.p.join(' &nbsp; ')}</b></p>` : p == 'talk' ? `<p class="who" lang="de">${examState.topic[0]}</p><ol class="sl">${EXAM_SLIDES.map(s => `<li lang="de">${s[0]}</li>`).join('')}</ol>` : askClaude ? '' : '<p>Listen to a partner’s presentation, or play the sample video on the Goethe website. Then give feedback and ask one question.</p>'}
-${examState.notes ? `<details open><summary>My notes</summary><p id="sn" style="white-space:pre-wrap"></p></details>` : ''}${phraseList(p)}
-<div id="lg" aria-live="polite"></div><textarea id="sx" rows="${chat ? 3 : 8}" lang="de" aria-label="Your words in German" placeholder="${chat ? 'Your turn: speak or type in German' : 'Speak or type your presentation in German'}"></textarea><p id="pt2" class="fine" lang="de"></p><div id="nt" class="fb n" role="status"></div>
-<div class="row bt"><button id="mic">Speak</button>${chat ? '<button class="go" id="sd">Send</button>' : ''}<button id="fi" class="${chat ? '' : 'go'}">${examState.i < examState.seq.length - 1 ? 'Finish this part' : 'Finish'}</button><button id="lv">Leave</button></div>`,
+${p == 'plan' ? `<p class="who" lang="de">${examState.plan.t}</p><p lang="de">${examState.plan.s}</p><p lang="de"><b>${examState.plan.p.join(' &nbsp; ')}</b></p>` : p == 'talk' ? `<p class="who" lang="de">${examState.topic[0]}</p><ol class="sl">${EXAM_SLIDES.map(s => `<li lang="de">${s[0]}</li>`).join('')}</ol>` : askClaude ? '' : `<p>${t('reactNoClaudeHint')}</p>`}
+${examState.notes ? `<details open><summary>${t('myNotes')}</summary><p id="sn" style="white-space:pre-wrap"></p></details>` : ''}${phraseList(p)}
+<div id="lg" aria-live="polite"></div><textarea id="sx" rows="${chat ? 3 : 8}" lang="de" aria-label="${t('speakOrTypePresentation')}" placeholder="${chat ? t('yourTurnSpeakOrType') : t('speakOrTypePresentation')}"></textarea><p id="pt2" class="fine" lang="de"></p><div id="nt" class="fb n" role="status"></div>
+<div class="row bt"><button id="mic">${t('speakBtn')}</button>${chat ? `<button class="go" id="sd">${t('sendBtn')}</button>` : ''}<button id="fi" class="${chat ? '' : 'go'}">${examState.i < examState.seq.length - 1 ? t('finishThisPart') : t('finishBtn')}</button><button id="lv">${t('leaveBtn')}</button></div>`,
     {
       '#mic': examMic,
       '#sd': sendAnswer,
@@ -293,7 +294,7 @@ ${examState.notes ? `<details open><summary>My notes</summary><p id="sn" style="
       '#lv': e => {
         if (!e.dataset.y) {
           e.dataset.y = 1;
-          e.textContent = 'Leave without feedback?';
+          e.textContent = t('leaveWithoutFeedback');
           return;
         }
         examState.ctl?.abort();
@@ -312,19 +313,19 @@ ${examState.notes ? `<details open><summary>My notes</summary><p id="sn" style="
     );
   if (p == 'react' && askClaude) partner();
 }
-function bubble(who, t, save) {
+function bubble(who, txt, save) {
   const d = document.createElement('div');
   d.className = 'bb ' + (who == 'You' ? 'me' : '');
   const b = document.createElement('b'),
     s = document.createElement('span');
   b.textContent = who;
-  s.textContent = t;
+  s.textContent = txt;
   s.lang = 'de';
   d.append(b, s);
   $('lg').append(d);
   if (save) {
-    examState.log[examState.seq[examState.i]].push([who, t]);
-    if (who != 'You') say(t, voiceOf(who));
+    examState.log[examState.seq[examState.i]].push([who, txt]);
+    if (who != 'You') say(txt, voiceOf(who));
   }
   d.scrollIntoView({
     block: 'nearest'
@@ -339,15 +340,15 @@ async function readAnswer() {
 async function sendAnswer() {
   if (examState.busy) return;
   const me = examState,
-    t = await readAnswer();
+    txt = await readAnswer();
   if (examState !== me || !$('sx')) return;
-  if (!t) return examNote('Say or type something first.');
+  if (!txt) return examNote(t('sayOrTypeFirst'));
   $('sx').value = '';
   examNote('');
-  bubble('You', t, 1);
+  bubble('You', txt, 1);
   if (examState.seq[examState.i] == 'react' && !examState.stage.length) {
     examState.over = 1;
-    return examNote('That is the end of this part. Press Finish.');
+    return examNote(t('endOfPart'));
   }
   partner();
 }
@@ -395,14 +396,14 @@ async function partner() {
     say(r.text, voiceOf('Jonas'));
     if (p == 'react') {
       examState.stage.shift();
-      if (!examState.stage.length) examNote('That is the end of this part. Press Finish.');
+      if (!examState.stage.length) examNote(t('endOfPart'));
     }
   } catch (e) {
     if (examState !== me || !s.isConnected || e?.code == 'cancelled') return;
     s.parentNode.remove();
     examNote(errorText(e));
     const b = document.createElement('button');
-    b.textContent = 'Try again';
+    b.textContent = t('tryAgainBtn');
     b.onclick = () => {
       b.remove();
       examNote('');
@@ -420,12 +421,12 @@ async function partner() {
 async function finish() {
   const me = examState,
     p = examState.seq[examState.i],
-    t = await readAnswer();
+    txt = await readAnswer();
   if (examState !== me || !$('sx')) return;
   examState.ctl?.abort();
   window.speechSynthesis?.cancel();
-  if (t) examState.log[p].push(['You', t]);
-  if (p == 'talk') examState.said = t;
+  if (txt) examState.log[p].push(['You', txt]);
+  if (p == 'talk') examState.said = txt;
   examState.busy = 0;
   if (examState.i < examState.seq.length - 1) {
     examState.i++;
@@ -443,21 +444,22 @@ const spoken = () =>
     )
     .join('\n\n');
 function selfcheck() {
+  const lang = state?.lang || 'en';
+  const items = _LANGS[lang]?.selfCheckItems || _LANGS.en?.selfCheckItems;
   showExamPage(
-    `<h2>Check yourself</h2><p>Tick what you managed. Then compare your text with the phrases.</p>${['I covered every point of the task', 'I gave reasons with weil, denn or deshalb', 'I used at least three of the useful phrases', 'Plurals after viele were correct', 'Dative after mit, von, bei, nach, zu was correct', 'I used no English words'].map((x, i) => `<label class="cb"><input type="checkbox" id="c${i}"> ${x}</label>`).join('')}<h3>What you said</h3><p id="ws" style="white-space:pre-wrap" lang="de"></p><div class="row bt"><button class="go" id="hm">Back to the exam hall</button></div>`,
+    `<h2>${t('checkYourself')}</h2><p>${t('selfCheckIntro')}</p>${items.map((x, i) => `<label class="cb"><input type="checkbox" id="c${i}"> ${x}</label>`).join('')}<h3>${t('whatYouSaid')}</h3><p id="ws" style="white-space:pre-wrap" lang="de"></p><div class="row bt"><button class="go" id="hm">${t('backToExamHall')}</button></div>`,
     {
       '#hm': examHall
     }
   );
   $('ws').textContent =
-    examState.seq.flatMap(p => (examState.log[p] || []).map(x => x[1])).join('\n\n') ||
-    'Nothing was written down.';
+    examState.seq.flatMap(p => (examState.log[p] || []).map(x => x[1])).join('\n\n') || t('nothingWritten');
 }
 async function feedback() {
   const me = examState;
   if (!examState.seq.some(p => (examState.log[p] || []).some(x => x[0] == 'You'))) {
     showExamPage(
-      '<h2>No feedback yet</h2><p>You did not say or type anything, so there is nothing to assess.</p><button class="go" id="hm">Back to the exam hall</button>',
+      `<h2>${t('noFeedbackYet')}</h2><p>${t('noFeedbackNothing')}</p><button class="go" id="hm">${t('backToExamHall')}</button>`,
       {
         '#hm': examHall
       }
@@ -465,7 +467,7 @@ async function feedback() {
     return;
   }
   showExamPage(
-    '<h2>Your feedback</h2><p role="status">Claude is reading what you said. This can take up to a minute.</p><button id="hm">Cancel</button>',
+    `<h2>${t('yourFeedback')}</h2><p role="status">${t('claudeReadingWait')}</p><button id="hm">${t('cancelBtn')}</button>`,
     {
       '#hm': () => {
         me.ctl?.abort();
@@ -508,44 +510,42 @@ ${spoken().slice(-14000)}`;
           day: 'numeric',
           month: 'short'
         }),
-        p: examState.m == 'full' ? 'Full exam' : EXAM_PARTS[examState.m],
+        p: examState.m == 'full' ? t('fullExamLabel') : EXAM_PARTS[examState.m],
         sc: avg,
         a
       }
     ].slice(-30);
     save();
     showExamPage(
-      `<h2>Your feedback</h2><p>${escapeHtml(r?.overall)}</p>${sc
+      `<h2>${t('yourFeedback')}</h2><p>${escapeHtml(r?.overall)}</p>${sc
         .map(
           ([k, v]) =>
             `<div class="mb"><span>${
               {
-                task: 'Task completed',
-                coherence: 'Flow and linking',
-                vocabulary: 'Vocabulary',
-                grammar: 'Grammar'
+                task: t('fbTaskCompleted'),
+                coherence: t('fbFlowLinking'),
+                vocabulary: t('fbVocabulary'),
+                grammar: t('fbGrammar')
               }[k]
-            }</span><i style="width:${v * 11}%"></i>${v} of 5</div>`
+            }</span><i style="width:${v * 11}%"></i>${t('nOfFive', { n: v })}</div>`
         )
-        .join(
-          ''
-        )}<p class="fine">A practice estimate where 3 means solid B1. It is not a Goethe score, and pronunciation is not included.</p>
+        .join('')}<p class="fine">${t('fbScoreNote')}</p>
 ${
   A(r?.strengths).length
-    ? `<h3>What went well</h3><ul>${A(r.strengths)
+    ? `<h3>${t('fbWhatWentWell')}</h3><ul>${A(r.strengths)
         .slice(0, 3)
         .map(x => `<li>${escapeHtml(x)}</li>`)
         .join('')}</ul>`
     : ''
-}<h3>Corrections</h3>${co.length ? co.map((c, i) => `<div class="co"><span class="tag">${escapeHtml(c?.area)}</span><p lang="de"><s>${escapeHtml(c?.said)}</s></p><p lang="de"><b>${escapeHtml(c?.better)}</b> <button data-c2="${i}">Listen</button></p><p>${escapeHtml(c?.why)}</p></div>`).join('') : '<p>No clear mistakes found.</p>'}
+}<h3>${t('fbCorrections')}</h3>${co.length ? co.map((c, i) => `<div class="co"><span class="tag">${escapeHtml(c?.area)}</span><p lang="de"><s>${escapeHtml(c?.said)}</s></p><p lang="de"><b>${escapeHtml(c?.better)}</b> <button data-c2="${i}">${t('fbListenBtn')}</button></p><p>${escapeHtml(c?.why)}</p></div>`).join('') : `<p>${t('fbNoMistakes')}</p>`}
 ${
   A(r?.phrases).length
-    ? `<h3>Phrases to try next time</h3><ul>${A(r.phrases)
+    ? `<h3>${t('fbPhrasesNextTime')}</h3><ul>${A(r.phrases)
         .slice(0, 3)
         .map(x => `<li><b lang="de">${escapeHtml(x?.de)}</b><br>${escapeHtml(x?.en)}</li>`)
         .join('')}</ul>`
     : ''
-}${r?.next ? `<h3>Practise next</h3><p>${escapeHtml(r.next)}</p>` : ''}<div class="row bt"><button class="go" id="hm">Back to the exam hall</button></div>`,
+}${r?.next ? `<h3>${t('fbPractiseNext')}</h3><p>${escapeHtml(r.next)}</p>` : ''}<div class="row bt"><button class="go" id="hm">${t('backToExamHall')}</button></div>`,
       {
         '#hm': examHall,
         '[data-c2]': e => say(String(co[e.dataset.c2]?.better || ''))
@@ -554,7 +554,7 @@ ${
   } catch (e) {
     if (examState !== me || e?.code == 'cancelled') return;
     showExamPage(
-      `<h2>No feedback this time</h2><p>${errorText(e)}</p><div class="row"><button class="go" id="ag">Try again</button><button id="sc2">Check myself instead</button></div>`,
+      `<h2>${t('noFeedbackThisTime')}</h2><p>${errorText(e)}</p><div class="row"><button class="go" id="ag">${t('tryAgainBtn')}</button><button id="sc2">${t('checkMyselfInstead')}</button></div>`,
       {
         '#ag': feedback,
         '#sc2': selfcheck
