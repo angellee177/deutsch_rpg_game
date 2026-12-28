@@ -837,19 +837,37 @@ GEN.A1 = [
     skill: 'horen',
     d: 'strong',
     p: 'Perfekt (Diktat)',
-    f: 'answer',
-    tpl: '{subj} {aux} gestern {rest} ___.',
+    f: 'full',
+    tpl: '{full}',
     en: 'Write what you heard.',
     hear: true,
     bank: [
-      { answer: 'gekocht', subj: 'Er', aux: 'hat', rest: 'Suppe' },
-      { answer: 'gelernt', subj: 'Sie', aux: 'hat', rest: 'Deutsch' },
-      { answer: 'gefahren', subj: 'Wir', aux: 'sind', rest: 'nach Berlin' },
-      { answer: 'gelesen', subj: 'Ich', aux: 'habe', rest: 'ein Buch' },
-      { answer: 'gespielt', subj: 'Die Kinder', aux: 'haben', rest: 'FuBball' },
-      { answer: 'gegangen', subj: 'Er', aux: 'ist', rest: 'ins Kino' }
+      { full: 'Er hat gestern Suppe gekocht', subj: 'Er', aux: 'hat', rest: 'Suppe', part: 'gekocht' },
+      { full: 'Sie hat gestern Deutsch gelernt', subj: 'Sie', aux: 'hat', rest: 'Deutsch', part: 'gelernt' },
+      {
+        full: 'Wir sind gestern nach Berlin gefahren',
+        subj: 'Wir',
+        aux: 'sind',
+        rest: 'nach Berlin',
+        part: 'gefahren'
+      },
+      {
+        full: 'Ich habe gestern ein Buch gelesen',
+        subj: 'Ich',
+        aux: 'habe',
+        rest: 'ein Buch',
+        part: 'gelesen'
+      },
+      {
+        full: 'Die Kinder haben gestern Fußball gespielt',
+        subj: 'Die Kinder',
+        aux: 'haben',
+        rest: 'Fußball',
+        part: 'gespielt'
+      },
+      { full: 'Er ist gestern ins Kino gegangen', subj: 'Er', aux: 'ist', rest: 'ins Kino', part: 'gegangen' }
     ],
-    tip: item => `You heard: <i>${item.subj} ${item.aux} gestern ${item.rest} ${item.answer}.</i>`
+    tip: item => `You heard: <i>${item.full}.</i>`
   },
 
   /* ================================================================
