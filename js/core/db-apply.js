@@ -162,11 +162,11 @@
       for (const k in CAST) delete CAST[k];
       Object.assign(CAST, map.cast);
     }
-    if (map.story && typeof STORY !== 'undefined') {
+    if (Array.isArray(map.story) && typeof STORY !== 'undefined') {
       STORY.length = 0;
       STORY.push(...map.story);
     }
-    if (map.diary && typeof DIARY !== 'undefined') {
+    if (Array.isArray(map.diary) && typeof DIARY !== 'undefined') {
       DIARY.length = 0;
       DIARY.push(...map.diary);
     }
