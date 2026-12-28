@@ -3,42 +3,50 @@ const EXAM_PLANS = [
   {
     t: 'Ein Abschiedsfest für eine Kollegin',
     s: 'Eine Kollegin verlässt die Firma. Ihr möchtet zusammen ein kleines Fest für sie organisieren.',
-    e: 'A colleague is leaving the company. Plan a small farewell party together.',
+    get e() {
+      return t('examPlan1');
+    },
     p: ['Wann und wo?', 'Essen und Getränke?', 'Welches Geschenk?', 'Wer macht was?']
   },
   {
     t: 'Ein Ausflug mit dem Deutschkurs',
     s: 'Euer Deutschkurs ist bald zu Ende. Ihr plant zusammen einen Ausflug für die Gruppe.',
-    e: 'Your German course is ending soon. Plan a day trip for the group together.',
+    get e() {
+      return t('examPlan2');
+    },
     p: ['Wohin?', 'Wie fahren wir?', 'Was nehmen wir mit?', 'Was machen wir bei Regen?']
   },
   {
     t: 'Hilfe für einen Nachbarn',
     s: 'Euer Nachbar hat sich das Bein gebrochen und wohnt allein. Ihr möchtet ihm zusammen helfen.',
-    e: 'Your neighbour has broken his leg and lives alone. Plan together how to help him.',
+    get e() {
+      return t('examPlan3');
+    },
     p: ['Einkaufen?', 'Haushalt?', 'Arztbesuche?', 'Wer kann wann?']
   },
   {
     t: 'Ein Sportnachmittag mit dem Team',
     s: 'Euer Team sitzt den ganzen Tag im Büro. Ihr plant zusammen einen Sportnachmittag.',
-    e: 'Your team sits in the office all day. Plan a sports afternoon together.',
+    get e() {
+      return t('examPlan4');
+    },
     p: ['Welche Sportart?', 'Wann und wo?', 'Was braucht man?', 'Was machen wir danach?']
   }
 ];
 const EXAM_TALKS = [
-  ['Arbeiten von zu Hause: gut oder schlecht?', 'Working from home: good or bad?'],
-  ['Brauchen Kinder ein eigenes Handy?', 'Do children need their own phone?'],
-  ['Sollte man nur noch online einkaufen?', 'Should we only shop online?'],
-  ['Leben in der Stadt oder auf dem Land?', 'Living in the city or in the country?'],
-  ['Sprachen lernen: im Kurs oder mit einer App?', 'Learning languages: in a course or with an app?'],
-  ['Sollten Autos aus der Innenstadt verschwinden?', 'Should cars disappear from city centres?']
+  ['Arbeiten von zu Hause: gut oder schlecht?', 'examTalk1'],
+  ['Brauchen Kinder ein eigenes Handy?', 'examTalk2'],
+  ['Sollte man nur noch online einkaufen?', 'examTalk3'],
+  ['Leben in der Stadt oder auf dem Land?', 'examTalk4'],
+  ['Sprachen lernen: im Kurs oder mit einer App?', 'examTalk5'],
+  ['Sollten Autos aus der Innenstadt verschwinden?', 'examTalk6']
 ];
 const EXAM_SLIDES = [
-  ['Thema vorstellen', 'Introduce the topic and the structure of your talk'],
-  ['Meine Erfahrungen', 'Your own situation or an experience'],
-  ['In meinem Heimatland', 'The situation in your home country, with examples'],
-  ['Vor- und Nachteile, meine Meinung', 'Pros and cons, and your opinion'],
-  ['Abschluss und Dank', 'Close and thank the listeners']
+  ['Thema vorstellen', 'examSlide1'],
+  ['Meine Erfahrungen', 'examSlide2'],
+  ['In meinem Heimatland', 'examSlide3'],
+  ['Vor- und Nachteile, meine Meinung', 'examSlide4'],
+  ['Abschluss und Dank', 'examSlide5']
 ];
 const EXAM_PARTS = {
     get plan() {
@@ -58,31 +66,28 @@ const EXAM_PARTS = {
   };
 const EXAM_PHRASES = {
   plan: [
-    ['Ich schlage vor, dass …', 'I suggest that …'],
-    ['Wie wäre es, wenn …?', 'How about if …?'],
-    ['Was hältst du davon?', 'What do you think of that?'],
-    ['Das ist eine gute Idee, aber …', 'That is a good idea, but …'],
-    ['Ich bin damit einverstanden.', 'I agree with that.'],
-    ['Dann machen wir es so.', 'Then let\u2019s do it that way.']
+    ['Ich schlage vor, dass …', 'examPhrasePlan1'],
+    ['Wie wäre es, wenn …?', 'examPhrasePlan2'],
+    ['Was hältst du davon?', 'examPhrasePlan3'],
+    ['Das ist eine gute Idee, aber …', 'examPhrasePlan4'],
+    ['Ich bin damit einverstanden.', 'examPhrasePlan5'],
+    ['Dann machen wir es so.', 'examPhrasePlan6']
   ],
   talk: [
-    ['In meiner Präsentation geht es um …', 'My presentation is about …'],
-    ['Zuerst …, dann …, zum Schluss …', 'First …, then …, finally …'],
-    ['Ich habe die Erfahrung gemacht, dass …', 'My experience has been that …'],
-    ['In meinem Heimatland …', 'In my home country …'],
-    [
-      'Ein Vorteil ist, dass … / Ein Nachteil ist, dass …',
-      'An advantage is that … / A disadvantage is that …'
-    ],
-    ['Meiner Meinung nach …', 'In my opinion …'],
-    ['Vielen Dank für Ihre Aufmerksamkeit!', 'Thank you for your attention!']
+    ['In meiner Präsentation geht es um …', 'examPhraseTalk1'],
+    ['Zuerst …, dann …, zum Schluss …', 'examPhraseTalk2'],
+    ['Ich habe die Erfahrung gemacht, dass …', 'examPhraseTalk3'],
+    ['In meinem Heimatland …', 'examPhraseTalk4'],
+    ['Ein Vorteil ist, dass … / Ein Nachteil ist, dass …', 'examPhraseTalk5'],
+    ['Meiner Meinung nach …', 'examPhraseTalk6'],
+    ['Vielen Dank für Ihre Aufmerksamkeit!', 'examPhraseTalk7']
   ],
   react: [
-    ['Deine Präsentation hat mir gut gefallen, weil …', 'I liked your presentation because …'],
-    ['Ich fand besonders interessant, dass …', 'I found it especially interesting that …'],
-    ['Ich habe noch eine Frage: …', 'I have one more question: …'],
-    ['Danke für die Frage. …', 'Thank you for the question. …'],
-    ['Könntest du das bitte wiederholen?', 'Could you repeat that, please?']
+    ['Deine Präsentation hat mir gut gefallen, weil …', 'examPhraseReact1'],
+    ['Ich fand besonders interessant, dass …', 'examPhraseReact2'],
+    ['Ich habe noch eine Frage: …', 'examPhraseReact3'],
+    ['Danke für die Frage. …', 'examPhraseReact4'],
+    ['Könntest du das bitte wiederholen?', 'examPhraseReact5']
   ]
 };
 const MISTAKE_TYPES = [
@@ -98,6 +103,20 @@ const MISTAKE_TYPES = [
   'word choice',
   'other'
 ];
+const MISTAKE_TYPE_KEYS = {
+  plurals: 'mistakePlurals',
+  'dative endings': 'mistakeDativeEndings',
+  'articles and cases': 'mistakeArticlesCases',
+  'verb endings': 'mistakeVerbEndings',
+  'word order': 'mistakeWordOrder',
+  'viel or viele': 'mistakeVielViele',
+  prepositions: 'mistakePrepositions',
+  'capital letters': 'mistakeCapitalLetters',
+  'English words': 'mistakeEnglishWords',
+  'word choice': 'mistakeWordChoice',
+  other: 'mistakeOther'
+};
+const mistakeLabel = k => t(MISTAKE_TYPE_KEYS[k] || 'mistakeOther');
 const examBox = $('ex'),
   escapeHtml = s =>
     String(s ?? '').replace(
@@ -161,7 +180,7 @@ const showExamPage = (h, ev = {}) => {
   $('exam').scrollTop = 0;
 };
 const phraseList = p =>
-  `<details><summary>${t('usefulPhrases')}</summary><ul>${EXAM_PHRASES[p].map(x => `<li><b lang="de">${x[0]}</b><br>${x[1]}</li>`).join('')}</ul></details>`;
+  `<details><summary>${t('usefulPhrases')}</summary><ul>${EXAM_PHRASES[p].map(x => `<li><b lang="de">${x[0]}</b><br>${t(x[1])}</li>`).join('')}</ul></details>`;
 function showExam(o) {
   $('exam').hidden = !o;
   heldDirection = null;
@@ -193,7 +212,7 @@ function examHall() {
     `<h2>${t('speakingExamHall')}</h2><p>${t('speakingExamIntro')}</p><div class="opts"><button data-m="full" class="go"><b>${t('fullExam')}</b><br><small>${t('fullExamDesc')}</small></button>${['plan', 'talk', 'react'].map(p => `<button data-m="${p}"><b>${EXAM_PARTS[p]}</b><br><small>${t('aboutNMin', { n: EXAM_MINUTES[p] })}</small></button>`).join('')}</div><p id="av"></p>
 ${
   L.length
-    ? `<h3>${t('mistakesByType')}</h3>${top.length ? top.map(([k, v]) => `<div class="mb"><span>${escapeHtml(k)}</span><i style="width:${(v / mx) * 55}%"></i>${v}</div>`).join('') : `<p>${t('noMistakesRecorded')}</p>`}<h3>${t('recentPractice')}</h3>${L.slice(
+    ? `<h3>${t('mistakesByType')}</h3>${top.length ? top.map(([k, v]) => `<div class="mb"><span>${escapeHtml(mistakeLabel(k))}</span><i style="width:${(v / mx) * 55}%"></i>${v}</div>`).join('') : `<p>${t('noMistakesRecorded')}</p>`}<h3>${t('recentPractice')}</h3>${L.slice(
         -5
       )
         .reverse()
@@ -237,7 +256,7 @@ function prepView() {
   showExamPage(
     `<div class="hd"><h2>${t('prepare')}</h2><b id="ck2" class="ck">${formatTime(examState.left ?? 0)}</b></div><p>${t('prepareNotes')}</p>
 ${q.includes('plan') ? `<h3>${EXAM_PARTS.plan}</h3><p class="who" lang="de">${examState.plan.t}</p><p lang="de">${examState.plan.s}</p><p class="fine">${examState.plan.e}</p><ul lang="de">${examState.plan.p.map(x => `<li>${x}</li>`).join('')}</ul><button id="np">${t('otherTask')}</button>${phraseList('plan')}` : ''}
-${q.includes('talk') ? `<h3>${EXAM_PARTS.talk}</h3><p>${t('chooseOneTopic')}</p><div class="opts">${examState.two.map((t, i) => `<button data-t="${i}" class="${t == examState.topic ? 'go' : ''}" aria-pressed="${t == examState.topic}"><span lang="de">${t[0]}</span><br><small>${t[1]}</small></button>`).join('')}</div><ol>${EXAM_SLIDES.map(s => `<li><b lang="de">${s[0]}</b><br>${s[1]}</li>`).join('')}</ol>${phraseList('talk')}` : ''}
+${q.includes('talk') ? `<h3>${EXAM_PARTS.talk}</h3><p>${t('chooseOneTopic')}</p><div class="opts">${examState.two.map((tk, i) => `<button data-t="${i}" class="${tk == examState.topic ? 'go' : ''}" aria-pressed="${tk == examState.topic}"><span lang="de">${tk[0]}</span><br><small>${t(tk[1])}</small></button>`).join('')}</div><ol>${EXAM_SLIDES.map(s => `<li><b lang="de">${s[0]}</b><br>${t(s[1])}</li>`).join('')}</ol>${phraseList('talk')}` : ''}
 ${q.includes('react') ? `<h3>${EXAM_PARTS.react}</h3><p>${q.includes('talk') ? t('partnerAsksPresentation') : t('partnerPresentsListenFeedback')}</p>${phraseList('react')}` : ''}
 <h3>${t('myNotes')}</h3><textarea id="nts" rows="5" aria-label="${t('myNotes')}"></textarea><div class="row bt"><button class="go" id="gs">${t('startSpeaking')}</button><button id="bk2">${t('back_')}</button></div>`,
     {
@@ -537,7 +556,7 @@ ${
         .map(x => `<li>${escapeHtml(x)}</li>`)
         .join('')}</ul>`
     : ''
-}<h3>${t('fbCorrections')}</h3>${co.length ? co.map((c, i) => `<div class="co"><span class="tag">${escapeHtml(c?.area)}</span><p lang="de"><s>${escapeHtml(c?.said)}</s></p><p lang="de"><b>${escapeHtml(c?.better)}</b> <button data-c2="${i}">${t('fbListenBtn')}</button></p><p>${escapeHtml(c?.why)}</p></div>`).join('') : `<p>${t('fbNoMistakes')}</p>`}
+}<h3>${t('fbCorrections')}</h3>${co.length ? co.map((c, i) => `<div class="co"><span class="tag">${escapeHtml(mistakeLabel(c?.area))}</span><p lang="de"><s>${escapeHtml(c?.said)}</s></p><p lang="de"><b>${escapeHtml(c?.better)}</b> <button data-c2="${i}">${t('fbListenBtn')}</button></p><p>${escapeHtml(c?.why)}</p></div>`).join('') : `<p>${t('fbNoMistakes')}</p>`}
 ${
   A(r?.phrases).length
     ? `<h3>${t('fbPhrasesNextTime')}</h3><ul>${A(r.phrases)
