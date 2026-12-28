@@ -126,8 +126,8 @@ function unpackSave(d) {
   if ([0, 1, 2].includes(d.tm)) s.tm = d.tm;
   s.wl = Number.isFinite(d.wl) ? toInt(d.wl, 0, 99, 0) : null;
   s.kp = toInt(d.kp, 0, CHAPTERS.length, 0);
-  for (const t of EXAM_TASKS)
-    if (hasOwn(d.xr || {}, t.id)) s.xr[t.id] = toInt(d.xr[t.id], 0, t.questions.length, 0);
+  for (const task of EXAM_TASKS)
+    if (hasOwn(d.xr || {}, task.id)) s.xr[task.id] = toInt(d.xr[task.id], 0, task.questions.length, 0);
   for (const k in FISH) if (d.fi?.[k] > 0) s.fi[k] = toInt(d.fi[k], 0, 999, 0);
   if (Array.isArray(d.og)) s.og = Object.keys(GEAR).filter(k => GEAR[k].price && d.og.includes(k));
   for (const slot in GEAR_SLOTS) {
@@ -215,14 +215,16 @@ function unpackSave(d) {
   for (const k in BOOST) if (d.bf?.[k] > 0) s.bf[k] = toInt(d.bf[k], 0, 9, 0);
   for (const k in ITEMS) if (d.inv?.[k] > 0) s.inv[k] = toInt(d.inv[k], 0, 1e5, 0);
   if (Array.isArray(d.an))
-    for (const t in ANIMALS)
+    for (const ak in ANIMALS)
       s.an.push(
-        ...[...new Set(d.an.filter(a => a?.t === t && ANIMALS[t][5].includes(a.n)).map(a => a.n))].map(n => ({
-          t,
-          n
-        }))
+        ...[...new Set(d.an.filter(a => a?.t === ak && ANIMALS[ak][5].includes(a.n)).map(a => a.n))].map(
+          n => ({
+            t: ak,
+            n
+          })
+        )
       );
-  for (const t in ANIMALS) if (d.pd?.[t] > 0) s.pd[t] = toInt(d.pd[t], 0, 1e5, 0);
+  for (const ak in ANIMALS) if (d.pd?.[ak] > 0) s.pd[ak] = toInt(d.pd[ak], 0, 1e5, 0);
   if (Array.isArray(d.sp))
     s.sp = d.sp
       .filter(isObject)

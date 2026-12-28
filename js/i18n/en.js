@@ -809,5 +809,62 @@ _registerLang('en', {
   'badge.city3': 'City Explorer',
   'badge.city3d': 'Visit 3 cities',
   'badge.quest7': 'Quest Champion',
-  'badge.quest7d': '7-day quest streak'
+  'badge.quest7d': '7-day quest streak',
+  /* ---- Bag ---- */
+  bagHolds: 'Your bag holds {n} things and {coins} coins. Tap one to see more.',
+  pocketEmpty0: 'Nothing here.',
+  pocketEmpty1: 'No fish yet. Stand next to water and use the round button.',
+  pocketEmpty2: 'Nothing yet. Monsters and farm animals give you things to sell.',
+  fishBookTitle: 'My fish book',
+  fishBookCount: '{n} of {total} kinds caught',
+  fishLongest: 'longest {n} cm',
+  itemUseGives: 'Gives {hp} HP. You have {cur} of {max}.',
+  itemUseBattle: 'Use it in battle: it removes wrong answers or shows the first letters.',
+  itemSellFish: 'Sell it at the market, or grill it at the campfire in the jungle.',
+  itemSellMarket: 'Sell it at the market in Die Marktstadt.',
+  itemYouHave: 'You have {n}, worth {price} coins each.',
+  itemHpFull: 'Your HP is full',
+  theBag: 'The bag',
+  /* ---- Hero ---- */
+  noBonusesYet: 'No bonuses yet. Buy equipment from the smith in Die Marktstadt, Die Stadt or a city.',
+  maxHpCoins: 'Max HP {hp}. You have {coins} coins.',
+  noCharmYet: 'You do not own a charm yet.',
+  pointsToSpend: '{n} {label} to spend.',
+  pointLabel: 'point',
+  pointsLabel: 'points',
+  skillPointInfo:
+    'You get one for every level, and one for each kind of house where you do all tasks without a mistake ({done} of {total}).',
+  needsNPoints: 'Needs {n} points in this branch',
+  resetSkills: 'Take all points back',
+  allPointsBack: 'You have all your points back.',
+  /* ---- Chat ---- */
+  listenBtn: 'Listen',
+  englishBtn: 'English',
+  tryAgain: 'Try again',
+  /* ---- Town / shops ---- */
+  aufWiedersehen: 'Auf Wiedersehen!',
+  youHaveNCoins: 'You have {n} coins.',
+  orderDiscount: 'Order correctly and you pay a quarter less.',
+  sellDiscount: 'Say it correctly and you get a quarter more.',
+  buyAnimalsBtn: 'Buy animals',
+  notNowBtn: 'Not now',
+  smithBuy: 'What would you like to buy? Say it correctly and you pay a quarter less.',
+  youOwnThis: 'You own this',
+  afterNBosses: 'After {n} bosses',
+  smithPaid: 'You paid {n} coins and put it on straight away. Change it in your bag, under Ausrüstung.',
+  /* ---- Travel ---- */
+  worldMapTitle: 'World map',
+  worldMapIntro:
+    'Your journey runs from A1 to B2. Beat each boss to open the next area, and return here to revisit earlier ones.',
+  closeMap: 'Close map',
+  ticketCounter: 'At the ticket counter',
+  ticketWant: 'You want to go to {city}. A ticket costs {price} coins, or half if you ask correctly.',
+  ticketChoose: 'Choose the correct German:',
+  ticketWelcome: 'Welcome to {city}! You paid {n} coins for the train.',
+  stampAndKnow: 'You have the stamp and know everyone here.',
+  stampMore: 'You have the stamp. {n} more people to meet.',
+  cityStamp: 'City stamp: {n} of 3 good chats.',
+  /* ---- Start / book tabs ---- */
+  workTab: 'Work',
+  courseTab: 'Course'
 });

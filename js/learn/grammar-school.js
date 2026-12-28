@@ -13,10 +13,10 @@ const topic = id => {
   },
   allTopics = () =>
     Object.keys(GRAMMAR).flatMap(k =>
-      GRAMMAR[k].map((t, i) => ({
+      GRAMMAR[k].map((topic, i) => ({
         id: k + '-' + i,
         k,
-        t
+        t: topic
       }))
     );
 const knownTopics = () => {

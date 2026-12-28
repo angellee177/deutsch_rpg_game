@@ -597,7 +597,7 @@ function askSentence() {
       got.map(i => `<button data-g="${i}">${mix[i]}</button>`).join('') +
       (got.length == mix.length ? `<b>${end}</b>` : '');
     $('bk').innerHTML = mix
-      .map((t, i) => (got.includes(i) ? '' : `<button data-b="${i}">${t}</button>`))
+      .map((w, i) => (got.includes(i) ? '' : `<button data-b="${i}">${w}</button>`))
       .join('');
     $('ck').disabled = got.length < mix.length;
     const move = (attribute, action) => {

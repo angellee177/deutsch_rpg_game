@@ -138,10 +138,10 @@ function showWares(msg) {
   screenMode = 'shop';
   say(s.ask, voiceOf(s.k));
   showPanel(
-    `<p class="who">${s.k}</p><p class="de" lang="de">${s.ask}</p><p>${s.ae} ${msg || s.note}</p><div class="opts">${id == 'farm' ? '<button id="job" class="go"><b>Auf dem Hof helfen</b><br><small>5 tasks, 4 coins for each right answer</small></button><button id="anb"><b>Tiere kaufen</b><br><small>Chickens, sheep and cows</small></button><button id="anm"><b>Meine Tiere</b><br><small>Look after your animals</small></button>' : ''}${s.it.map((i, k) => `<button data-k="${k}" ${state.gold < i[2] || owned(i) || (id == 'hair' && worn(i)) ? 'disabled' : ''}><b${i[5] == 'fx' ? ` lang="de">${i[4].replace(/^(der|die|das) | \(plural\)/g, '')}</b><br><small>${i[1]}</small>` : `>${i[1]}</b>`}<br><small>${owned(i) ? t('inWardrobe') : id == 'hair' && worn(i) ? t('yourLookNow') : i[2] + ' coins' + (i[7] && i[5] == 'fx' ? '. ' + i[7] : '')}</small></button>`).join('')}</div><p>You have ${state.gold} coins. Order correctly and you pay a quarter less.</p><button id="by">Auf Wiedersehen!</button>`,
+    `<p class="who">${s.k}</p><p class="de" lang="de">${s.ask}</p><p>${s.ae} ${msg || s.note}</p><div class="opts">${id == 'farm' ? `<button id="job" class="go"><b>Auf dem Hof helfen</b><br><small>${t('farmHelp')}</small></button><button id="anb"><b>Tiere kaufen</b><br><small>${t('buyAnimalsBtn')}</small></button><button id="anm"><b>Meine Tiere</b><br><small>${t('animalHome').split('.')[0]}</small></button>` : ''}${s.it.map((i, k) => `<button data-k="${k}" ${state.gold < i[2] || owned(i) || (id == 'hair' && worn(i)) ? 'disabled' : ''}><b${i[5] == 'fx' ? ` lang="de">${i[4].replace(/^(der|die|das) | \(plural\)/g, '')}</b><br><small>${i[1]}</small>` : `>${i[1]}</b>`}<br><small>${owned(i) ? t('inWardrobe') : id == 'hair' && worn(i) ? t('yourLookNow') : t('nCoins', { n: i[2] }) + (i[7] && i[5] == 'fx' ? '. ' + i[7] : '')}</small></button>`).join('')}</div><p>${t('youHaveNCoins', { n: state.gold })} ${t('orderDiscount')}</p><button id="by">${t('aufWiedersehen')}</button>`,
     {
       '#by': () => {
-        say('Auf Wiedersehen!');
+        say(t('aufWiedersehen'));
         explore();
       },
       '#anb': animalShop,
@@ -210,7 +210,7 @@ function market(msg) {
   const L = Object.keys(ITEMS).filter(k => itemCount(k) > 0);
   say('Was möchten Sie verkaufen?', voiceOf(SHOPS.sell.k));
   showPanel(
-    `<p class="who">${SHOPS.sell.k}</p><p class="de" lang="de">Was möchten Sie verkaufen?</p><p>${msg || t('whatToSell')}</p>${L.length ? `<div class="opts">${L.map(k => `<button data-k="${k}">${picture(k, 'small')}<b>${ITEMS[k][0]} x ${itemCount(k)}</b><br><small>${ITEMS[k][1]} coins each</small></button>`).join('')}</div>` : '<p>You have nothing to sell yet. Monsters drop items, and farm animals give eggs, wool and milk.</p>'}<p>You have ${state.gold} coins.</p><button id="by">Auf Wiedersehen!</button>`,
+    `<p class="who">${SHOPS.sell.k}</p><p class="de" lang="de">Was möchten Sie verkaufen?</p><p>${msg || t('whatToSell')}</p>${L.length ? `<div class="opts">${L.map(k => `<button data-k="${k}">${picture(k, 'small')}<b>${ITEMS[k][0]} x ${itemCount(k)}</b><br><small>${t('coinsEach', { n: ITEMS[k][1] })}</small></button>`).join('')}</div>` : `<p>${t('nothingToSell')}</p>`}<p>${t('youHaveNCoins', { n: state.gold })}</p><button id="by">${t('aufWiedersehen')}</button>`,
     {
       '#by': () => explore(),
       '[data-k]': e => {
@@ -218,12 +218,12 @@ function market(msg) {
           n = itemCount(k);
         if (n == 1) return sell(k, 1);
         showPanel(
-          `<p class="who">${ITEMS[k][0]}</p><p>You have ${n}. How many do you want to sell?</p><div class="row">${[
+          `<p class="who">${ITEMS[k][0]}</p><p>${t('youHaveN', { n })}</p><div class="row">${[
             ...new Set([1, Math.floor(n / 2), n])
           ]
             .filter(x => x > 0)
-            .map(x => `<button data-n="${x}">${x == n ? 'All ' + n : x}</button>`)
-            .join('')}<button id="bk">Back</button></div>`,
+            .map(x => `<button data-n="${x}">${x == n ? t('allN', { n }) : x}</button>`)
+            .join('')}<button id="bk">${t('back_')}</button></div>`,
           {
             '[data-n]': b => sell(k, +b.dataset.n),
             '#bk': () => market()
@@ -255,8 +255,8 @@ function sell(k, n) {
     }
   );
 }
-const animalsOf = t => state.an.filter(a => a.t == t),
-  productsReady = t => Math.min(animalsOf(t).length * 3, Math.floor((state.pd[t] || 0) / ANIMALS[t][3]));
+const animalsOf = ak => state.an.filter(a => a.t == ak),
+  productsReady = ak => Math.min(animalsOf(ak).length * 3, Math.floor((state.pd[ak] || 0) / ANIMALS[ak][3]));
 function barn(msg) {
   currentShop = 'farm';
   screenMode = 'shop';
@@ -267,33 +267,35 @@ function barn(msg) {
     `<p class="who">Meine Tiere</p><p class="de" lang="de">Hier wohnen deine Tiere.</p><p>${msg || t('animalHome')}</p>${
       state.an.length
         ? `<div class="opts">${Object.keys(ANIMALS)
-            .filter(t => animalsOf(t).length)
-            .map(t => {
-              const n = productsReady(t),
-                A = ANIMALS[t],
-                l = A[3] * (n + 1) - (state.pd[t] || 0);
-              return `<button data-t="${t}" class="${n ? 'go' : ''}" ${n ? '' : 'disabled'}><b>${animalsOf(t)
+            .filter(ak => animalsOf(ak).length)
+            .map(ak => {
+              const n = productsReady(ak),
+                A = ANIMALS[ak],
+                l = A[3] * (n + 1) - (state.pd[ak] || 0);
+              return `<button data-t="${ak}" class="${n ? 'go' : ''}" ${n ? '' : 'disabled'}><b>${animalsOf(
+                ak
+              )
                 .map(a => a.n)
                 .join(
                   ', '
-                )}</b><br><small>${n ? `Collect ${n} x ${ITEMS[A[4]][0]}` : `Next ${ITEMS[A[4]][0]} in ${Math.max(1, Math.ceil(l / animalsOf(t).length))} battles`}</small></button>`;
+                )}</b><br><small>${n ? `Collect ${n} x ${ITEMS[A[4]][0]}` : `Next ${ITEMS[A[4]][0]} in ${Math.max(1, Math.ceil(l / animalsOf(ak).length))} battles`}</small></button>`;
             })
             .join('')}</div>`
-        : '<p>You have no animals yet.</p>'
-    }<div class="row"><button id="buy">${t('buyAnimals')}</button><button id="fm2">${t('backToFarm')}</button><button id="by">${t('leave_')}</button></div>`,
+        : `<p>${t('noAnimalsYet')}</p>`
+    }<div class="row"><button id="buy">${t('buyAnimalsBtn')}</button><button id="fm2">${t('backToFarm')}</button><button id="by">${t('leave_')}</button></div>`,
     {
       '#by': () => explore(),
       '#fm2': () => showWares(),
       '#buy': animalShop,
       '[data-t]': e => {
-        const t = e.dataset.t,
-          n = productsReady(t),
-          A = ANIMALS[t],
-          q = ANIMAL_QUESTIONS.filter(c => c[4] == t),
+        const val = e.dataset.t,
+          n = productsReady(val),
+          A = ANIMALS[val],
+          q = ANIMAL_QUESTIONS.filter(c => c[4] == val),
           c = q[randomInt(q.length)],
           op = c[2].split('|');
         quiz(
-          animalsOf(t)[randomInt(animalsOf(t).length)].n,
+          animalsOf(val)[randomInt(animalsOf(val).length)].n,
           '',
           c[1],
           c[0],
@@ -301,7 +303,7 @@ function barn(msg) {
           c[3],
           c[0].replace('___', op[0]),
           y => {
-            state.pd[t] = 0;
+            state.pd[val] = 0;
             giveItem(A[4], n + !!y);
             save();
             barn(t('youCollected', { n: n + !!y, item: ITEMS[A[4]][0] }));
@@ -320,17 +322,17 @@ function animalShop(msg) {
       ANIMALS
     )
       .map(
-        ([t, A]) =>
-          `<button data-t="${t}" ${state.gold < A[2] || animalsOf(t).length > 2 ? 'disabled' : ''}><b>${A[1]} (${animalsOf(t).length} of 3)</b><br><small>${animalsOf(t).length > 2 ? t('pastureFull') : `${A[2]} coins. Gives 1 ${ITEMS[A[4]][0]} every ${A[3]} battles, worth ${ITEMS[A[4]][1]} coins`}</small></button>`
+        ([ak, A]) =>
+          `<button data-t="${ak}" ${state.gold < A[2] || animalsOf(ak).length > 2 ? 'disabled' : ''}><b>${A[1]} (${animalsOf(ak).length} of 3)</b><br><small>${animalsOf(ak).length > 2 ? t('pastureFull') : `${A[2]} coins. Gives 1 ${ITEMS[A[4]][0]} every ${A[3]} battles, worth ${ITEMS[A[4]][1]} coins`}</small></button>`
       )
       .join(
         ''
-      )}</div><p>You have ${state.gold} coins. Order correctly and you pay a quarter less.</p><div class="row"><button id="bk">Back</button></div>`,
+      )}</div><p>${t('youHaveNCoins', { n: state.gold })} ${t('orderDiscount')}</p><div class="row"><button id="bk">${t('back_')}</button></div>`,
     {
       '#bk': () => showWares(),
       '[data-t]': e => {
-        const t = e.dataset.t,
-          A = ANIMALS[t];
+        const val = e.dataset.t,
+          A = ANIMALS[val];
         quiz(
           s.k,
           '',
@@ -341,14 +343,14 @@ function animalShop(msg) {
           s.v.replace('___', A[0]),
           y => {
             const c = y ? Math.round(A[2] * 0.75) : A[2],
-              used = animalsOf(t).map(a => a.n),
+              used = animalsOf(val).map(a => a.n),
               n = A[5].find(x => !used.includes(x));
             state.gold -= c;
             state.an.push({
-              t,
+              t: val,
               n
             });
-            if (used.length == 0) state.pd[t] = 0;
+            if (used.length == 0) state.pd[val] = 0;
             beep(520, 660, 880);
             updateHud();
             save();
@@ -362,7 +364,7 @@ function animalShop(msg) {
 function home(msg) {
   screenMode = 'shop';
   showPanel(
-    `<p class="who">Mein Haus</p><p class="de" lang="de">Trautes Heim, Glück allein.</p><p>${msg || t('homeSweetHome')}</p><div class="opts"><button id="bed" class="go"><b>das Bett</b><br><small>Sleep and restore your HP</small></button><button id="war"><b>der Kleiderschrank</b><br><small>Change your clothes</small></button><button id="shf"><b>das Bücherregal</b><br><small>Open your word book</small></button><button id="by"><b>die Tür</b><br><small>Go outside</small></button></div>`,
+    `<p class="who">Mein Haus</p><p class="de" lang="de">Trautes Heim, Glück allein.</p><p>${msg || t('homeSweetHome')}</p><div class="opts"><button id="bed" class="go"><b>das Bett</b><br><small>${t('sleepRestore')}</small></button><button id="war"><b>der Kleiderschrank</b><br><small>${t('changeClothes')}</small></button><button id="shf"><b>das Bücherregal</b><br><small>${t('openWordBook')}</small></button><button id="by"><b>die Tür</b><br><small>${t('goOutside')}</small></button></div>`,
     {
       '#bed': () => {
         state.hp = maxHp();
@@ -385,7 +387,7 @@ function wardrobe() {
     ...SHOPS.mode.it.filter(owned).map(i => [i[0], i[1], i[5], i[6]])
   ];
   showPanel(
-    `<p class="who">Der Kleiderschrank</p><p class="de" lang="de">Was ziehst du heute an?</p><p>What are you wearing today?</p><div class="opts">${L.map((i, k) => `<button data-k="${k}" class="${state.lk[i[2]] == i[3] ? 'go' : ''}"><b>${i[1]}</b></button>`).join('')}</div><button id="bk">${t('closeWardrobe')}</button>`,
+    `<p class="who">Der Kleiderschrank</p><p class="de" lang="de">Was ziehst du heute an?</p><p>${t('wardrobeWearing')}</p><div class="opts">${L.map((i, k) => `<button data-k="${k}" class="${state.lk[i[2]] == i[3] ? 'go' : ''}"><b>${i[1]}</b></button>`).join('')}</div><button id="bk">${t('closeWardrobe')}</button>`,
     {
       '[data-k]': e => {
         const i = L[e.dataset.k];
@@ -406,7 +408,7 @@ function caveDoor() {
     t('caveWarning') + (state.deep ? ' ' + t('yourRecord', { n: state.deep }) : ''),
     [
       [t('enterCave'), () => (Object.keys(state.w).length ? delve(1) : explore(t('learnFirstCave')))],
-      ['Not now', () => explore()]
+      [t('notNowBtn'), () => explore()]
     ]
   );
 }
@@ -509,7 +511,7 @@ const leave = () => {
   placeHero();
 };
 /* Shop interiors */
-function drawShop(t) {
+function drawShop(tick) {
   const w = canvas.width,
     h = canvas.height,
     s = SHOPS[currentShop],
@@ -556,7 +558,7 @@ function drawShop(t) {
     }
     for (let i = 0; i < 36; i++)
       F(
-        ['#e63a5c', '#fff', '#3d8fd6', '#fff'][Math.floor((i + (still ? 0 : t / 160)) / 4) % 4],
+        ['#e63a5c', '#fff', '#3d8fd6', '#fff'][Math.floor((i + (still ? 0 : tick / 160)) / 4) % 4],
         w * 0.9 - 6,
         h * 0.1 + i,
         9,
@@ -641,7 +643,7 @@ function drawShop(t) {
   HOUSE_ROOMS[currentShop]?.(F, { w, h, y0, m, win, shelf });
   const hk = k,
     hx = currentShop == 'home' ? m - 7 * k : w * 0.3 - 7 * k,
-    bob = still ? 0 : Math.round(Math.sin(t / 420));
+    bob = still ? 0 : Math.round(Math.sin(tick / 420));
   if (s.k) {
     const kx = Math.round(m + w * 0.12 - 7 * k),
       ky = y0 + 4 - 16 * k + bob;

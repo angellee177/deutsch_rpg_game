@@ -175,12 +175,12 @@ function enterJungle(msg) {
   monsters = [];
   beasts = [];
   labels();
-  const spot = t => {
+  const spot = fn => {
       for (let i = 0; i < 400; i++) {
         const x = 1 + randomInt(JUNGLE_W - 2),
           y = 2 + randomInt(JUNGLE_H - 4);
         if (
-          (t ? t(x, y) : 1) &&
+          (fn ? fn(x, y) : 1) &&
           MAPS[JUNGLE].g[y][x] == '.' &&
           Math.abs(x - 5) + Math.abs(y - 24) > 7 &&
           !monsters.concat(beasts).some(o => o.x == x && o.y == y)
@@ -481,10 +481,10 @@ function newTreasure() {
     }
   }
 }
-const directionsTo = t => {
-  const M = JUNGLE_LANDMARKS[t.m],
-    dx = t.x - M[0],
-    dy = t.y - M[1];
+const directionsTo = loc => {
+  const M = JUNGLE_LANDMARKS[loc.m],
+    dx = loc.x - M[0],
+    dy = loc.y - M[1];
   return [
     `Geh ${M[2]} ${NUMBERS[Math.abs(dx)]} Schritte nach ${dx > 0 ? 'Osten' : 'Westen'} und dann ${NUMBERS[Math.abs(dy)]} Schritte nach ${dy > 0 ? 'Süden' : 'Norden'}. Grab dort!`,
     `From ${M[3]}, go ${Math.abs(dx)} steps ${dx > 0 ? 'east' : 'west'} and then ${Math.abs(dy)} steps ${dy > 0 ? 'south' : 'north'}. Dig there!`
@@ -694,12 +694,12 @@ function notebook() {
     };
   for (let y = 0; y < JUNGLE_H; y++)
     for (let x = 0; x < JUNGLE_W; x++) {
-      const t = MAPS[JUNGLE].g[y][x];
+      const tile = MAPS[JUNGLE].g[y][x];
       c.fillStyle = !seenCells[fogCell(x, y)]
         ? '#17352a'
-        : t >= '1' && t <= '4'
-          ? PLATE_COLOURS[t - 1][2]
-          : K[t] || '#8fce6a';
+        : tile >= '1' && tile <= '4'
+          ? PLATE_COLOURS[tile - 1][2]
+          : K[tile] || '#8fce6a';
       c.fillRect(x * 4, y * 4, 4, 4);
     }
   c.fillStyle = '#fff';

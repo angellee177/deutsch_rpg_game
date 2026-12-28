@@ -103,10 +103,10 @@ function goPlace(id) {
   walkPath = [];
   updateHud();
   quiz(
-    'Am Fahrkartenschalter',
+    t('ticketCounter'),
     'Guten Tag! Wohin möchten Sie fahren?',
-    `You want to go to ${n}. A ticket costs ${c.price} coins, or half if you ask correctly.`,
-    'Choose the correct German:',
+    t('ticketWant', { city: n, price: c.price }),
+    t('ticketChoose'),
     Q[i],
     [
       'Cities and countries without an article take nach.',
@@ -118,7 +118,7 @@ function goPlace(id) {
     y => {
       const p = Math.min(state.gold, y ? Math.ceil(c.price / 2) : c.price);
       state.gold -= p;
-      arrive(CITIES.indexOf(c), `Willkommen in ${n}! You paid ${p} coins for the train.`);
+      arrive(CITIES.indexOf(c), t('ticketWelcome', { city: n, n: p }));
     }
   );
 }
@@ -132,10 +132,10 @@ function arrive(i, msg) {
 const cityLeft = c => {
   const n = (state.ct[c.id] || []).length;
   return n >= c.people.length
-    ? 'You have the stamp and know everyone here.'
+    ? t('stampAndKnow')
     : n >= 3
-      ? `You have the stamp. ${c.people.length - n} more people to meet.`
-      : `City stamp: ${n} of 3 good chats.`;
+      ? t('stampMore', { n: c.people.length - n })
+      : t('cityStamp', { n });
 };
 function setKiosk() {
   const c = CITIES[state.a - FIRST_CITY];
@@ -174,16 +174,14 @@ function atlas() {
   walkPath = [];
   updateHud();
   showPanel(
-    `<p class="who">World map</p><p>Your journey runs from A1 to B2. Beat each boss to open the next area, and return here to revisit earlier ones.</p>${Object.keys(
-      STARTS
-    )
+    `<p class="who">${t('worldMapTitle')}</p><p>${t('worldMapIntro')}</p>${Object.keys(STARTS)
       .map(
         l =>
           `<div class="row" style="margin-bottom:8px"><span class="tag">${l}</span>${AREAS.map((A, a) => (LEVEL_OF_AREA[a] == l ? `<button data-a="${a}" class="${a == state.a ? 'go' : ''}" ${areaOpen(a) ? '' : 'disabled'}>${A.n}${state.b[a] ? ' (done)' : ''}</button>` : '')).join('')}</div>`
       )
       .join(
         ''
-      )}<div class="row" style="margin-bottom:8px"><span class="tag">Town</span><button data-a="9" class="${state.a == TOWN ? 'go' : ''}">Die Marktstadt</button></div><div class="row"><button id="x" class="go">Close map</button><button id="pl">Take the placement test</button></div>`,
+      )}<div class="row" style="margin-bottom:8px"><span class="tag">Town</span><button data-a="9" class="${state.a == TOWN ? 'go' : ''}">Die Marktstadt</button></div><div class="row"><button id="x" class="go">${t('closeMap')}</button><button id="pl">${t('takeTest')}</button></div>`,
     {
       '#pl': () => placementTest(1),
       '[data-a]': e => (+e.dataset.a == state.a ? explore() : travel(+e.dataset.a)),

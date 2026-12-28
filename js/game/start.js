@@ -94,8 +94,8 @@ canvas.addEventListener('pointermove', e => {
     l < 10 ? null : Math.abs(x) > Math.abs(y) ? (x > 0 ? 'right' : 'left') : y > 0 ? 'down' : 'up';
 });
 let dragged = 0;
-for (const t of ['pointerup', 'pointercancel'])
-  canvas.addEventListener(t, () => {
+for (const ev of ['pointerup', 'pointercancel'])
+  canvas.addEventListener(ev, () => {
     if (joystick) {
       dragged = joyEnd();
       setTimeout(() => (dragged = 0), 60);
@@ -119,8 +119,9 @@ function bookLv(l) {
     t('mistakes'),
     t('achievements')
   ];
+  const tabLabel = k => (k === 'Work' ? t('workTab') : k === 'Course' ? t('courseTab') : k);
   $('bl').innerHTML =
-    `<div class="row">${tabs.map(k => `<button data-k="${k}" class="${k == l ? 'go' : ''}" aria-pressed="${k == l}">${k}</button>`).join('')}</div>` +
+    `<div class="row">${tabs.map(k => `<button data-k="${k}" class="${k == l ? 'go' : ''}" aria-pressed="${k == l}">${tabLabel(k)}</button>`).join('')}</div>` +
     (l == t('achievements') && typeof badgesHtml === 'function' ? badgesHtml() : '') +
     (l == t('mistakes') && typeof mistakeJournal === 'function' ? mistakeJournal() : '') +
     (l == 'Course' ? '<div id="cp"></div>' : '') +

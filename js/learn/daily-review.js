@@ -7,10 +7,10 @@ const REVIEW_DAYS = [1, 3, 7, 14, 30, 60],
   },
   dgoal = () => state.dg;
 const dueWords = () => {
-  const t = day();
+  const today = day();
   return Object.keys(state.w)
     .map(i => WORDS[i])
-    .filter(w => w && (state.w[w.i].n ?? 0) <= t)
+    .filter(w => w && (state.w[w.i].n ?? 0) <= today)
     .sort((a, b) => {
       const x = state.w[a.i],
         y = state.w[b.i];

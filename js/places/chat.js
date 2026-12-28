@@ -65,7 +65,7 @@ function freeChat(n, opener) {
     busy: false
   };
   showPanel(
-    `<div class="chatlog" id="cl" aria-live="polite"></div><p class="sm" id="vs" role="status" hidden></p>${answerField(t('speakOrType'), 'Send')}<div id="ch"><div class="row tools">${opener ? '<button id="cq">Show me 3 replies</button>' : ''}</div><p class="sm">${n.n} corrects your German as you talk. This uses your Claude allowance.</p></div>`,
+    `<div class="chatlog" id="cl" aria-live="polite"></div><p class="sm" id="vs" role="status" hidden></p>${answerField(t('speakOrType'), t('sendBtn'))}<div id="ch"><div class="row tools">${opener ? `<button id="cq">${t('showReplies')}</button>` : ''}</div><p class="sm">${t('chatUsesAllowance', { name: n.n })}</p></div>`,
     {
       '#cq': () => {
         leaveChat();
@@ -73,7 +73,7 @@ function freeChat(n, opener) {
       }
     }
   );
-  $('ts').insertAdjacentHTML('afterend', '<button type="button" id="ce">Say goodbye</button>');
+  $('ts').insertAdjacentHTML('afterend', `<button type="button" id="ce">${t('sayGoodbye')}</button>`);
   $('ce').onclick = endChat;
   personSays(first[0], first[1]);
   prepareVoice(chat.voice);
@@ -95,16 +95,16 @@ function addToLog(html, className) {
 function personSays(de, en) {
   const { voice } = chat;
   const d = addToLog(
-    `<b>${escapeHtml(chat.person.n)}</b><span lang="de">${escapeHtml(de)}</span>${en ? `<small class="tr" ${state.st.en ? '' : 'hidden'}>${escapeHtml(en)}</small>` : ''}<div class="row"><button>Listen</button>${en ? `<button aria-pressed="${!!state.st.en}">English</button>` : ''}</div>`,
+    `<b>${escapeHtml(chat.person.n)}</b><span lang="de">${escapeHtml(de)}</span>${en ? `<small class="tr" ${state.st.en ? '' : 'hidden'}>${escapeHtml(en)}</small>` : ''}<div class="row"><button>${t('listenBtn')}</button>${en ? `<button aria-pressed="${!!state.st.en}">${t('englishBtn')}</button>` : ''}</div>`,
     'bb'
   );
-  const [listen, translate] = d.querySelectorAll('button');
-  listen.onclick = () => say(de, voice);
+  const [listenEl, translate] = d.querySelectorAll('button');
+  listenEl.onclick = () => say(de, voice);
   if (translate)
     translate.onclick = () => {
-      const t = d.querySelector('.tr');
-      t.hidden = !t.hidden;
-      translate.setAttribute('aria-pressed', !t.hidden);
+      const tr = d.querySelector('.tr');
+      tr.hidden = !tr.hidden;
+      translate.setAttribute('aria-pressed', !tr.hidden);
     };
   say(de, voice);
 }
@@ -175,7 +175,7 @@ async function askPerson(c, text, spokenNow) {
     waiting.remove();
     if (chat != c || e?.code == 'cancelled') return;
     busy(false);
-    const d = addToLog(`<p class="fb n">${errorText(e)}</p><button>Try again</button>`, 'help');
+    const d = addToLog(`<p class="fb n">${errorText(e)}</p><button>${t('tryAgain')}</button>`, 'help');
     d.querySelector('button').onclick = () => {
       d.remove();
       askPerson(c, text, spokenNow);
@@ -205,12 +205,12 @@ function endChat() {
     done = () => finishChat(c.person, c.good > 1, coins, t('answerTwice'));
   if (!c.fixes.length) return done();
   showPanel(
-    `<p class="who">What ${c.person.n} taught you</p>${c.fixes
+    `<p class="who">${t('whatTaughtYou', { name: c.person.n })}</p>${c.fixes
       .map(
         ([said, better, why], i) =>
           `<div class="help"><s lang="de">${escapeHtml(said)}</s><br><b lang="de">${escapeHtml(better)}</b> <button data-f="${i}">Listen</button>${why ? `<p>${escapeHtml(why)}</p>` : ''}</div>`
       )
-      .join('')}<p>Say each corrected sentence aloud once.</p><button class="go" id="cd">Continue</button>`,
+      .join('')}<p>${t('sayCorrectedAloud')}</p><button class="go" id="cd">${t('continue_')}</button>`,
     { '[data-f]': b => say(c.fixes[b.dataset.f][1], c.voice), '#cd': done }
   );
 }

@@ -47,10 +47,9 @@ function gearPage(message = '') {
       worn
         .map(k => GEAR[k].text)
         .filter((_, i) => GEAR[worn[i]].price)
-        .map(t => `<p>${t}</p>`)
-        .join('') ||
-      '<p>No bonuses yet. Buy equipment from the smith in Die Marktstadt, Die Stadt or a city.</p>'
-    }<p class="sm">Max HP ${maxHp()}. You have ${state.gold} coins.</p></div></div>${Object.entries(
+        .map(txt => `<p>${txt}</p>`)
+        .join('') || `<p>${t('noBonusesYet')}</p>`
+    }<p class="sm">${t('maxHpCoins', { hp: maxHp(), coins: state.gold })}</p></div></div>${Object.entries(
       GEAR_SLOTS
     )
       .map(
@@ -62,7 +61,7 @@ function gearPage(message = '') {
                 k =>
                   `<button data-g="${k}" aria-pressed="${state.eq[slot] == k}" class="${state.eq[slot] == k ? 'go' : ''}">${gearImage(k)}<span><b lang="de">${colourArticle(gearName(k))}</b><small>${GEAR[k].en}</small><small>${GEAR[k].text}</small></span></button>`
               )
-              .join('') || '<p>You do not own a charm yet.</p>'
+              .join('') || `<p>${t('noCharmYet')}</p>`
           }</div>`
       )
       .join('')}`,
@@ -135,7 +134,7 @@ function drawGear(g, x, y, k) {
 function skillPage(message = '') {
   const left = skillPoints();
   overlay(
-    `${heroTabs(2)}${message ? `<p class="fb y" role="status">${message}</p>` : ''}<p><b>${left} ${left == 1 ? 'point' : 'points'} to spend.</b> You get one for every level, and one for each kind of house where you do all tasks without a mistake (${Object.keys(state.hs).length} of ${Object.keys(HOUSES).length - 1}).</p><div class="branches">${Object.values(
+    `${heroTabs(2)}${message ? `<p class="fb y" role="status">${message}</p>` : ''}<p><b>${t('pointsToSpend', { n: left, label: left == 1 ? t('pointLabel') : t('pointsLabel') })}</b> ${t('skillPointInfo', { done: Object.keys(state.hs).length, total: Object.keys(HOUSES).length - 1 })}</p><div class="branches">${Object.values(
       SKILLS
     )
       .map(b => {
@@ -144,13 +143,13 @@ function skillPage(message = '') {
           .map(([id, name, de, en, max, need]) => {
             const have = rank(id),
               locked = spent < need;
-            return `<button data-k="${id}" class="skill" ${have >= max || locked || !left ? 'disabled' : ''}><b lang="de">${name}</b><span class="dots" role="img" aria-label="Rank ${have} of ${max}">${Array.from({ length: max }, (_, i) => `<i class="${i < have ? 'on' : ''}"></i>`).join('')}</span><span lang="de">${de}</span><small>${en}</small>${locked ? `<small>Needs ${need} points in this branch</small>` : ''}</button>`;
+            return `<button data-k="${id}" class="skill" ${have >= max || locked || !left ? 'disabled' : ''}><b lang="de">${name}</b><span class="dots" role="img" aria-label="Rank ${have} of ${max}">${Array.from({ length: max }, (_, i) => `<i class="${i < have ? 'on' : ''}"></i>`).join('')}</span><span lang="de">${de}</span><small>${en}</small>${locked ? `<small>${t('needsNPoints', { n: need })}</small>` : ''}</button>`;
           })
           .join('')}</section>`;
       })
       .join(
         ''
-      )}</div>${skillPointsSpent() ? '<button id="sr">Neu verteilen (take all points back)</button>' : ''}`,
+      )}</div>${skillPointsSpent() ? `<button id="sr">Neu verteilen (${t('resetSkills')})</button>` : ''}`,
     {
       ...heroTabEvents,
       '[data-k]': b => {
@@ -168,7 +167,7 @@ function skillPage(message = '') {
         state.hp = Math.min(state.hp, maxHp());
         updateHud();
         save();
-        skillPage('You have all your points back.');
+        skillPage(t('allPointsBack'));
       }
     }
   );
@@ -181,7 +180,7 @@ function smithy(message = '') {
   const s = SHOPS.schmied;
   say('Was möchtest du kaufen?', voiceOf(s.k));
   showPanel(
-    `<p class="who">${s.k}</p><p class="de" lang="de">Was möchtest du kaufen?</p><p>${message || 'What would you like to buy? Say it correctly and you pay a quarter less.'}</p>${Object.entries(
+    `<p class="who">${s.k}</p><p class="de" lang="de">Was möchtest du kaufen?</p><p>${message || t('smithBuy')}</p>${Object.entries(
       GEAR_SLOTS
     )
       .map(
@@ -191,14 +190,16 @@ function smithy(message = '') {
             .map(k => {
               const o = GEAR[k],
                 locked = (o.need || 0) > bossesBeaten();
-              return `<button data-g="${k}" ${ownsGear(k) || locked || state.gold < o.price ? 'disabled' : ''}>${gearImage(k)}<span><b>${o.en}</b><small>${o.text}</small><small>${ownsGear(k) ? 'You own this' : locked ? `After ${o.need} bosses` : o.price + ' coins'}</small></span></button>`;
+              return `<button data-g="${k}" ${ownsGear(k) || locked || state.gold < o.price ? 'disabled' : ''}>${gearImage(k)}<span><b>${o.en}</b><small>${o.text}</small><small>${ownsGear(k) ? t('youOwnThis') : locked ? t('afterNBosses', { n: o.need }) : t('nCoins', { n: o.price })}</small></span></button>`;
             })
             .join('')}</div>`
       )
-      .join('')}<p>You have ${state.gold} coins.</p><button id="by">Auf Wiedersehen!</button>`,
+      .join(
+        ''
+      )}<p>${t('youHaveNCoins', { n: state.gold })}</p><button id="by">${t('aufWiedersehen')}</button>`,
     {
       '#by': () => {
-        say('Auf Wiedersehen!');
+        say(t('aufWiedersehen'));
         explore();
       },
       '[data-g]': b => buyGear(b.dataset.g)
@@ -226,7 +227,7 @@ function buyGear(k) {
       state.eq[o.slot] = k;
       addCoins(-cost);
       beep(520, 660, 880);
-      smithy(`You paid ${cost} coins and put it on straight away. Change it in your bag, under Ausrüstung.`);
+      smithy(t('smithPaid', { n: cost }));
     }
   );
 }

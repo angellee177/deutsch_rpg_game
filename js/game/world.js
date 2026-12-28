@@ -132,8 +132,8 @@ const thingAt = (x, y) => {
 /* Tiles that cannot be walked on */
 const SOLID = 'TS~HPKWOVCG<>ZMLbfvqclunmkpDdyhoexjr';
 const isFree = (x, y) => {
-  const t = MAPS[state.a].g[y]?.[x];
-  return t && !SOLID.includes(t) && !thingAt(x, y);
+  const tile = MAPS[state.a].g[y]?.[x];
+  return tile && !SOLID.includes(tile) && !thingAt(x, y);
 };
 function useThing(o) {
   if (o.npc >= 0) return talkTo(o.npc);

@@ -17,7 +17,7 @@ function spawnGroundItems(a) {
     { kind: 'herb', weight: 3, label: t('foundHerb'), emoji: '🌿' },
     { kind: 'word', weight: 2, label: t('foundWord', { word: '' }), emoji: '📜' }
   ];
-  const totalWeight = types.reduce((s, t) => s + t.weight, 0);
+  const totalWeight = types.reduce((s, typ) => s + typ.weight, 0);
   for (let i = 0; i < count; i++) {
     // Find a random free tile
     for (let tries = 0; tries < 50; tries++) {
@@ -30,10 +30,10 @@ function spawnGroundItems(a) {
       // Pick type by weight
       let r = Math.random() * totalWeight;
       let type = types[0];
-      for (const t of types) {
-        r -= t.weight;
+      for (const typ of types) {
+        r -= typ.weight;
         if (r <= 0) {
-          type = t;
+          type = typ;
           break;
         }
       }

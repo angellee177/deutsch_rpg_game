@@ -1,8 +1,8 @@
 /* ---------- Exam practice: Lesen and Hören ---------- S.xr: task -> best number of right answers */
 const EXAM_COINS = 10;
 const EXAM_TASKS = [
-  ...READING_TASKS.map((t, i) => ({ ...t, id: 'L' + i })),
-  ...LISTENING_TASKS.map((t, i) => ({ ...t, id: 'H' + i }))
+  ...READING_TASKS.map((task, i) => ({ ...task, id: 'L' + i })),
+  ...LISTENING_TASKS.map((task, i) => ({ ...task, id: 'H' + i }))
 ];
 const isListening = task => task.id[0] == 'H';
 function examPractice() {
