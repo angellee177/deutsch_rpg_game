@@ -1,5 +1,5 @@
 /* ---------- New sentences in a character's voice ----------
-   Answers from Claude are different every time, so nobody can record them. voices/worker.js makes the sound in the browser
+   Dynamic answers are different every time, so nobody can record them. voices/worker.js makes the sound in the browser
    with the same speaker as the recordings: a character always sounds the same. The first time it downloads the speaker
    (18 MB for women, 29 MB for men); after that a sentence takes a second or less. */
 const liveVoice = {
@@ -14,8 +14,10 @@ const liveVoice = {
 const LIVE_PATIENCE = 90000,
   LIVE_MEMORY = 24, // sentences kept for the Listen button
   LIVE_SIZE = { eva: 17.9, karlsson: 28.7 }; // MB, with everything a voice needs
-const canSpeakLive = who =>
-  VOICES[who].model != 'thorsten' && !liveVoice.broken && location.protocol != 'file:';
+/* thorsten has recordings only (no ONNX in voices/), so live synthesis uses karlsson instead */
+const LIVE_PROXY = { thorsten: 'karlsson' };
+const liveModel = model => LIVE_PROXY[model] || model;
+const canSpeakLive = who => !liveVoice.broken && location.protocol != 'file:';
 
 function liveWorker() {
   if (liveVoice.worker) return liveVoice.worker;
@@ -42,7 +44,7 @@ function giveUpLive(reason) {
 }
 /* Called when a chat opens, so the voice is there for the first answer */
 function prepareVoice(who) {
-  const { model } = VOICES[who];
+  const model = liveModel(VOICES[who].model);
   if (!canSpeakLive(who) || liveVoice.ready[model]) return;
   try {
     liveWorker().postMessage({ voice: model });
@@ -64,7 +66,8 @@ function showVoiceStatus(model) {
 /* The bytes of a sound file with this sentence */
 async function liveSentence(text, who) {
   const key = who + '|' + text,
-    { model, pitch } = VOICES[who];
+    { pitch } = VOICES[who],
+    model = liveModel(VOICES[who].model);
   if (!liveVoice.made.has(key)) {
     const id = liveVoice.next++,
       answer = new Promise((yes, no) => liveVoice.waiting.set(id, { yes, no }));
