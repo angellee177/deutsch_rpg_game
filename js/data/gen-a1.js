@@ -484,14 +484,40 @@ GEN.A1 = [
     bank: [
       {
         answer: 'Ich stehe morgen früher auf',
+        alt: ['Morgen stehe ich früher auf'],
         inf: 'aufstehen',
         en: 'I get up earlier tomorrow.'
       },
-      { answer: 'Ich kaufe morgen ein', inf: 'einkaufen', en: 'I shop tomorrow.' },
-      { answer: 'Ich rufe dich morgen an', inf: 'anrufen', en: 'I call you tomorrow.' },
-      { answer: 'Ich fange morgen an', inf: 'anfangen', en: 'I start tomorrow.' },
-      { answer: 'Ich komme morgen mit', inf: 'mitkommen', en: 'I come along tomorrow.' },
-      { answer: 'Ich räume morgen auf', inf: 'aufräumen', en: 'I tidy up tomorrow.' }
+      {
+        answer: 'Ich kaufe morgen ein',
+        alt: ['Morgen kaufe ich ein'],
+        inf: 'einkaufen',
+        en: 'I shop tomorrow.'
+      },
+      {
+        answer: 'Ich rufe dich morgen an',
+        alt: ['Morgen rufe ich dich an'],
+        inf: 'anrufen',
+        en: 'I call you tomorrow.'
+      },
+      {
+        answer: 'Ich fange morgen an',
+        alt: ['Morgen fange ich an'],
+        inf: 'anfangen',
+        en: 'I start tomorrow.'
+      },
+      {
+        answer: 'Ich komme morgen mit',
+        alt: ['Morgen komme ich mit'],
+        inf: 'mitkommen',
+        en: 'I come along tomorrow.'
+      },
+      {
+        answer: 'Ich räume morgen auf',
+        alt: ['Morgen räume ich auf'],
+        inf: 'aufräumen',
+        en: 'I tidy up tomorrow.'
+      }
     ],
     hint: item => item.answer.split(' ').slice(0, 2).join(' '),
     tip: item => `<b>${item.inf}</b>: <i>${item.answer}</i>`
@@ -886,7 +912,7 @@ GEN.A1 = [
     tpl: 'Translate: "{en}"',
     en: 'Write the German sentence.',
     bank: [
-      { answer: 'Ich wohne in Berlin', en: 'I live in Berlin.' },
+      { answer: 'Ich wohne in Berlin', alt: ['Ich lebe in Berlin'], en: 'I live in Berlin.' },
       { answer: 'Ich komme aus Deutschland', en: 'I come from Germany.' },
       { answer: 'Ich bin zwanzig Jahre alt', en: 'I am twenty years old.' },
       { answer: 'Ich lerne Deutsch', en: 'I learn German.' },
@@ -904,10 +930,14 @@ GEN.A1 = [
     tpl: 'Write the question: "{en}" (formal)',
     en: 'Write the German question.',
     bank: [
-      { answer: 'Wie heißen Sie', en: 'What is your name?' },
-      { answer: 'Wo wohnen Sie', en: 'Where do you live?' },
-      { answer: 'Woher kommen Sie', en: 'Where do you come from?' },
-      { answer: 'Was machen Sie beruflich', en: 'What do you do for work?' },
+      { answer: 'Wie heißen Sie', alt: ['Wie ist Ihr Name'], en: 'What is your name?' },
+      { answer: 'Wo wohnen Sie', alt: ['Wo leben Sie'], en: 'Where do you live?' },
+      { answer: 'Woher kommen Sie', alt: ['Wo kommen Sie her'], en: 'Where do you come from?' },
+      {
+        answer: 'Was machen Sie beruflich',
+        alt: ['Was sind Sie von Beruf', 'Was ist Ihr Beruf', 'Was arbeiten Sie'],
+        en: 'What do you do for work?'
+      },
       { answer: 'Wie alt sind Sie', en: 'How old are you?' },
       { answer: 'Haben Sie Kinder', en: 'Do you have children?' }
     ],

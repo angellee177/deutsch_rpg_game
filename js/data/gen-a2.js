@@ -975,7 +975,7 @@ GEN.A2 = [
     bank: [
       { answer: 'Berlin ist größer als Hamburg', en: 'Berlin is bigger than Hamburg.' },
       { answer: 'München ist schöner als Frankfurt', en: 'Munich is more beautiful than Frankfurt.' },
-      { answer: 'Der Sommer ist wärmer als der Winter', en: 'Summer is wärmer than winter.' },
+      { answer: 'Der Sommer ist wärmer als der Winter', en: 'Summer is warmer than winter.' },
       { answer: 'Ein Auto ist schneller als ein Fahrrad', en: 'A car is faster than a bicycle.' },
       { answer: 'Deutsch ist schwerer als Englisch', en: 'German is harder than English.' },
       { answer: 'Ein Haus ist teurer als eine Wohnung', en: 'A house is more expensive than an apartment.' }

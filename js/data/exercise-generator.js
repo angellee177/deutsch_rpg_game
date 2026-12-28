@@ -117,7 +117,9 @@ function generateStrong(area) {
             .replace(/ß/g, 'ss')
             .replace(/\s+/g, ' ')
             .trim();
-        return { right: norm(a) === norm(correct) };
+        const na = norm(a);
+        const accepted = [correct, ...(item.alt || [])];
+        return { right: accepted.some(c => norm(c) === na) };
       },
       hint: tmpl.hint ? tmpl.hint(item) : correct.slice(0, 2),
       explain: `${speak}<br>${english ? english + '<br>' : ''}${tmpl.tip(item)}`,
