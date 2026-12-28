@@ -330,12 +330,12 @@ GEN.A2 = [
   },
 
   /* ================================================================
-     6. Nebensatze weil/dass/wenn/ob — verb to end
+     6. Nebensätze weil/dass/wenn/ob — verb to end
      ================================================================ */
   {
     skill: 'grammatik',
     d: 'quick',
-    p: 'Nebensatze (weil/dass/wenn/ob)',
+    p: 'Nebensätze (weil/dass/wenn/ob)',
     f: 'answer',
     tpl: 'Ich bleibe zu Hause, ___ ich krank bin.',
     en: 'I stay at home because I am sick.',
@@ -356,7 +356,7 @@ GEN.A2 = [
   {
     skill: 'grammatik',
     d: 'quick',
-    p: 'Nebensatze (weil/dass/wenn/ob)',
+    p: 'Nebensätze (weil/dass/wenn/ob)',
     f: 'answer',
     tpl: '{sent}',
     en: '{enSent}',
@@ -401,24 +401,60 @@ GEN.A2 = [
   {
     skill: 'grammatik',
     d: 'strong',
-    p: 'Nebensatze (weil/dass/wenn/ob)',
+    p: 'Nebensätze (weil/dass/wenn/ob)',
     f: 'answer',
-    tpl: 'Ich bin glücklich, weil ich heute frei ___. (haben)',
-    en: 'I am happy because I have today off.',
+    tpl: '{sent} ({inf})',
+    en: '{en}',
     bank: [
-      { answer: 'habe', conj: 'weil' },
-      { answer: 'bin', conj: 'weil' },
-      { answer: 'kann', conj: 'wenn' },
-      { answer: 'muss', conj: 'dass' },
-      { answer: 'komme', conj: 'wenn' },
-      { answer: 'lerne', conj: 'weil' }
+      {
+        answer: 'habe',
+        sent: 'Ich bin glücklich, weil ich heute frei ___.',
+        inf: 'haben',
+        en: 'I am happy because I have today off.',
+        conj: 'weil'
+      },
+      {
+        answer: 'bin',
+        sent: 'Sie sagt, dass sie müde ___.',
+        inf: 'sein',
+        en: 'She says that she is tired.',
+        conj: 'dass'
+      },
+      {
+        answer: 'kann',
+        sent: 'Er fragt, ob er mitkommen ___.',
+        inf: 'können',
+        en: 'He asks if he can come along.',
+        conj: 'ob'
+      },
+      {
+        answer: 'muss',
+        sent: 'Ich bleibe, weil ich arbeiten ___.',
+        inf: 'müssen',
+        en: 'I stay because I have to work.',
+        conj: 'weil'
+      },
+      {
+        answer: 'komme',
+        sent: 'Ich rufe an, wenn ich später ___.',
+        inf: 'kommen',
+        en: "I'll call if I come later.",
+        conj: 'wenn'
+      },
+      {
+        answer: 'lerne',
+        sent: 'Sie weiß, dass ich Deutsch ___.',
+        inf: 'lernen',
+        en: 'She knows that I learn German.',
+        conj: 'dass'
+      }
     ],
     tip: item => `In a <b>${item.conj}</b>-clause, the verb goes to the END: <i>${item.answer}</i>`
   },
   {
     skill: 'horen',
     d: 'quick',
-    p: 'Nebensatze (weil/dass/wenn/ob)',
+    p: 'Nebensätze (weil/dass/wenn/ob)',
     f: 'answer',
     tpl: 'Ich bleibe zu Hause, ___ ich krank bin.',
     en: 'Which conjunction did you hear?',
@@ -950,7 +986,7 @@ GEN.A2 = [
   {
     skill: 'schreiben',
     d: 'strong',
-    p: 'Nebensatze schreiben',
+    p: 'Nebensätze schreiben',
     f: 'answer',
     tpl: 'Complete: "Ich lerne Deutsch, weil ich in Deutschland ___ möchte." (leben)',
     en: 'Write the verb at the end of the clause.',
