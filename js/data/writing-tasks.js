@@ -2,16 +2,19 @@
    The exercise types of a workbook, with sentences written for this game.
    One line is: kind | task | answer (other right answers after " / ") | reason
    A task with ___ is a gap, and the word in brackets shows what to put there. Other tasks want a whole sentence or word. */
-const WRITING_KINDS = {
-  form: 'Write the verb in the right form',
-  ending: 'Complete the word in brackets with the right ending',
-  prep: 'Write the missing preposition',
-  join: 'Join the sentences with the word in brackets',
-  change: 'Rewrite the sentence',
-  fix: 'Find the mistake and write the whole sentence correctly',
-  opposite: 'Write the opposite',
-  word: 'Which word is it? Write nouns with der, die or das'
+const _WRITING_KIND_KEYS = {
+  form: 'write.form',
+  ending: 'write.ending',
+  prep: 'write.prep',
+  join: 'write.join',
+  change: 'write.change',
+  fix: 'write.fix',
+  opposite: 'write.opposite',
+  word: 'write.word'
 };
+const WRITING_KINDS = new Proxy(_WRITING_KIND_KEYS, {
+  get: (obj, key) => (key in obj ? (typeof t === 'function' ? t(obj[key]) : obj[key]) : undefined)
+});
 const WRITING_TASKS = {
   A1: `form|Lena ___ gern Brot. (essen)|isst|essen: ich esse, du isst, sie isst.
 form|___ du heute mit dem Bus? (fahren)|Fährst|fahren changes a to ä: du fährst. It starts the question, so it has a capital.

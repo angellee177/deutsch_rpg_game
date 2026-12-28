@@ -2,15 +2,15 @@
    Each question shows itself with present() and ends with result(). battle.miss ends it as a wrong answer when time runs out. */
 const heading = label =>
     battle.blocking
-      ? `<p class="strike">${battle.n} attacks! Answer to block.</p><p>${label}</p>`
+      ? `<p class="strike">${t('monsterAttacks', { n: battle.n })}</p><p>${label}</p>`
       : `<p>${label}</p>`,
-  reviewTag = (on, text = 'Review word') => (on ? `<span class="tag">${text}</span> ` : ''),
+  reviewTag = (on, text) => (on ? `<span class="tag">${text || t('reviewWord')}</span> ` : ''),
   ruleOf = key => battle.rule[key];
 const useGlass = (e, reveal) => {
   if (!state.lup) return;
   state.lup--;
   reveal();
-  e.textContent = `Magnifying glass (${state.lup})`;
+  e.textContent = t('glassCount', { n: state.lup });
   e.disabled = true;
   save();
 };
@@ -18,14 +18,14 @@ const useGlass = (e, reveal) => {
 const toolButtons = glass =>
   battle.blocking
     ? ''
-    : `<div class="row tools"><button id="pt" ${state.pot ? '' : 'disabled'}>Potion (${state.pot})</button>${glass ? `<button id="lp" ${state.lup ? '' : 'disabled'}>Magnifying glass (${state.lup})</button>` : ''}${battle.boss ? '' : '<button id="fl">Run away</button>'}</div>`;
+    : `<div class="row tools"><button id="pt" ${state.pot ? '' : 'disabled'}>${t('potionCount', { n: state.pot })}</button>${glass ? `<button id="lp" ${state.lup ? '' : 'disabled'}>${t('glassCount', { n: state.lup })}</button>` : ''}${battle.boss ? '' : `<button id="fl">${t('runAway')}</button>`}</div>`;
 const toolEvents = reveal => ({
   '#pt': e => {
     potion();
-    e.textContent = `Potion (${state.pot})`;
+    e.textContent = t('potionCount', { n: state.pot });
     e.disabled = !state.pot;
   },
-  '#fl': () => explore('You got away.'),
+  '#fl': () => explore(t('gotAway')),
   '#lp': e => useGlass(e, reveal)
 });
 const answerButtons = () => [...panelBox.querySelectorAll('.opts button')];
@@ -267,7 +267,7 @@ function askNewWord(chapter) {
   const w = WORDS[unknown[randomInt(unknown.length)]],
     others = shuffle(WORDS.filter(z => z.k == w.k && z.i != w.i && z.id != w.id));
   askChoice({
-    label: `<span class="tag">New word</span> ${chapterName(chapter)}. What could it mean? A wrong guess costs nothing.`,
+    label: `<span class="tag">${t('newWordTag')}</span> ${chapterName(chapter)}. ${t('wrongGuessFree')}`,
     big: `<div class="word" lang="de">${wordHtml(w)}</div>`,
     options: shuffle([w, ...others.slice(0, 3)]).map(z => z.id),
     ok: w.id,
@@ -292,7 +292,7 @@ function askExamText(chapter) {
     text = `<p class="examtext" lang="de">${task.text}</p>`,
     hear = isListening(task);
   askChoice({
-    label: hear ? 'Listen, then answer' : 'Read, then answer',
+    label: hear ? t('listenThenAnswer') : t('readThenAnswer'),
     big: `${hear ? '<button id="sp">Play again</button>' : text}<p class="de" lang="de">${question}</p>`,
     options: shuffle(answers),
     ok: answers[0],
@@ -319,42 +319,40 @@ function askWord() {
   if (r.s > 0) kinds.push('id', 'id');
   if (w.art) kinds.push('art', 'art');
   if (canHear(w.full) && state.snd && r.s > 0) kinds.push('ear');
-  const t = kinds[randomInt(kinds.length)],
+  const kind = kinds[randomInt(kinds.length)],
     base = { word: w, explain: `${wordHtml(w)} = ${w.id}` },
     tag = reviewTag(r.p);
-  if (t == 'art')
+  if (kind == 'art')
     return askChoice({
       ...base,
-      label: `${tag}Choose the article for "${w.id}"`,
+      label: `${tag}${t('chooseArticleFor', { word: w.id })}`,
       big: `<div class="word" lang="de"><span aria-label="article">___</span> ${w.de}</div>`,
       options: ['der', 'die', 'das'],
       ok: w.art,
       layout: 'three',
       optionClass: 1
     });
-  const f = t == 'id' ? 'full' : 'id',
+  const f = kind == 'id' ? 'full' : 'id',
     others = shuffle(WORDS.filter(z => z.k == w.k && z.i != w.i && z.id != w.id)),
-    eaten = ruleOf('letters') && t == 'de';
+    eaten = ruleOf('letters') && kind == 'de';
   others.sort((a, b) => !!state.w[b.i] - !!state.w[a.i]);
   const shown =
-    t == 'id'
+    kind == 'id'
       ? w.id
-      : t == 'ear'
-        ? '<button id="sp">Play again</button>'
+      : kind == 'ear'
+        ? `<button id="sp">${t('playAgain')}</button>`
         : eaten
           ? wordHtml({ ...w, de: eatLetters(w.de) })
           : wordHtml(w);
   askChoice({
     ...base,
-    label:
-      tag +
-      { id: 'What is it in German?', ear: 'Listen, then choose the meaning', de: 'What does it mean?' }[t],
-    big: `<div class="word" lang="${t == 'id' ? 'en' : 'de'}">${shown}</div>`,
+    label: tag + { id: t('whatIsInGerman'), ear: t('listenThenChoose'), de: t('whatDoesItMean') }[kind],
+    big: `<div class="word" lang="${kind == 'id' ? 'en' : 'de'}">${shown}</div>`,
     options: shuffle([w, ...others.slice(0, 3)]).map(z => z[f]),
     ok: w[f],
     events: { '#sp': () => say(w.full) }
   });
-  if (t != 'id' && !eaten) say(w.full);
+  if (kind != 'id' && !eaten) say(w.full);
 }
 /* Plural of a learned noun, with wrong endings that look possible */
 function askPlural() {
@@ -376,7 +374,7 @@ function askPlural() {
       um + (E ? 'r' : 'er')
     ].filter((x, i, a) => x != w.pl && a.indexOf(x) == i);
   askChoice({
-    label: `${reviewTag(state.w[i].p)}Choose the plural of "${d}" (${w.id})`,
+    label: `${reviewTag(state.w[i].p)}${t('choosePluralOf', { word: d, meaning: w.id })}`,
     big: '<div class="word" lang="de">viele ___</div>',
     options: shuffle([
       w.pl,
@@ -403,14 +401,14 @@ function askFindMistake() {
     o = pool[randomInt(pool.length)],
     i = o.n[randomInt(o.n.length)],
     good = o.t[i].replace(/[.,?!]/g, ''),
-    t = [...o.t];
-  t[i] = t[i][0].toLowerCase() + t[i].slice(1);
+    tokens = [...o.t];
+  tokens[i] = tokens[i][0].toLowerCase() + tokens[i].slice(1);
   askChoice({
-    label: 'Find the mistake: tap the word that needs a capital letter',
+    label: t('findMistake'),
     big: `<p class="de">${o.q[1]}</p>`,
-    options: t,
-    ok: t[i],
-    explain: `${o.q[0]}<br>${good} is a noun or a name, so it takes a capital.`,
+    options: tokens,
+    ok: tokens[i],
+    explain: `${o.q[0]}<br>${t('nounCapital', { word: good })}`,
     speak: o.q[0],
     layout: 'flow'
   });
@@ -427,7 +425,7 @@ function askGrammar(a) {
     full = s.replace('___', op[0]);
   lastGrammarQuestion = c.k;
   askChoice({
-    label: reviewTag(state.g[c.k], 'Review question') + c.t,
+    label: reviewTag(state.g[c.k], t('reviewQuestion')) + c.t,
     big: `<p class="de" lang="de">${s}</p><p>${id}</p>`,
     options: shuffle(op),
     ok: op[0],
@@ -451,18 +449,22 @@ function checkTyped(answer, want, article) {
   if (normalise(a) != normalise(want)) return { right: false };
   const capital = /^[A-ZÄÖÜ]/;
   if (want.split(' ').some((p, i) => capital.test(p) && !capital.test(a.split(' ')[i])))
-    return { right: true, part: 1, note: `The word is right, but a noun needs a capital letter: ${full}.` };
+    return {
+      right: true,
+      part: 1,
+      note: t('wordRightButCapital', { full })
+    };
   if (article && given != article)
     return ruleOf('articles')
-      ? { right: false, note: `The word is right, but the article is missing or wrong: ${full}.` }
+      ? { right: false, note: t('wordRightArticleMissingBoss', { full }) }
       : {
           right: true,
           part: 1,
-          note: `The word is right, but ${given ? 'the article is not' : 'the article is missing'}: ${full}.`
+          note: given ? t('wordRightButArticleWrong', { full }) : t('wordRightButArticleMissing', { full })
         };
   return {
     right: true,
-    note: a.toLowerCase() != want.toLowerCase() ? `The proper spelling is ${want}.` : ''
+    note: a.toLowerCase() != want.toLowerCase() ? t('properSpelling', { word: want }) : ''
   };
 }
 /* {label, big, check, hint, explain, word, speak, long, events, onMiss}. long: a whole sentence, so a bigger field and more time */
@@ -482,10 +484,10 @@ function askTyped(q) {
   const field =
     'id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Answer"';
   showPanel(
-    `${heading(q.label)}<p class="word${q.long || q.big.length > 60 ? ' sentence' : ''}">${q.big}</p><form class="row" id="fm">${q.long ? `<textarea ${field} rows="2" lang="de"></textarea>` : `<input ${field}>`}<button class="go">Attack</button></form>${q.hint ? umlautKeys() : ''}<div id="fb"></div>${toolButtons(q.hint)}`,
+    `${heading(q.label)}<p class="word${q.long || q.big.length > 60 ? ' sentence' : ''}">${q.big}</p><form class="row" id="fm">${q.long ? `<textarea ${field} rows="2" lang="de"></textarea>` : `<input ${field}>`}<button class="go">${t('attack')}</button></form>${q.hint ? umlautKeys() : ''}<div id="fb"></div>${toolButtons(q.hint)}`,
     {
       ...toolEvents(() => {
-        $('ans').placeholder = `Starts with ${q.hint}`;
+        $('ans').placeholder = t('startsWith', { hint: q.hint });
         $('ans').focus();
       }),
       ...q.events
@@ -513,7 +515,7 @@ function askWordTyped() {
     tag = reviewTag(r.p);
   if (w.pl && knowsTopic('k0') && Math.random() < 0.25)
     return askTyped({
-      label: tag + 'Type the plural',
+      label: tag + t('typePlural'),
       big: `viele ___ <small>(${w.de})</small>`,
       answer: w.pl,
       check: a => checkTyped(a, w.pl),
@@ -523,7 +525,7 @@ function askWordTyped() {
       speak: 'die ' + w.pl
     });
   askTyped({
-    label: tag + (w.art ? 'Type it in German, with der, die or das' : 'Type it in German'),
+    label: tag + (w.art ? t('typeWithDDD') : t('typeInGerman')),
     big: w.id,
     answer: w.full,
     check: a => checkTyped(a, w.de, w.art),
@@ -538,7 +540,7 @@ function askArticle() {
   if (i === undefined) return false;
   const w = WORDS[i];
   askTyped({
-    label: `${reviewTag(state.w[i].p)}Type the stolen article for "${w.id}"`,
+    label: `${reviewTag(state.w[i].p)}${t('typeStolenArticle', { word: w.id })}`,
     big: `___ ${w.de}`,
     answer: w.art,
     check: a => ({ right: a.toLowerCase() == w.art }),
@@ -584,7 +586,7 @@ function askSentence() {
   };
   battle.miss = note => finish(false, note);
   showPanel(
-    `${heading('Build the sentence')}<p class="de">${id}</p><div class="row line" id="ln"></div><div class="row" id="bk"></div><div class="row" style="margin-top:10px"><button class="go" id="ck" disabled>Attack</button></div><div id="fb"></div>${toolButtons()}`,
+    `${heading(t('buildSentence'))}<p class="de">${id}</p><div class="row line" id="ln"></div><div class="row" id="bk"></div><div class="row" style="margin-top:10px"><button class="go" id="ck" disabled>${t('attack')}</button></div><div id="fb"></div>${toolButtons()}`,
     {
       ...toolEvents(),
       '#ck': () => !battle.done && finish(got.map(i => mix[i]).join(' ') == tk.join(' '))

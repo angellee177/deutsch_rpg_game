@@ -3,18 +3,18 @@
    Quest progress tracked in state.qd. */
 
 const QUEST_POOL = [
-  { id: 'kill3', text: 'Defeat 3 monsters', need: 3, track: 'kills' },
-  { id: 'kill5', text: 'Defeat 5 monsters', need: 5, track: 'kills' },
-  { id: 'strong3', text: 'Win 3 Strong attacks', need: 3, track: 'strong' },
-  { id: 'quick5', text: 'Win 5 Quick attacks', need: 5, track: 'quick' },
-  { id: 'streak3', text: 'Get a 3-hit streak', need: 3, track: 'maxStreak' },
-  { id: 'blitz1', text: 'Use Blitz once', need: 1, track: 'blitz' },
-  { id: 'npc2', text: 'Talk to 2 NPCs', need: 2, track: 'npcs' },
-  { id: 'words5', text: 'Learn 5 new words', need: 5, track: 'newWords' },
-  { id: 'perfect3', text: 'Answer 3 in a row perfectly', need: 3, track: 'maxStreak' },
-  { id: 'special2', text: 'Build 2 sentences', need: 2, track: 'special' },
-  { id: 'elite1', text: 'Defeat an Elite monster', need: 1, track: 'elites' },
-  { id: 'coins30', text: 'Earn 30 coins', need: 30, track: 'coinsEarned' }
+  { id: 'kill3', textKey: 'defeat3', need: 3, track: 'kills' },
+  { id: 'kill5', textKey: 'defeat5', need: 5, track: 'kills' },
+  { id: 'strong3', textKey: 'winStrong3', need: 3, track: 'strong' },
+  { id: 'quick5', textKey: 'winQuick5', need: 5, track: 'quick' },
+  { id: 'streak3', textKey: 'getStreak3', need: 3, track: 'maxStreak' },
+  { id: 'blitz1', textKey: 'useBlitz', need: 1, track: 'blitz' },
+  { id: 'npc2', textKey: 'talkNpcs', need: 2, track: 'npcs' },
+  { id: 'words5', textKey: 'learnWords', need: 5, track: 'newWords' },
+  { id: 'perfect3', textKey: 'getStreak3', need: 3, track: 'maxStreak' },
+  { id: 'special2', textKey: 'buildSentences', need: 2, track: 'special' },
+  { id: 'elite1', textKey: 'defeatElite', need: 1, track: 'elites' },
+  { id: 'coins30', textKey: 'earnCoins', need: 30, track: 'coinsEarned' }
 ];
 
 /* Initialize or refresh daily quests */
@@ -49,6 +49,7 @@ function dailyQuests() {
       const progress = state.qd.progress[q.track] || 0;
       return {
         ...q,
+        text: t(q.textKey),
         progress: Math.min(progress, q.need),
         complete: progress >= q.need
       };
@@ -74,7 +75,7 @@ function trackQuest(track, amount = 1) {
     const bonus = 20 + 5 * Math.min(state.qd.streak, 7);
     state.gold += bonus;
     save();
-    toast(`All daily quests complete! +${bonus} coins. Streak: ${state.qd.streak + 1} days!`);
+    toast(t('allQuestsComplete', { bonus, streak: state.qd.streak + 1 }));
   }
 }
 
@@ -83,10 +84,10 @@ function questStatusHtml() {
   const quests = dailyQuests();
   const allDone = quests.every(q => q.complete);
   const streak = state.qd?.streak || 0;
-  return `<div class="quests"><h3>Daily Quests ${allDone ? '✓' : ''}</h3>${streak ? `<small>Streak: ${streak} day${streak > 1 ? 's' : ''}</small>` : ''}${quests
+  return `<div class="quests"><h3>${t('dailyQuests')} ${allDone ? '✓' : ''}</h3>${streak ? `<small>${t('streak', { n: streak })}</small>` : ''}${quests
     .map(
       q =>
         `<div class="quest ${q.complete ? 'done' : ''}"><span>${q.complete ? '✓' : '○'} ${q.text}</span><small>${q.progress}/${q.need}</small></div>`
     )
-    .join('')}${allDone ? '<p class="fb y">All done! Come back tomorrow.</p>' : ''}</div>`;
+    .join('')}${allDone ? `<p class="fb y">${t('allQuestsDone')}</p>` : ''}</div>`;
 }

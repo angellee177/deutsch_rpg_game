@@ -71,7 +71,7 @@ function fight(m, boss) {
   if (!boss) return chooseAttack();
   talk(foe.n, ...foe.say, [
     [
-      'Fight!',
+      t('fight'),
       () => {
         screenMode = 'fight';
         chooseAttack();
@@ -86,9 +86,9 @@ function updateFoeBar() {
   $('fnext').textContent = battle.wait > 0 ? t('attacksIn', { n: battle.wait }) : t('attacksNow');
   $('fnext').classList.toggle('now', battle.wait <= 0);
 }
-const showDamage = (t, x, y) => {
+const showDamage = (txt, x, y) => {
   const p = $('pop');
-  p.textContent = t;
+  p.textContent = txt;
   p.style.left = x;
   p.style.top = y;
   p.className = '';
@@ -196,7 +196,7 @@ function startTimer() {
     bar.classList.toggle('low', left < seconds * 300);
     if (left > 0) return;
     clearInterval(timer);
-    battle.miss('Time is up.');
+    battle.miss(t('timeUp'));
   }, 100);
 }
 
@@ -328,9 +328,7 @@ function halfHealth() {
   battle.changed = 1;
   battle.every = 2;
   battle.wait = Math.min(battle.wait, 3);
-  battle.news = rule.split
-    ? `${battle.n} splits in two! Now they attack every 2 turns.`
-    : `${battle.n} is furious! Now he attacks every 2 turns.`;
+  battle.news = rule.split ? t('splitTwo', { n: battle.n }) : t('furious', { n: battle.n });
 }
 function nextTurn() {
   if (battle.hp <= 0) return winBattle();
@@ -338,7 +336,7 @@ function nextTurn() {
     battle.poison--;
     const d = Math.min(state.hp - 1, Math.ceil(battle.d * 0.2));
     state.hp -= d;
-    if (d) battle.news = `The poison costs you ${d} HP.`;
+    if (d) battle.news = t('poisonMsg', { d });
     updateHud();
   }
   if (state.hp <= 0) {
@@ -346,42 +344,36 @@ function nextTurn() {
     state.bf.v = 0;
     state.hp = Math.round(maxHp() / 2);
     updateHud();
-    showDamage('Rescued!', '20%', '40%');
+    showDamage(t('rescued'), '20%', '40%');
   }
   if (battle.frozen) battle.frozen--;
   if (battle.open) {
     battle.open--;
-    if (!battle.open) battle.news = 'The armour has closed again.';
+    if (!battle.open) battle.news = t('armourClosed');
   }
   battle.wait <= 0 ? askBlock() : chooseAttack();
 }
 function faint() {
   state.hp = maxHp();
-  if (state.a == OFFICE)
-    return enterOffice('You fainted and woke up at the entrance with full HP. Have a coffee first.');
-  if (state.a == JUNGLE)
-    return enterJungle('You fainted, and Rangerin Luisa brought you back to the campfire. Your HP is full.');
+  if (state.a == OFFICE) return enterOffice(t('faintOffice'));
+  if (state.a == JUNGLE) return enterJungle(t('faintJungle'));
   if (state.a == CAVE) {
     leave();
     state.x = 3;
     state.y = 12;
     placeHero();
-    return explore(
-      'You fainted in the cave and woke up in front of your house with full HP. You kept your coins.'
-    );
+    return explore(t('faintCave'));
   }
   state.x = 2;
   state.y = 7;
   placeHero();
-  return explore(
-    'You fainted and woke up at the entrance with full HP. Words you missed will appear more often.'
-  );
+  return explore(t('faintMissedWords'));
 }
 function winBattle() {
   const a = AREAS[state.a],
     b = battle.boss;
   const eliteBonus = battle.elite;
-  let t = `${battle.n} defeated! `,
+  let msg = t('defeated', { n: battle.n }) + ' ',
     g = Math.round(
       (b ? a.xp * 4 : battle.m.xp || a.xp) * (1 + battle.extra * GROWTH.xp) * (eliteBonus ? ELITE.xp : 1)
     ),
@@ -394,11 +386,11 @@ function winBattle() {
   au = Math.round(au * (1 + bonus('coins')));
   state.xp += g;
   state.gold += au;
-  t += `+${g} XP, +${au} coins. `;
+  msg += t('winXpCoins', { g, au }) + ' ';
   const sp = b || battle.n.startsWith('Elite') ? 'edel' : DROPS[MONSTER_LOOKS[battle.s]?.[0]] || 'edel';
   if (b || eliteBonus || state.bf.l || Math.random() < 0.6) {
     giveItem(sp);
-    t += `It dropped: ${ITEMS[sp][0]}. `;
+    msg += t('droppedItem', { item: t('item.' + sp) }) + ' ';
   }
   /* Track daily quests */
   if (typeof trackQuest === 'function') {
@@ -414,39 +406,36 @@ function winBattle() {
     state.xp -= xpNeeded();
     state.lv++;
     state.hp = maxHp();
-    t += `You reached level ${state.lv}, HP restored, +1 skill point! The next level needs ${xpNeeded()} XP. `;
+    msg += t('reachedLevel', { lv: state.lv, xp: xpNeeded() }) + ' ';
   }
   if (b) {
     state.b[state.a] = 1;
     state.pot += 2;
     state.lup += 2;
-    t += 'You got 2 potions and 2 magnifying glasses.';
+    msg += t('gotPotionsGlasses');
   } else {
     if (state.a < 9) state.k[state.a]++;
     battle.m.dead = performance.now();
     if (Math.random() < 0.35) {
       state.pot++;
-      t += 'You found a potion.';
+      msg += t('foundPotion');
     } else if (Math.random() < 0.3) {
       state.lup++;
-      t += 'You found a magnifying glass.';
+      msg += t('foundGlass');
     }
   }
   beep(520, 660, 780, 1040);
   tutorialEvent('win');
   const was = state.a;
-  if (b && LEVEL_OF_AREA[was] != LEVEL_OF_AREA[was + 1]) t += `  ${LEVEL_OF_AREA[was]} complete!`;
-  explore(t);
+  if (b && LEVEL_OF_AREA[was] != LEVEL_OF_AREA[was + 1])
+    msg += '  ' + t('levelComplete', { level: LEVEL_OF_AREA[was] });
+  explore(msg);
 }
 const areaOpen = a => a <= Math.max(state.top, state.b.lastIndexOf(1) + 1);
 function travel(a) {
   state.lv = Math.max(state.lv, HERO_LEVEL_FOR_AREA[a]);
   state.hp = maxHp();
   enterArea(a, 2);
-  explore(
-    a == TOWN
-      ? 'Welcome to the market town. Go into a shop through its door.'
-      : `You have arrived in ${AREAS[a].id}. Level ${LEVEL_OF_AREA[a]}.`
-  );
+  explore(a == TOWN ? t('welcomeTown') : t('arrivedArea', { area: AREAS[a].id, level: LEVEL_OF_AREA[a] }));
   announceUnlocks();
 }

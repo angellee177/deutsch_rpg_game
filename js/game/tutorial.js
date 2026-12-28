@@ -1,11 +1,11 @@
 /* ---------- Guided start, unlocking and the objective arrow ----------
    S.tu: 0 walk, 1 learn, 2 fight, 3 open the book, 4 or more finished. S.old: saves from before unlocking existed keep everything open. */
 const LOCKS = {
-  markt: ['Finish the first steps with the people of Das Dorf.', () => state.tu > 3 || state.top > 0],
-  dschungel: ['Beat the boss of Das Dorf and enter Der Wald.', () => state.top > 0],
-  city: ['Beat the boss of Der Wald and enter Die Burg.', () => state.top > 1],
-  buero: ['Beat the boss of Die Burg and reach level A2.', () => state.top > 2],
-  speak: ['Beat the boss of Die Burg and reach level A2.', () => state.top > 2]
+  markt: ['lockMarkt', () => state.tu > 3 || state.top > 0],
+  dschungel: ['lockDschungel', () => state.top > 0],
+  city: ['lockCity', () => state.top > 1],
+  buero: ['lockBuero', () => state.top > 2],
+  speak: ['lockBuero', () => state.top > 2]
 };
 const lockOf = id => (LOCKS[id] ? id : CITIES.some(c => c.id == id) ? 'city' : ''),
   unlocked = id => {
@@ -13,11 +13,11 @@ const lockOf = id => (LOCKS[id] ? id : CITIES.some(c => c.id == id) ? 'city' : '
     return !k || state.old || LOCKS[k][1]();
   };
 const NEWS = {
-  markt: 'Die Marktstadt is open! Walk west out of Das Dorf, or use the World map.',
-  dschungel: 'Der Dschungel is open! Find it on the World map.',
-  city: 'Six real cities are open! Travel there by train from the World map.',
-  speak: 'The speaking exam hall is open! Use the Speak button at the top.',
-  buero: 'Das Büro is open! Learn work words there. Find it on the World map.'
+  markt: () => t('newsMarkt'),
+  dschungel: () => t('newsDschungel'),
+  city: () => t('newsCity'),
+  speak: () => t('newsSpeak'),
+  buero: () => t('newsBuero')
 };
 function announceUnlocks() {
   if (state.old) return;
@@ -25,7 +25,7 @@ function announceUnlocks() {
     if (!state.seen.includes(k) && LOCKS[k][1]()) {
       state.seen.push(k);
       save();
-      toast(NEWS[k]);
+      toast(NEWS[k]());
       return void setTimeout(announceUnlocks, 7500);
     }
 }
@@ -49,25 +49,18 @@ function tutorialEvent(ev) {
     state.tu = 4;
     state.gold += 10;
     beep(520, 660, 880, 1040);
-    explore(
-      'Well done, you know the basics! You got 10 coins. The yellow arrow always shows your next goal.'
-    );
+    explore(t('tutorialDone'));
     announceUnlocks();
   }
 }
 const tuText = () => {
-  const n = firstNew()?.n || 'a villager',
-    t = padsOn();
+  const nm = firstNew()?.n || t('aVillager'),
+    pad = padsOn();
   return [
-    [
-      `Walk around`,
-      t
-        ? 'Drag on the map or hold an arrow button.'
-        : 'Use the arrow keys or WASD, or click a place on the map.'
-    ],
-    [`Learn your first words`, `Follow the yellow arrow and walk up to ${n}.`],
-    ['Fight a monster', 'Walk up to the monster under the arrow. Right answers attack it.'],
-    ['Look at your words', 'Press Book at the top to see everything you have learned.']
+    [t('walkAround'), pad ? t('dragOrArrow') : t('useArrowsOrClick')],
+    [t('learnFirstWords'), t('followArrowTo', { name: nm })],
+    [t('fightAMonster'), t('walkUpToMonster')],
+    [t('lookAtWords'), t('pressBook')]
   ][state.tu];
 };
 /* Where the player should go next, in tiles */
@@ -222,32 +215,32 @@ function explore(msg) {
   const P = padsOn(),
     bs = boostText(),
     tl = tutorialOn() ? tuText() : null,
-    tools = `${state.a == JUNGLE ? '<button id="dig" class="go">Graben (dig)</button><button id="nb">Notizbuch</button>' : ''}${P && state.hp >= maxHp() ? '' : `<button id="up" ${state.pot && state.hp < maxHp() ? '' : 'disabled'}>${P ? 'Potion' : 'Drink potion'} (${state.pot})</button>`}`,
+    tools = `${state.a == JUNGLE ? '<button id="dig" class="go">Graben (dig)</button><button id="nb">Notizbuch</button>' : ''}${P && state.hp >= maxHp() ? '' : `<button id="up" ${state.pot && state.hp < maxHp() ? '' : 'disabled'}>${P ? t('potion') : t('drinkPotion')} (${state.pot})</button>`}`,
     hint =
       state.a == OFFICE
-        ? 'Talk to colleagues, fix bugs, and open the ticket board at the top.'
+        ? t('hintOffice')
         : state.a == JUNGLE
-          ? 'Walk into things to use them: bushes, fruit trees, animals. Fish with the round button next to the river.'
+          ? t('hintJungle')
           : state.a == TOWN || state.a >= FIRST_CITY
-            ? 'Walk up to people to chat, or through a door to go in.'
-            : 'Walk up to villagers to learn and to monsters to fight.',
+            ? t('hintTown')
+            : t('walkHint'),
     pad = `<div class="pad"><i></i><button data-d="up" aria-label="Up">${arrow(0)}</button><i></i><button data-d="left" aria-label="Left">${arrow(-90)}</button><button data-d="down" aria-label="Down">${arrow(180)}</button><button data-d="right" aria-label="Right">${arrow(90)}</button></div>`,
     EV = {
       '#dig': dig,
       '#nb': notebook,
       '#up': () => {
         potion();
-        explore('You drank a potion and recovered HP.');
+        explore(t('drankPotion'));
       },
       '#sk': () => {
         state.tu = 4;
-        explore('Tutorial skipped. The yellow arrow always shows your next goal.');
+        explore(t('tutorialSkipped'));
         announceUnlocks();
       }
     };
   const qh = !tl && typeof questStatusHtml === 'function' ? questStatusHtml() : '';
   showPanel(
-    `<div class="ex">${tl ? `<p class="who" id="q"><span class="tag">Step ${state.tu + 1} of 4</span> ${tl[0]}</p>${msg ? `<p>${msg}</p>` : ''}<p>${tl[1]}</p>` : `<p class="who" id="q">${quest()}</p><p>${msg || hint}</p>`}${bs ? `<p class="sm">Boosts: ${bs}</p>` : ''}${qh}${!tl && !P ? '<p class="sm">Move with the arrow keys or WASD, or click the map.</p>' : ''}${P && !tl ? '' : `<div class="row tools">${P ? '' : tools}${tl ? '<button id="sk">Skip the tutorial</button>' : ''}</div>`}</div>`,
+    `<div class="ex">${tl ? `<p class="who" id="q"><span class="tag">${t('stepNofM', { n: state.tu + 1, m: 4 })}</span> ${tl[0]}</p>${msg ? `<p>${msg}</p>` : ''}<p>${tl[1]}</p>` : `<p class="who" id="q">${quest()}</p><p>${msg || hint}</p>`}${bs ? `<p class="sm">${bs}</p>` : ''}${qh}${!tl && !P ? `<p class="sm">${t('moveHint')}</p>` : ''}${P && !tl ? '' : `<div class="row tools">${P ? '' : tools}${tl ? `<button id="sk">${t('skipTutorial')}</button>` : ''}</div>`}</div>`,
     EV
   );
   $('ov').innerHTML = P ? `<div class="ovt">${tools}</div>${pad}` : '';
@@ -288,21 +281,16 @@ function talk(who, de, id, btns) {
 function talkTo(i) {
   if (CHARACTERS[i].jr) return ranger();
   if (CHARACTERS[i].sch)
-    return talk(
-      'Herr Komma',
-      'Willkommen in der Sprachschule!',
-      'Welcome to the grammar school! Here you can practise every topic on the way to B2.',
+    return talk('Herr Komma', 'Willkommen in der Sprachschule!', t('welcomeGrammarSchool'), [
       [
-        [
-          'Open the grammar school',
-          () => {
-            explore();
-            school();
-          }
-        ],
-        ['Not now', () => explore()]
-      ]
-    );
+        t('openGrammarSchool'),
+        () => {
+          explore();
+          school();
+        }
+      ],
+      [t('notNow'), () => explore()]
+    ]);
   if (typeof trackQuest === 'function') trackQuest('npcs');
   if (CHARACTERS[i].folk && !CHARACTERS[i].w) return chatWith(CHARACTERS[i]);
   const n = CHARACTERS[i],
@@ -310,14 +298,14 @@ function talkTo(i) {
   state.npc[i]
     ? talk(n.n, ...n.b, [
         ...(n.folk
-          ? [['Quiz me!', () => (typeof aiChatWith === 'function' ? aiChatWith(n) : chatWith(n))]]
+          ? [[t('quizMe'), () => (typeof aiChatWith === 'function' ? aiChatWith(n) : chatWith(n))]]
           : []),
-        ...(askClaude ? [['Chat in German', () => freeChat(n)]] : []),
-        ['Continue the adventure', () => explore()],
-        ...(n.n == 'Prüferin Adam' ? [['Practise Lesen and Hören', examPractice]] : []),
-        ['Repeat the lesson', () => L(i, 0)]
+        ...(askClaude ? [[t('chatInGerman'), () => freeChat(n)]] : []),
+        [t('continueAdventure'), () => explore()],
+        ...(n.n == 'Prüferin Adam' ? [[t('practiseLesenHoeren'), examPractice]] : []),
+        [t('repeatLesson'), () => L(i, 0)]
       ])
-    : talk(n.n, ...n.t, [['Start learning', () => L(i, 0)]]);
+    : talk(n.n, ...n.t, [[t('startLearning'), () => L(i, 0)]]);
 }
 function lesson(i, j) {
   const n = CHARACTERS[i],
@@ -326,7 +314,7 @@ function lesson(i, j) {
   screenMode = 'talk';
   say(w.full);
   showPanel(
-    `<p>${n.n}, word ${j + 1} of ${l.length}</p><p class="word" lang="de">${wordHtml(w)}</p><p class="de">${w.id}</p><p>${w.art ? (w.pl ? 'Plural: die ' + w.pl : 'Not usually used in the plural') + '. Learn it together with its article.' : w.k == 'v' ? 'Verb, infinitive form.' : w.k == 'a' ? 'Adjective.' : 'Phrase or function word.'}</p><div class="row"><button class="go" id="nx">${j < l.length - 1 ? 'Next word' : 'Done'}</button><button id="sp">Listen</button>${j ? '<button id="pv">Back</button>' : ''}</div>`,
+    `<p>${t('wordNofM', { name: n.n, n: j + 1, m: l.length })}</p><p class="word" lang="de">${wordHtml(w)}</p><p class="de">${w.id}</p><p>${w.art ? (w.pl ? t('pluralDie', { pl: w.pl }) : t('noPlural')) + t('learnWithArticle') : w.k == 'v' ? t('verbInfinitive') : w.k == 'a' ? t('adjective_') : t('phraseOrFunction')}</p><div class="row"><button class="go" id="nx">${j < l.length - 1 ? t('nextWord') : t('done_')}</button><button id="sp">${t('listen')}</button>${j ? `<button id="pv">${t('back_')}</button>` : ''}</div>`,
     {
       '#nx': () => {
         if (j < l.length - 1) return lesson(i, j + 1);
@@ -341,11 +329,7 @@ function lesson(i, j) {
             v: 0
           };
         beep(520, 660, 880);
-        explore(
-          nw
-            ? `${l.length} new words added to your book. Now test them by fighting monsters!`
-            : 'Lesson repeated.'
-        );
+        explore(nw ? t('newWordsAdded', { n: l.length }) : t('lessonRepeated'));
       },
       '#sp': () => say(w.full),
       '#pv': () => lesson(i, j - 1)
@@ -354,11 +338,11 @@ function lesson(i, j) {
 }
 function grammar(i, j) {
   const G = GRAMMAR[CHARACTERS[i].gr],
-    [t, ex, sm] = G[j];
+    [gTitle, ex, sm] = G[j];
   screenMode = 'talk';
   say(sm[0]);
   showPanel(
-    `<p>Grammar ${LEVEL_OF_AREA[CHARACTERS[i].a]}, ${j + 1} of ${G.length}</p><p class="who">${t}</p><p>${ex}</p>${sm.map((s, k) => `<p class="de" lang="de">${s} <button data-s="${k}">Listen</button></p>`).join('')}<div class="row"><button class="go" id="nx">${j < G.length - 1 ? 'Next topic' : 'Done'}</button>${j ? '<button id="pv">Back</button>' : ''}</div>`,
+    `<p>${t('grammarLevelNofM', { level: LEVEL_OF_AREA[CHARACTERS[i].a], n: j + 1, m: G.length })}</p><p class="who">${gTitle}</p><p>${ex}</p>${sm.map((s, k) => `<p class="de" lang="de">${s} <button data-s="${k}">${t('listen')}</button></p>`).join('')}<div class="row"><button class="go" id="nx">${j < G.length - 1 ? t('nextTopic') : t('done_')}</button>${j ? `<button id="pv">${t('back_')}</button>` : ''}</div>`,
     {
       '[data-s]': e => say(sm[e.dataset.s]),
       '#pv': () => grammar(i, j - 1),
@@ -367,7 +351,7 @@ function grammar(i, j) {
         state.npc[i] = 1;
         tutorialEvent('learn');
         beep(520, 660, 880);
-        explore('Grammar questions now appear in battle. You can reread the explanations in the Book.');
+        explore(t('grammarInBattle'));
       }
     }
   );

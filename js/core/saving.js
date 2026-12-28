@@ -266,8 +266,7 @@ function loadSave() {
 const save = () => {
   localJson = JSON.stringify(packSave(state));
   const ok = storage.set(SAVE_KEY, localJson);
-  if (!ok && saveOK)
-    setTimeout(() => toast('Your browser is not saving progress. Open the Menu and make a backup code.'));
+  if (!ok && saveOK) setTimeout(() => toast(t('browserNotSaving')));
   saveOK = ok;
   later();
 };
@@ -279,19 +278,19 @@ let cloudRef = null,
   pendingCloudSave = null;
 const showSaveStatus = () => {
   if ($('main').firstChild) tellMenu();
-  const t = !saveOK
-    ? 'This browser is not saving. Use a backup code to keep your progress.'
+  const msg = !saveOK
+    ? t('saveStatusNotSaving')
     : pendingCloudSave
-      ? 'Saved on this device. Cloud saving is paused until you choose which save to keep.'
+      ? t('saveStatusPaused')
       : {
-          checking: 'Saved on this device. Looking for a cloud save...',
-          off: 'Saved in this browser only. Use a backup code to move to another device.',
-          ok: 'Saved on this device and in the cloud.',
-          wait: 'Saved on this device. The cloud copy follows in a few seconds.',
-          err: 'Saved on this device. The cloud could not be reached and will be tried again.',
-          bad: 'Saved on this device. The cloud save could not be read, so it was left unchanged.'
+          checking: t('saveStatusChecking'),
+          off: t('saveStatusOff'),
+          ok: t('saveStatusOk'),
+          wait: t('saveStatusWait'),
+          err: t('saveStatusErr'),
+          bad: t('saveStatusBad')
         }[cloud];
-  for (const i of ['cst', 'cs1']) if ($(i)) $(i).textContent = t;
+  for (const i of ['cst', 'cs1']) if ($(i)) $(i).textContent = msg;
 };
 const rememberSync = (rev, j) => {
   syncInfo = {
@@ -389,8 +388,8 @@ async function cloudStart() {
 addEventListener('visibilitychange', () => {
   if (document.hidden && cloudRef && localJson && hashText(localJson) != syncInfo.h) syncCloud();
 });
-const describeSave = (s, t) =>
-  `Level ${s.lv}, ${AREAS[Math.min(s.top ?? s.a, 8)].n}<br><small>${Object.keys(s.w).length} words learned, ${s.gold} coins${t ? '<br>' + t : ''}</small>`;
+const describeSave = (s, extra) =>
+  `${t('level')} ${s.lv}, ${AREAS[Math.min(s.top ?? s.a, 8)].n}<br><small>${t('wordsLearned', { n: Object.keys(s.w).length })}, ${s.gold} ${t('coins')}${extra ? '<br>' + extra : ''}</small>`;
 function askWhichSave() {
   if (
     !pendingCloudSave ||
@@ -401,18 +400,17 @@ function askWhichSave() {
     return;
   pendingCloudSave.seen = 1;
   const me = parse(localJson),
-    t = new Date(+pendingCloudSave.at || 0);
+    dt = new Date(+pendingCloudSave.at || 0);
   overlay(
-    `<h2>Which progress do you want to keep?</h2><p>This device and the cloud have different saves, probably because you played on another device.</p><div class="opts"><button id="k1"><b>This device</b><br>${describeSave(me)}</button><button id="k2"><b>Cloud</b><br>${describeSave(
+    `<h2>${t('whichProgress')}</h2><p>${t('differentSaves')}</p><div class="opts"><button id="k1"><b>${t('thisDevice')}</b><br>${describeSave(me)}</button><button id="k2"><b>${t('cloud_')}</b><br>${describeSave(
       pendingCloudSave.n,
-      t.getTime()
-        ? 'Saved ' +
-            t.toLocaleString('en-AU', {
-              dateStyle: 'medium',
-              timeStyle: 'short'
-            })
+      dt.getTime()
+        ? dt.toLocaleString('en-AU', {
+            dateStyle: 'medium',
+            timeStyle: 'short'
+          })
         : ''
-    )}</button></div><p>The other one will be replaced. If you are not sure, close this, open the Menu and make a backup code first.</p><button id="k3">Decide later</button>`,
+    )}</button></div><p>${t('otherReplaced')}</p><button id="k3">${t('decideLater')}</button>`,
     {
       '#k1': () => {
         syncInfo = {
@@ -493,11 +491,11 @@ const copyText = async (id, b) => {
   const e = $(id);
   try {
     await navigator.clipboard.writeText(e.value);
-    b.textContent = 'Copied';
+    b.textContent = t('copied');
   } catch (x) {
     e.focus();
     e.select();
-    b.textContent = 'Selected: now copy it';
+    b.textContent = t('selectedNowCopy');
   }
 };
 const padsOn = () => {
@@ -514,31 +512,22 @@ function showMenu(o) {
   }
   const G = screenMode != 'title',
     L = () => {
-      $('m1').textContent =
-        (typeof t === 'function' ? t('sound') : 'Sound') +
-        ': ' +
-        (state.snd ? (typeof t === 'function' ? t('on') : 'on') : typeof t === 'function' ? t('off') : 'off');
-      $('m4').textContent =
-        (typeof t === 'function' ? t('battleTimeLimits') : 'Battle time limits') +
-        ': ' +
-        (typeof t === 'function' ? t(TIME_LIMITS[state.tm][0]) : TIME_LIMITS[state.tm][0]);
-      $('m2').textContent =
-        (typeof t === 'function' ? t('arrowButtons') : 'Arrow buttons') +
-        ': ' +
-        (padsOn() ? (typeof t === 'function' ? t('on') : 'on') : typeof t === 'function' ? t('off') : 'off');
+      $('m1').textContent = t('sound') + ': ' + (state.snd ? t('on') : t('off'));
+      $('m4').textContent = t('battleTimeLimits') + ': ' + t('time.' + TIME_LIMITS[state.tm][0]);
+      $('m2').textContent = t('arrowButtons') + ': ' + (padsOn() ? t('on') : t('off'));
       if ($('m5'))
         $('m5').textContent =
-          (typeof t === 'function' ? t('language') : 'Language') +
+          t('language') +
           ': ' +
           (typeof LANG_NAMES !== 'undefined' ? LANG_NAMES[state.lang || 'en'] : 'English');
     };
   overlay(
-    `<div class="hd"><h2>Menu</h2><button class="go" id="mx">Close</button></div><h3>Your progress</h3><p id="cst" role="status"></p>${pendingCloudSave ? '<button id="mc">Choose which save to keep</button>' : ''}
-${localJson ? '<h3>Backup code</h3><p>Copy this code to move your progress to another device or browser, or to keep it safe.</p><div class="row"><button id="mb">Make a backup code</button></div><div id="bc" hidden><textarea id="bcode" rows="4" readonly aria-label="Backup code"></textarea><button id="bcp">Copy the code</button></div>' : ''}
-<h3>Restore progress</h3><p>Paste a backup code here.${localJson ? ' It replaces the progress on this device.' : ''}</p><textarea id="rcode" rows="3" aria-label="Paste a backup code" autocomplete="off" spellcheck="false"></textarea><p id="rmsg" class="fb n" role="status"></p><button id="mr">Restore</button>
-<h3>${typeof t === 'function' ? t('settings') : 'Settings'}</h3><div class="row"><button id="m1"></button><button id="m5"></button><button id="m2"></button><button id="m4"></button>${screenMode == 'map' ? '<button id="m3">Take the placement test</button>' : ''}</div>
-<h3>Testing the game?</h3><p>Describe the problem, then send this report to the person who shared the game with you.</p><textarea id="rep" rows="7" aria-label="Test report"></textarea><button id="mt">Copy the report</button>
-${G ? '<h3>Leave the game</h3><button id="mq">Save and go to the main menu</button><h3>Start over</h3><p>All progress on this device will be erased, and in the cloud too if you use it.</p><button id="me">Erase progress</button>' : ''}`,
+    `<div class="hd"><h2>${t('menu')}</h2><button class="go" id="mx">${t('close')}</button></div><h3>${t('yourProgress')}</h3><p id="cst" role="status"></p>${pendingCloudSave ? `<button id="mc">${t('chooseWhichSave')}</button>` : ''}
+${localJson ? `<h3>${t('backupCode')}</h3><p>${t('backupExplain')}</p><div class="row"><button id="mb">${t('makeBackup')}</button></div><div id="bc" hidden><textarea id="bcode" rows="4" readonly aria-label="${t('backupCode')}"></textarea><button id="bcp">${t('copyCode')}</button></div>` : ''}
+<h3>${t('restoreProgress')}</h3><p>${t('pasteBackup')}${localJson ? t('replacesProgress') : ''}</p><textarea id="rcode" rows="3" aria-label="${t('pasteBackup')}" autocomplete="off" spellcheck="false"></textarea><p id="rmsg" class="fb n" role="status"></p><button id="mr">${t('restore_')}</button>
+<h3>${t('settings')}</h3><div class="row"><button id="m1"></button><button id="m5"></button><button id="m2"></button><button id="m4"></button>${screenMode == 'map' ? `<button id="m3">${t('takeTest')}</button>` : ''}</div>
+<h3>${t('testingGame')}</h3><p>${t('testReport')}</p><textarea id="rep" rows="7" aria-label="Test report"></textarea><button id="mt">${t('copyReport')}</button>
+${G ? `<h3>${t('leaveGame')}</h3><button id="mq">${t('saveAndQuit')}</button><h3>${t('startOver')}</h3><p>${t('eraseExplain')}</p><button id="me">${t('eraseBtn')}</button>` : ''}`,
     {
       '#mx': () => showMenu(0),
       '#mq': toMain,
@@ -551,20 +540,19 @@ ${G ? '<h3>Leave the game</h3><button id="mq">Save and go to the main menu</butt
       '#mr': async b => {
         const n = await fromCode($('rcode').value);
         if (!n) {
-          $('rmsg').textContent =
-            'This code is not complete or not valid. Copy the whole code and try again.';
+          $('rmsg').textContent = t('codeNotValid');
           return;
         }
         if (localJson && !b.dataset.y) {
           b.dataset.y = 1;
-          b.textContent = 'Replace my progress?';
-          $('rmsg').textContent = `The code contains level ${n.lv} with ${Object.keys(n.w).length} words.`;
+          b.textContent = t('replaceMyProgress');
+          $('rmsg').textContent = t('codeContains', { lv: n.lv, n: Object.keys(n.w).length });
           return;
         }
         saved = n;
         showMenu(0);
         start(1);
-        toast('Progress restored.');
+        toast(t('progressRestored'));
       },
       '#m1': () => {
         state.snd = state.snd ? 0 : 1;
@@ -601,7 +589,7 @@ ${G ? '<h3>Leave the game</h3><button id="mq">Save and go to the main menu</butt
       '#me': b => {
         if (!b.dataset.y) {
           b.dataset.y = 1;
-          b.textContent = 'Are you sure? Press again';
+          b.textContent = t('areYouSure');
           return;
         }
         state = fresh();

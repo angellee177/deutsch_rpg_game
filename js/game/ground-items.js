@@ -57,12 +57,12 @@ function pickupGroundItem(x, y) {
     const coins = 2 + randomInt(4);
     state.gold += coins;
     beep(440, 550);
-    return `Found ${coins} coins!`;
+    return t('foundCoins', { n: coins });
   }
   if (item.kind === 'herb') {
     state.pot++;
     beep(440, 660);
-    return 'Found a healing herb! +1 potion.';
+    return t('foundHerb');
   }
   if (item.kind === 'word') {
     // Teach a random word the player hasn't learned yet
@@ -72,12 +72,12 @@ function pickupGroundItem(x, y) {
       state.w[w.i] = { s: 0, p: 0, n: day() + 1, v: 0 };
       say(w.full);
       beep(520, 660, 780);
-      return `Found a lost word: ${w.full} = ${w.id}. Added to your word book!`;
+      return t('foundWord', { word: w.full + ' = ' + w.id });
     }
     // All words known — give coins instead
     state.gold += 5;
     beep(440, 550);
-    return 'Found 5 coins!';
+    return t('foundCoins', { n: 5 });
   }
   return null;
 }

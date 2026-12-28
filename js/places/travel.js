@@ -59,7 +59,7 @@ addEventListener('message', e => {
           lock: Object.fromEntries(
             ['markt', 'dschungel', 'buero', ...CITIES.map(c => c.id)]
               .filter(i => !unlocked(i))
-              .map(i => [i, LOCKS[lockOf(i)][0]])
+              .map(i => [i, t(LOCKS[lockOf(i)][0])])
           )
         }
       },
@@ -75,11 +75,11 @@ addEventListener('message', e => {
   }
 });
 function goPlace(id) {
-  if (!unlocked(id)) return explore('That place is still locked. ' + LOCKS[lockOf(id)][0]);
+  if (!unlocked(id)) return explore(t('placeLocked') + ' ' + t(LOCKS[lockOf(id)][0]));
   if (id == 'dschungel') return enterJungle();
   if (id == 'buero' && OFFICE_DATA) return enterOffice();
   const a = id == 'markt' ? TOWN : PLACE.indexOf(id);
-  if (a >= 0) return a == TOWN || areaOpen(a) ? travel(a) : explore('That area is still locked.');
+  if (a >= 0) return a == TOWN || areaOpen(a) ? travel(a) : explore(t('placeLocked'));
   const c = CITIES.find(c => c.id == id);
   if (!c) return explore();
   const n = c.n,

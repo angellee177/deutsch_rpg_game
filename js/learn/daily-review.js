@@ -20,7 +20,7 @@ const dueWords = () => {
 const doneToday = () => state.dy.d == day(),
   dueText = n => {
     const k = (n ?? 0) - day();
-    return k <= 0 ? 'review today' : k == 1 ? 'review tomorrow' : `review in ${k} days`;
+    return k <= 0 ? t('reviewToday') : k == 1 ? t('reviewTomorrow') : t('reviewInNDays', { n: k });
   };
 const lower = s =>
   s
@@ -40,10 +40,10 @@ function daily() {
     n = Math.min(dgoal(), L.length),
     gs = Math.min(3, knownTopics().length);
   overlay(
-    `<div class="hd"><h2>Daily review</h2><button id="dx">Close</button></div><p>${doneToday() ? 'You have finished today’s review.' : state.dy.st && state.dy.d >= day() - 1 ? 'Keep your streak going today.' : 'A few minutes a day helps words stay in your memory.'}</p>
-<div class="row" style="gap:10px 28px;margin:14px 0"><div><b class="word">${L.length}</b><br>words due today</div><div><b class="word">${state.dy.d >= day() - 1 ? state.dy.st : 0}</b><br>days in a row</div><div><b class="word">${Object.keys(state.w).length}</b><br>words learned</div></div>
-${n ? `<p>Next: ${n} word${n > 1 ? 's' : ''}${gs ? ` and ${gs} grammar question${gs > 1 ? 's' : ''}` : ''}.${doneToday() ? '' : ` You earn ${15 + 2 * Math.min(5, state.dy.d == day() - 1 ? state.dy.st : 0)} coins.`}</p><button class="go" id="ds" style="font-size:20px;min-height:54px">${doneToday() ? 'Do another round' : 'Start'}</button>` : `<p>Nothing is due today.${next ? ` The next words come back ${next - day() == 1 ? 'tomorrow' : 'in ' + (next - day()) + ' days'}.` : ' Learn some words from a villager first.'}</p>${Object.keys(state.w).length > 3 ? '<button class="go" id="de">Practise ${dgoal()} words anyway</button>' : ''}`}
-<h3>Your daily goal</h3><div class="row">${[5, 10, 15, 20].map(k => `<button data-g="${k}" class="${k == dgoal() ? 'go' : ''}" aria-pressed="${k == dgoal()}">${k} words</button>`).join('')}</div><h3>Grammar</h3><p>Practise the topics on the way to B2, such as two-way prepositions and Präteritum.</p><button id="dgr">Open the grammar school</button><h3>How it works</h3><p>A word you know comes back after 1, 3, 7, 14, 30 and then 60 days. A word you miss comes back tomorrow.</p>`,
+    `<div class="hd"><h2>${t('dailyReview')}</h2><button id="dx">${t('close')}</button></div><p>${doneToday() ? t('finishedTodayReview') : state.dy.st && state.dy.d >= day() - 1 ? t('keepStreak') : t('fewMinutes')}</p>
+<div class="row" style="gap:10px 28px;margin:14px 0"><div><b class="word">${L.length}</b><br>${t('wordsDue')}</div><div><b class="word">${state.dy.d >= day() - 1 ? state.dy.st : 0}</b><br>${t('daysInARowLabel')}</div><div><b class="word">${Object.keys(state.w).length}</b><br>${t('wordsLearnedLabel')}</div></div>
+${n ? `<p>${t('nWords', { n })}${gs ? ` + ${gs} ${t('grammar_')}` : ''}.${doneToday() ? '' : ` ${t('youEarnCoins', { n: 15 + 2 * Math.min(5, state.dy.d == day() - 1 ? state.dy.st : 0) })}`}</p><button class="go" id="ds" style="font-size:20px;min-height:54px">${doneToday() ? t('doAnotherRound') : t('start')}</button>` : `<p>${t('nothingDue')}${next ? ` ${next - day() == 1 ? t('reviewTomorrow') : t('reviewInNDays', { n: next - day() })}.` : t('learnFromVillagerFirst')}</p>${Object.keys(state.w).length > 3 ? `<button class="go" id="de">${t('practiseNAnyway', { n: dgoal() })}</button>` : ''}`}
+<h3>${t('dailyGoal')}</h3><div class="row">${[5, 10, 15, 20].map(k => `<button data-g="${k}" class="${k == dgoal() ? 'go' : ''}" aria-pressed="${k == dgoal()}">${t('nWords', { n: k })}</button>`).join('')}</div><h3>${t('grammar_')}</h3><p>${t('grammarDailyHint')}</p><button id="dgr">${t('openGrammarSchool')}</button><h3>${t('howItWorks')}</h3><p>${t('spacedExplain')}</p>`,
     {
       '#dx': () => {
         showMenu(0);
@@ -90,7 +90,7 @@ function session(words, real) {
     done = 0;
   const miss = [];
   const head = () =>
-    `<div class="hd"><b>${Math.min(done + 1, total)} of ${total}</b><button id="dx">Stop</button></div><div class="bar" style="width:100%;background:var(--soft);margin:6px 0 16px"><i style="width:${(done / total) * 100}%;background:var(--ok)"></i></div>`;
+    `<div class="hd"><b>${t('nOfM', { n: Math.min(done + 1, total), m: total })}</b><button id="dx">${t('stop_')}</button></div><div class="bar" style="width:100%;background:var(--soft);margin:6px 0 16px"><i style="width:${(done / total) * 100}%;background:var(--ok)"></i></div>`;
   const after = (it, y, txt, sp) => {
     beep(...(y ? [660, 880] : [200, 140]));
     say(sp);
@@ -128,7 +128,7 @@ function session(words, real) {
     if (!it.again) done++;
     save();
     $('dfb').innerHTML =
-      `<p class="fb ${y ? 'y' : 'n'}">${y ? 'Correct!' : 'Not quite.' + (it.w ? ' You will see it once more.' : '')}</p><p>${txt}</p><button class="go" id="dn">Continue</button>`;
+      `<p class="fb ${y ? 'y' : 'n'}">${y ? t('correct') : t('notQuite') + (it.w ? t('youSeeItAgain') : '')}</p><p>${txt}</p><button class="go" id="dn">${t('continue_')}</button>`;
     $('dn').onclick = step2;
     $('dn').focus();
     $('dn').scrollIntoView({
@@ -171,7 +171,7 @@ function session(words, real) {
         .slice(0, 3);
       overlay(
         head() +
-          `<p>What is it in German?</p><p class="word">${w.id}</p><div class="opts">${shuffle([w, ...oth])
+          `<p>${t('whatIsInGerman')}</p><p class="word">${w.id}</p><div class="opts">${shuffle([w, ...oth])
             .map(z => `<button data-v="${z.full}" lang="de">${z.full}</button>`)
             .join('')}</div><div id="dfb"></div>`,
         {
@@ -183,7 +183,7 @@ function session(words, real) {
     }
     overlay(
       head() +
-        `<p>${w.art ? 'Type the German word with der, die or das' : 'Type it in German'}</p><p class="word">${w.id}</p><form class="row" id="df"><input id="dans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" style="border:2px solid var(--plum);border-radius:8px;background:#fff;min-height:50px;padding:6px 12px;flex:1 1 200px;font-size:19px"><button class="go">Check</button></form>${umlautKeys()}<p id="dm" class="fb" role="status"></p><div id="dfb"></div>`,
+        `<p>${w.art ? t('typeWithDDD') : t('typeInGerman')}</p><p class="word">${w.id}</p><form class="row" id="df"><input id="dans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" style="border:2px solid var(--plum);border-radius:8px;background:#fff;min-height:50px;padding:6px 12px;flex:1 1 200px;font-size:19px"><button class="go">Check</button></form>${umlautKeys()}<p id="dm" class="fb" role="status"></p><div id="dfb"></div>`,
       ev
     );
     connectUmlauts($('dans'), $('mn'));
@@ -194,7 +194,7 @@ function session(words, real) {
       if (!a || $('dans').disabled) return;
       const hasArt = /^(der|die|das)\s/i.test(a);
       if (w.art && !hasArt && lower(a) == lower(w.de)) {
-        $('dm').textContent = 'Right word. Now add der, die or das in front.';
+        $('dm').textContent = t('addArticle');
         return;
       }
       $('dm').textContent = '';
@@ -209,9 +209,9 @@ function session(words, real) {
         y,
         ex +
           (y && !cap
-            ? '<br><b>Remember the capital letter: ' + w.de + '.</b>'
+            ? '<br><b>' + t('rememberCapital', { word: w.de }) + '</b>'
             : y && bare.toLowerCase() != w.de.toLowerCase()
-              ? '<br>The proper spelling is ' + w.de + '.'
+              ? '<br>' + t('properSpelling', { word: w.de })
               : ''),
         w.full
       );
@@ -236,12 +236,12 @@ function session(words, real) {
       };
       const c = 15 + 2 * Math.min(5, state.dy.st - 1);
       state.gold += c;
-      m = `You earned ${c} coins. ${state.dy.st > 1 ? `${state.dy.st} days in a row!` : 'Come back tomorrow to start a streak.'}`;
+      m = `${t('earnedCoins', { n: c })} ${state.dy.st > 1 ? t('daysInARow', { n: state.dy.st }) : t('comeBackTomorrow')}`;
       beep(520, 660, 880, 1040);
     }
     save();
     overlay(
-      `<h2>Gut gemacht!</h2><p>${right} of ${total} right the first time. ${m}</p>${miss.length ? `<h3>Look at these again</h3><ul>${[...new Set(miss)].map(w => `<li><b lang="de">${wordHtml(w)}</b>${w.pl ? `, die ${w.pl}` : ''} = ${w.id}</li>`).join('')}</ul>` : ''}<p>${dueWords().length ? `${dueWords().length} more words are due today if you have time.` : 'Nothing else is due today.'}</p><button class="go" id="dx">Back to the game</button>`,
+      `<h2>Gut gemacht!</h2><p>${t('nOfMRightFirstTime', { n: right, m: total })} ${m}</p>${miss.length ? `<h3>${t('lookAtTheseAgain')}</h3><ul>${[...new Set(miss)].map(w => `<li><b lang="de">${wordHtml(w)}</b>${w.pl ? `, die ${w.pl}` : ''} = ${w.id}</li>`).join('')}</ul>` : ''}<p>${dueWords().length ? t('moreWordsDue', { n: dueWords().length }) : t('nothingElseDue')}</p><button class="go" id="dx">${t('backToGame')}</button>`,
       {
         '#dx': () => {
           showMenu(0);

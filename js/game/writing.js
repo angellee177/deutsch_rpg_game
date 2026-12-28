@@ -32,7 +32,7 @@ function moveWritingLevel(right) {
   const before = writingLevel();
   state.wl = Math.max(0, Math.min(99, state.wl + (right ? POINTS_RIGHT : -POINTS_WRONG)));
   const now = writingLevel();
-  if (now > before) toast(`Your writing is now ${WRITING_LEVELS[now]}. The tasks get harder.`);
+  if (now > before) toast(t('writingLevelUp', { level: WRITING_LEVELS[now] }));
 }
 /* Mostly the player's level, sometimes one easier or one harder */
 function taskLevel() {
@@ -69,13 +69,13 @@ function checkWritten(answer, answers) {
     want = answers.find(a => plain(a) == plain(given));
   if (!want) {
     const near = Math.min(...answers.map(a => letterDistance(plain(a), plain(given))));
-    return { right: false, note: near == 1 ? 'Very close: only one letter is different.' : '' };
+    return { right: false, note: near == 1 ? t('veryClose') : '' };
   }
   const words = plainWords(given),
     small = plainWords(want).find((w, i) => i && /^[A-ZÄÖÜ]/.test(w) && !/^[A-ZÄÖÜ]/.test(words[i]));
-  if (small) return { right: true, part: 1, note: `Right, but write „${small}“ with a capital letter.` };
+  if (small) return { right: true, part: 1, note: t('writeCapital', { word: small }) };
   const commas = s => (s.match(/,/g) || []).length;
-  return { right: true, note: commas(given) < commas(want) ? 'Do not forget the comma.' : '' };
+  return { right: true, note: commas(given) < commas(want) ? t('dontForgetComma') : '' };
 }
 const plainWords = s =>
   s
@@ -127,21 +127,21 @@ function askWriting(level, q) {
 }
 function askTask() {
   const level = taskLevel(),
-    t = freshTask(WRITING_BANK[level], t => t.task),
-    gap = t.task.includes('___'),
+    tk = freshTask(WRITING_BANK[level], x => x.task),
+    gap = tk.task.includes('___'),
     // The German sentence large, the instruction in brackets below it
-    [, german, order] = t.task.match(/^(.*?)(?: (\([^()]*\)))?$/),
-    solution = gap ? german.replace('___', t.answers[0]) : '';
+    [, german, order] = tk.task.match(/^(.*?)(?: (\([^()]*\)))?$/),
+    solution = gap ? german.replace('___', tk.answers[0]) : '';
   askWriting(level, {
-    label: WRITING_KINDS[t.kind],
+    label: WRITING_KINDS[tk.kind],
     big: `<span lang="de">${german}</span>${order ? ` <small>${order}</small>` : ''}`,
-    answers: t.answers,
+    answers: tk.answers,
     solution,
-    why: t.why,
-    speak: solution || t.answers[0],
-    hint: t.answers[0].slice(0, gap ? 1 : 5),
-    strict: t.kind == 'fix',
-    long: /^(join|change|fix)$/.test(t.kind)
+    why: tk.why,
+    speak: solution || tk.answers[0],
+    hint: tk.answers[0].slice(0, gap ? 1 : 5),
+    strict: tk.kind == 'fix',
+    long: /^(join|change|fix)$/.test(tk.kind)
   });
 }
 function askVerb() {
@@ -156,9 +156,9 @@ function askVerb() {
     full = `${who} ${v[form]}`;
   askWriting(level, {
     label: {
-      du: 'Write the present form for du',
-      past: 'Write the Präteritum for er',
-      perfect: 'Write the Perfekt for er, with hat or ist'
+      du: t('writeFormDu'),
+      past: t('writeFormPast'),
+      perfect: t('writeFormPerfect')
     }[form],
     big: `<span lang="de">${who} ___</span> <small>(${v.infinitive}: ${v.english})</small>`,
     answers: [v[form], full],
@@ -179,7 +179,7 @@ function askGapTyped() {
     right = options.split('|')[0],
     solution = sentence.replace('___', right);
   askWriting(WRITING_LEVELS[writingLevel()], {
-    label: 'Complete the word. The first letter is given',
+    label: t('completeFirstLetter'),
     big: `<span lang="de">${sentence.replace('___', right[0] + '___')}</span> <small>${english}</small>`,
     answers: [right, right.slice(1)],
     solution,
@@ -201,8 +201,8 @@ function askDictation() {
   if (list.length < 3) return false;
   const [german, english] = freshTask(list, s => 'ear ' + s[0]);
   askWriting(level, {
-    label: 'Listen and write the sentence',
-    big: '<button type="button" id="sp">Play again</button>',
+    label: t('listenAndWrite'),
+    big: `<button type="button" id="sp">${t('playAgain')}</button>`,
     answers: [german],
     why: english,
     speak: german,

@@ -17,7 +17,7 @@ const updateHud = () => {
   $('hud').hidden = screenMode == 'title';
   $('aname').textContent = AREAS[state.a].n;
   $('lvl').textContent = state.a == CAVE ? LEVEL_OF_AREA[cave.ra] : LEVEL_OF_AREA[state.a];
-  $('gd').textContent = 'Coins ' + state.gold;
+  $('gd').textContent = t('coins') + ' ' + state.gold;
   $('bMap').disabled = $('bSpk').disabled = screenMode != 'map';
   $('bMap').hidden = !unlocked('markt');
   $('bSpk').hidden = !unlocked('speak');
@@ -27,37 +27,42 @@ const updateHud = () => {
       b = $('bDay');
     b.hidden = !k;
     b.disabled = screenMode != 'map';
-    b.textContent = doneToday() ? 'Daily done' : n ? `Daily (${n})` : 'Daily';
+    b.textContent = doneToday() ? t('dailyDone') : n ? `${t('daily')} (${n})` : t('daily');
     b.classList.toggle('call', k && n > 0 && !doneToday());
   }
-  $('bMap').textContent = innerWidth < 600 ? 'Map' : 'World map';
+  $('bMap').textContent = innerWidth < 600 ? t('map') : t('worldMap');
   $('hpt').textContent = `HP ${state.hp}/${maxHp()}`;
   $('hpb').style.width = (state.hp / maxHp()) * 100 + '%';
-  $('lvt').textContent = (innerWidth < 600 ? 'Lv ' : 'Level ') + state.lv;
+  $('lvt').textContent = (innerWidth < 600 ? 'Lv ' : t('level') + ' ') + state.lv;
   $('lvt').parentNode.title = `${state.xp} of ${xpNeeded()} XP`;
   $('xpb').style.width = (state.xp / xpNeeded()) * 100 + '%';
 };
 const wordHtml = w => (w.art ? `<span class="${w.art}">${w.art}</span> ${w.de}` : w.de);
 const quest = () => {
   const a = state.a;
-  if (a == TOWN) return 'Visit the shops, chat with people, or explore the cave.';
+  if (a == TOWN) return t('visitShops');
   if (a == JUNGLE) return jquest();
   if (a == OFFICE)
-    return `Learn from colleagues: ${lessonsDone(OFFICE)}/${lessonsTotal(OFFICE)}. Tickets closed: ${state.tk.length}/${OFFICE_DATA.tickets.length}.`;
+    return t('learnOffice', {
+      done: lessonsDone(OFFICE),
+      total: lessonsTotal(OFFICE),
+      tickets: state.tk.length,
+      totalTickets: OFFICE_DATA.tickets.length
+    });
   if (a >= FIRST_CITY)
-    return `Meet the people of ${CITIES[a - FIRST_CITY].n}. ${cityLeft(CITIES[a - FIRST_CITY])}`;
-  if (a == CAVE) return `Floor ${cave.fl}: find the stairs down.`;
-  if (state.b[a])
-    return a == 8
-      ? 'All the words are back. You are free to practise anywhere.'
-      : 'Boss defeated! The road east is open.';
+    return t('meetPeople', { city: CITIES[a - FIRST_CITY].n, left: cityLeft(CITIES[a - FIRST_CITY]) });
+  if (a == CAVE) return t('floorFind', { n: cave.fl });
+  if (state.b[a]) return a == 8 ? t('allWordsBack') : t('bossDefeated');
   if (bossReady(a)) {
     const gate = grammarGateCheck(a);
-    if (!gate.ready)
-      return `Grammar: ${gate.passed}/${gate.total} topics passed. Open the grammar school to practise.`;
-    return `Fight ${AREAS[a].boss.n} on the road east.`;
+    if (!gate.ready) return t('grammarStatus', { passed: gate.passed, total: gate.total });
+    return t('fightBoss', { name: AREAS[a].boss.n });
   }
-  return `Learn from villagers: ${lessonsDone(a)}/${lessonsTotal(a)}. Defeat monsters: ${Math.min(4, state.k[a])}/4.`;
+  return t('learnFromVillagers', {
+    done: lessonsDone(a),
+    total: lessonsTotal(a),
+    kills: Math.min(4, state.k[a])
+  });
 };
 const arrow = r =>
   `<svg viewBox="0 0 20 20" style="transform:rotate(${r}deg)"><path d="M10 3 18 16H2z" fill="#2c1338"/></svg>`;

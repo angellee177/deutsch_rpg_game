@@ -1430,6 +1430,1467 @@ const L10N = {
     uk: 'Ваш рівень письма тепер {level}. Завдання стають складнішими.',
     es: 'Tu escritura es ahora {level}. Las tareas se ponen más difíciles.',
     id: 'Tingkat menulismu sekarang {level}. Tugas menjadi lebih sulit.'
+  },
+
+  /* ---- Lock / travel messages ---- */
+  placeLocked: {
+    en: 'That place is still locked.',
+    tr: 'O yer hâlâ kilitli.',
+    ar: 'هذا المكان لا يزال مغلقاً.',
+    uk: 'Це місце ще заблоковано.',
+    es: 'Ese lugar aún está bloqueado.',
+    id: 'Tempat itu masih terkunci.'
+  },
+  lockMarkt: {
+    en: 'Finish the first steps with the people of Das Dorf.',
+    tr: 'Das Dorf halkıyla ilk adımları tamamla.',
+    ar: 'أكمل الخطوات الأولى مع أهل Das Dorf.',
+    uk: 'Завершіть перші кроки з людьми Das Dorf.',
+    es: 'Completa los primeros pasos con la gente de Das Dorf.',
+    id: 'Selesaikan langkah pertama dengan penduduk Das Dorf.'
+  },
+  lockDschungel: {
+    en: 'Beat the boss of Das Dorf and enter Der Wald.',
+    tr: "Das Dorf bosunu yen ve Der Wald'a gir.",
+    ar: 'اهزم رئيس Das Dorf وادخل Der Wald.',
+    uk: 'Переможіть боса Das Dorf і увійдіть у Der Wald.',
+    es: 'Derrota al jefe de Das Dorf y entra a Der Wald.',
+    id: 'Kalahkan bos Das Dorf dan masuk ke Der Wald.'
+  },
+  lockCity: {
+    en: 'Beat the boss of Der Wald and enter Die Burg.',
+    tr: "Der Wald bosunu yen ve Die Burg'a gir.",
+    ar: 'اهزم رئيس Der Wald وادخل Die Burg.',
+    uk: 'Переможіть боса Der Wald і увійдіть у Die Burg.',
+    es: 'Derrota al jefe de Der Wald y entra a Die Burg.',
+    id: 'Kalahkan bos Der Wald dan masuk ke Die Burg.'
+  },
+  lockBuero: {
+    en: 'Beat the boss of Die Burg and reach level A2.',
+    tr: 'Die Burg bosunu yen ve A2 seviyesine ulaş.',
+    ar: 'اهزم رئيس Die Burg وصل إلى المستوى A2.',
+    uk: 'Переможіть боса Die Burg і досягніть рівня A2.',
+    es: 'Derrota al jefe de Die Burg y alcanza el nivel A2.',
+    id: 'Kalahkan bos Die Burg dan capai level A2.'
+  },
+
+  /* ---- Tutorial ---- */
+  newsMarkt: {
+    en: 'Die Marktstadt is open! Walk west out of Das Dorf, or use the World map.',
+    tr: "Die Marktstadt açıldı! Das Dorf'tan batıya yürü veya Dünya haritasını kullan.",
+    ar: 'Die Marktstadt مفتوحة! امشِ غرباً أو استخدم خريطة العالم.',
+    uk: 'Die Marktstadt відкрито! Йди на захід або скористайся картою світу.',
+    es: '¡Die Marktstadt está abierta! Camina al oeste o usa el mapa.',
+    id: 'Die Marktstadt terbuka! Jalan ke barat atau gunakan Peta dunia.'
+  },
+  newsDschungel: {
+    en: 'Der Dschungel is open! Find it on the World map.',
+    tr: 'Der Dschungel açıldı! Dünya haritasında bul.',
+    ar: 'Der Dschungel مفتوح! جده على خريطة العالم.',
+    uk: 'Der Dschungel відкрито! Знайди на карті світу.',
+    es: '¡Der Dschungel está abierto! Encuéntralo en el mapa.',
+    id: 'Der Dschungel terbuka! Temukan di Peta dunia.'
+  },
+  newsCity: {
+    en: 'Six real cities are open! Travel there by train from the World map.',
+    tr: 'Altı gerçek şehir açıldı! Dünya haritasından trenle git.',
+    ar: 'ست مدن حقيقية مفتوحة! سافر بالقطار من خريطة العالم.',
+    uk: 'Шість справжніх міст відкрито! Дістанься потягом з карти світу.',
+    es: '¡Seis ciudades reales están abiertas! Viaja en tren desde el mapa.',
+    id: 'Enam kota nyata terbuka! Pergi dengan kereta dari Peta dunia.'
+  },
+  newsSpeak: {
+    en: 'The speaking exam hall is open! Use the Speak button at the top.',
+    tr: 'Konuşma sınav salonu açıldı! Üstteki Konuş düğmesini kullan.',
+    ar: 'قاعة اختبار المحادثة مفتوحة! استخدم زر تحدث في الأعلى.',
+    uk: 'Зал усного іспиту відкрито! Натисни кнопку Говори вгорі.',
+    es: '¡La sala del examen oral está abierta! Usa el botón Hablar arriba.',
+    id: 'Aula ujian bicara terbuka! Gunakan tombol Bicara di atas.'
+  },
+  newsBuero: {
+    en: 'Das Büro is open! Learn work words there. Find it on the World map.',
+    tr: 'Das Büro açıldı! Orada iş kelimelerini öğren. Dünya haritasında bul.',
+    ar: 'Das Büro مفتوح! تعلّم كلمات العمل هناك. جده على خريطة العالم.',
+    uk: 'Das Büro відкрито! Вивчай робочі слова. Знайди на карті світу.',
+    es: '¡Das Büro está abierto! Aprende palabras de trabajo. Encuéntralo en el mapa.',
+    id: 'Das Büro terbuka! Pelajari kata kerja di sana. Temukan di Peta dunia.'
+  },
+  tutorialDone: {
+    en: 'Well done, you know the basics! You got 10 coins. The yellow arrow always shows your next goal.',
+    tr: 'Aferin, temelleri biliyorsun! 10 altın kazandın. Sarı ok her zaman hedefini gösterir.',
+    ar: 'أحسنت! حصلت على 10 عملات. السهم الأصفر يشير دائماً لهدفك التالي.',
+    uk: 'Молодець! Ти отримав 10 монет. Жовта стрілка завжди показує наступну ціль.',
+    es: '¡Bien hecho! Conseguiste 10 monedas. La flecha amarilla muestra tu próximo objetivo.',
+    id: 'Bagus! Dapat 10 koin. Panah kuning selalu menunjukkan tujuan berikutnya.'
+  },
+  tutorialSkipped: {
+    en: 'Tutorial skipped. The yellow arrow always shows your next goal.',
+    tr: 'Eğitim atlandı. Sarı ok her zaman hedefini gösterir.',
+    ar: 'تم تخطي البرنامج التعليمي. السهم الأصفر يشير دائماً لهدفك.',
+    uk: 'Навчання пропущено. Жовта стрілка завжди показує наступну ціль.',
+    es: 'Tutorial saltado. La flecha amarilla muestra tu próximo objetivo.',
+    id: 'Tutorial dilewati. Panah kuning selalu menunjukkan tujuan berikutnya.'
+  },
+  walkAround: {
+    en: 'Walk around',
+    tr: 'Etrafta dolaş',
+    ar: 'تجوّل',
+    uk: 'Прогуляйся',
+    es: 'Camina',
+    id: 'Jalan-jalan'
+  },
+  dragOrArrow: {
+    en: 'Drag on the map or hold an arrow button.',
+    tr: 'Haritada sürükle veya ok düğmesine bas.',
+    ar: 'اسحب على الخريطة أو اضغط زر سهم.',
+    uk: 'Проведи по карті або тримай кнопку стрілки.',
+    es: 'Arrastra en el mapa o mantén un botón de flecha.',
+    id: 'Geser di peta atau tahan tombol panah.'
+  },
+  useArrowsOrClick: {
+    en: 'Use the arrow keys or WASD, or click a place on the map.',
+    tr: 'Ok tuşları, WASD veya haritadaki bir yere tıkla.',
+    ar: 'استخدم مفاتيح الأسهم أو WASD أو انقر على الخريطة.',
+    uk: 'Використовуй стрілки, WASD або клікни на карті.',
+    es: 'Usa las flechas, WASD o haz clic en el mapa.',
+    id: 'Gunakan tombol panah, WASD, atau klik peta.'
+  },
+  learnFirstWords: {
+    en: 'Learn your first words',
+    tr: 'İlk kelimelerini öğren',
+    ar: 'تعلّم كلماتك الأولى',
+    uk: 'Вивчи перші слова',
+    es: 'Aprende tus primeras palabras',
+    id: 'Pelajari kata pertamamu'
+  },
+  followArrowTo: {
+    en: 'Follow the yellow arrow and walk up to {name}.',
+    tr: 'Sarı oku takip et ve {name} kişisine yaklaş.',
+    ar: 'اتبع السهم الأصفر وامشِ إلى {name}.',
+    uk: 'Слідуй за жовтою стрілкою і підійди до {name}.',
+    es: 'Sigue la flecha amarilla y acércate a {name}.',
+    id: 'Ikuti panah kuning dan dekati {name}.'
+  },
+  fightAMonster: {
+    en: 'Fight a monster',
+    tr: 'Bir canavarla savaş',
+    ar: 'قاتل وحشاً',
+    uk: 'Бийся з монстром',
+    es: 'Lucha contra un monstruo',
+    id: 'Lawan monster'
+  },
+  walkUpToMonster: {
+    en: 'Walk up to the monster under the arrow. Right answers attack it.',
+    tr: 'Okun altındaki canavara yaklaş. Doğru cevaplar saldırır.',
+    ar: 'امشِ إلى الوحش تحت السهم. الإجابات الصحيحة تهاجمه.',
+    uk: 'Підійди до монстра під стрілкою. Правильні відповіді атакують.',
+    es: 'Acércate al monstruo bajo la flecha. Las respuestas correctas lo atacan.',
+    id: 'Dekati monster di bawah panah. Jawaban benar menyerangnya.'
+  },
+  lookAtWords: {
+    en: 'Look at your words',
+    tr: 'Kelimelerine bak',
+    ar: 'انظر إلى كلماتك',
+    uk: 'Переглянь свої слова',
+    es: 'Mira tus palabras',
+    id: 'Lihat kata-katamu'
+  },
+  pressBook: {
+    en: 'Press Book at the top to see everything you have learned.',
+    tr: 'Öğrendiklerini görmek için üstteki Kitap düğmesine bas.',
+    ar: 'اضغط على كتاب في الأعلى لرؤية كل ما تعلمته.',
+    uk: 'Натисни Книга вгорі, щоб побачити все, що вивчив.',
+    es: 'Pulsa Libro arriba para ver todo lo que has aprendido.',
+    id: 'Tekan Buku di atas untuk melihat yang sudah dipelajari.'
+  },
+  stepNofM: {
+    en: 'Step {n} of {m}',
+    tr: 'Adım {n} / {m}',
+    ar: 'الخطوة {n} من {m}',
+    uk: 'Крок {n} з {m}',
+    es: 'Paso {n} de {m}',
+    id: 'Langkah {n} dari {m}'
+  },
+  skipTutorial: {
+    en: 'Skip the tutorial',
+    tr: 'Eğitimi atla',
+    ar: 'تخطّ البرنامج التعليمي',
+    uk: 'Пропустити навчання',
+    es: 'Saltar el tutorial',
+    id: 'Lewati tutorial'
+  },
+  drankPotion: {
+    en: 'You drank a potion and recovered HP.',
+    tr: 'İksir içtin ve HP kazandın.',
+    ar: 'شربت جرعة واستعدت نقاط الصحة.',
+    uk: "Ти випив зілля і відновив здоров'я.",
+    es: 'Bebiste una poción y recuperaste HP.',
+    id: 'Kamu minum ramuan dan memulihkan HP.'
+  },
+  hintOffice: {
+    en: 'Talk to colleagues, fix bugs, and open the ticket board at the top.',
+    tr: 'İş arkadaşlarınla konuş, hataları düzelt ve üstteki bilet panosunu aç.',
+    ar: 'تحدث مع الزملاء، أصلح الأخطاء، وافتح لوحة التذاكر.',
+    uk: 'Поговори з колегами, виправ помилки і відкрий дошку завдань.',
+    es: 'Habla con colegas, arregla errores y abre el panel de tickets.',
+    id: 'Bicara dengan rekan kerja, perbaiki bug, dan buka papan tiket.'
+  },
+  hintJungle: {
+    en: 'Walk into things to use them: bushes, fruit trees, animals. Fish with the round button next to the river.',
+    tr: 'Kullanmak için üzerlerine yürü: çalılar, meyve ağaçları, hayvanlar. Nehir kenarındaki düğmeyle balık tut.',
+    ar: 'امشِ نحو الأشياء لاستخدامها: الشجيرات، الأشجار، الحيوانات. اصطد السمك بالزر بجانب النهر.',
+    uk: "Підходь до об'єктів: кущі, дерева, тварини. Лови рибу кнопкою біля річки.",
+    es: 'Camina hacia las cosas para usarlas: arbustos, árboles, animales. Pesca con el botón junto al río.',
+    id: 'Jalan ke benda untuk menggunakannya: semak, pohon buah, hewan. Pancing dengan tombol di dekat sungai.'
+  },
+  hintTown: {
+    en: 'Walk up to people to chat, or through a door to go in.',
+    tr: 'İnsanlarla konuşmak için yaklaş veya kapıdan geç.',
+    ar: 'اقترب من الناس للدردشة أو ادخل من الباب.',
+    uk: 'Підійди до людей або увійди через двері.',
+    es: 'Acércate a la gente para charlar, o pasa por una puerta.',
+    id: 'Dekati orang untuk mengobrol, atau lewati pintu untuk masuk.'
+  },
+  drinkPotion: {
+    en: 'Drink potion',
+    tr: 'İksir iç',
+    ar: 'اشرب جرعة',
+    uk: 'Випити зілля',
+    es: 'Beber poción',
+    id: 'Minum ramuan'
+  },
+  welcomeGrammarSchool: {
+    en: 'Welcome to the grammar school! Here you can practise every topic on the way to B2.',
+    tr: "Gramer okuluna hoş geldin! Burada B2'ye kadar her konuyu çalışabilirsin.",
+    ar: 'مرحباً في مدرسة القواعد! هنا يمكنك التدرب على كل موضوع حتى B2.',
+    uk: 'Ласкаво просимо до школи граматики! Тут можна практикувати кожну тему до B2.',
+    es: '¡Bienvenido a la escuela de gramática! Practica cada tema camino al B2.',
+    id: 'Selamat datang di sekolah tata bahasa! Berlatih setiap topik menuju B2.'
+  },
+  openGrammarSchool: {
+    en: 'Open the grammar school',
+    tr: 'Gramer okulunu aç',
+    ar: 'افتح مدرسة القواعد',
+    uk: 'Відкрити школу граматики',
+    es: 'Abrir la escuela de gramática',
+    id: 'Buka sekolah tata bahasa'
+  },
+  notNow: {
+    en: 'Not now',
+    tr: 'Şimdi değil',
+    ar: 'ليس الآن',
+    uk: 'Не зараз',
+    es: 'Ahora no',
+    id: 'Tidak sekarang'
+  },
+  chatInGerman: {
+    en: 'Chat in German',
+    tr: 'Almanca sohbet et',
+    ar: 'تحدث بالألمانية',
+    uk: 'Спілкуйся німецькою',
+    es: 'Charla en alemán',
+    id: 'Ngobrol dalam bahasa Jerman'
+  },
+  practiseLesenHoeren: {
+    en: 'Practise Lesen and Hören',
+    tr: 'Lesen ve Hören çalış',
+    ar: 'تدرّب على القراءة والاستماع',
+    uk: 'Практикуй Lesen і Hören',
+    es: 'Practicar Lesen y Hören',
+    id: 'Latihan Lesen dan Hören'
+  },
+  wordNofM: {
+    en: '{name}, word {n} of {m}',
+    tr: '{name}, kelime {n} / {m}',
+    ar: '{name}، كلمة {n} من {m}',
+    uk: '{name}, слово {n} з {m}',
+    es: '{name}, palabra {n} de {m}',
+    id: '{name}, kata {n} dari {m}'
+  },
+  pluralDie: {
+    en: 'Plural: die {pl}',
+    tr: 'Çoğul: die {pl}',
+    ar: 'الجمع: die {pl}',
+    uk: 'Множина: die {pl}',
+    es: 'Plural: die {pl}',
+    id: 'Jamak: die {pl}'
+  },
+  noPlural: {
+    en: 'Not usually used in the plural',
+    tr: 'Genellikle çoğul kullanılmaz',
+    ar: 'لا يُستخدم عادة في الجمع',
+    uk: 'Зазвичай не вживається у множині',
+    es: 'No se usa normalmente en plural',
+    id: 'Biasanya tidak digunakan dalam bentuk jamak'
+  },
+  learnWithArticle: {
+    en: '. Learn it together with its article.',
+    tr: '. Artikelle birlikte öğren.',
+    ar: '. تعلّمها مع أداة التعريف.',
+    uk: '. Вивчай разом із артиклем.',
+    es: '. Apréndelo junto con su artículo.',
+    id: '. Pelajari bersama artikelnya.'
+  },
+  verbInfinitive: {
+    en: 'Verb, infinitive form.',
+    tr: 'Fiil, mastar hali.',
+    ar: 'فعل، صيغة المصدر.',
+    uk: 'Дієслово, інфінітив.',
+    es: 'Verbo, forma infinitiva.',
+    id: 'Kata kerja, bentuk infinitif.'
+  },
+  adjective_: {
+    en: 'Adjective.',
+    tr: 'Sıfat.',
+    ar: 'صفة.',
+    uk: 'Прикметник.',
+    es: 'Adjetivo.',
+    id: 'Kata sifat.'
+  },
+  phraseOrFunction: {
+    en: 'Phrase or function word.',
+    tr: 'Deyim veya işlev sözcüğü.',
+    ar: 'عبارة أو كلمة وظيفية.',
+    uk: 'Фраза або службове слово.',
+    es: 'Frase o palabra funcional.',
+    id: 'Frasa atau kata fungsi.'
+  },
+  nextWord: {
+    en: 'Next word',
+    tr: 'Sonraki kelime',
+    ar: 'الكلمة التالية',
+    uk: 'Наступне слово',
+    es: 'Siguiente palabra',
+    id: 'Kata berikutnya'
+  },
+  done_: { en: 'Done', tr: 'Tamam', ar: 'تم', uk: 'Готово', es: 'Hecho', id: 'Selesai' },
+  back_: { en: 'Back', tr: 'Geri', ar: 'رجوع', uk: 'Назад', es: 'Atrás', id: 'Kembali' },
+  newWordsAdded: {
+    en: '{n} new words added to your book. Now test them by fighting monsters!',
+    tr: '{n} yeni kelime kitabına eklendi. Canavarlarla savaşarak test et!',
+    ar: 'تمت إضافة {n} كلمة جديدة. اختبرها بقتال الوحوش!',
+    uk: '{n} нових слів додано до книги. Перевір їх у бою з монстрами!',
+    es: '¡{n} palabras añadidas! Pruébalas luchando contra monstruos!',
+    id: '{n} kata baru ditambahkan. Uji dengan melawan monster!'
+  },
+  lessonRepeated: {
+    en: 'Lesson repeated.',
+    tr: 'Ders tekrarlandı.',
+    ar: 'تمت إعادة الدرس.',
+    uk: 'Урок повторено.',
+    es: 'Lección repetida.',
+    id: 'Pelajaran diulang.'
+  },
+  grammarLevelNofM: {
+    en: 'Grammar {level}, {n} of {m}',
+    tr: 'Gramer {level}, {n} / {m}',
+    ar: 'قواعد {level}، {n} من {m}',
+    uk: 'Граматика {level}, {n} з {m}',
+    es: 'Gramática {level}, {n} de {m}',
+    id: 'Tata bahasa {level}, {n} dari {m}'
+  },
+  nextTopic: {
+    en: 'Next topic',
+    tr: 'Sonraki konu',
+    ar: 'الموضوع التالي',
+    uk: 'Наступна тема',
+    es: 'Siguiente tema',
+    id: 'Topik berikutnya'
+  },
+  grammarInBattle: {
+    en: 'Grammar questions now appear in battle. You can reread the explanations in the Book.',
+    tr: "Gramer soruları artık savaşta çıkıyor. Kitap'ta tekrar okuyabilirsin.",
+    ar: 'أسئلة القواعد تظهر الآن في المعركة. أعد قراءة الشروحات في الكتاب.',
+    uk: "Граматичні питання тепер з'являються в бою. Пояснення можна перечитати в Книзі.",
+    es: 'Las preguntas de gramática ahora aparecen en batalla. Relee las explicaciones en el Libro.',
+    id: 'Pertanyaan tata bahasa sekarang muncul di pertempuran. Baca ulang penjelasan di Buku.'
+  },
+  aVillager: {
+    en: 'a villager',
+    tr: 'bir köylü',
+    ar: 'أحد القرويين',
+    uk: 'мешканець',
+    es: 'un aldeano',
+    id: 'seorang penduduk'
+  },
+
+  /* ---- Saving / menu ---- */
+  browserNotSaving: {
+    en: 'Your browser is not saving progress. Open the Menu and make a backup code.',
+    tr: 'Tarayıcın ilerlemeyi kaydetmiyor. Menüyü aç ve yedek kodu al.',
+    ar: 'متصفحك لا يحفظ التقدم. افتح القائمة واصنع رمز نسخ احتياطي.',
+    uk: 'Браузер не зберігає прогрес. Відкрий Меню і зроби код.',
+    es: 'Tu navegador no guarda el progreso. Abre el Menú y crea un código.',
+    id: 'Browser tidak menyimpan progres. Buka Menu dan buat kode cadangan.'
+  },
+  whichProgress: {
+    en: 'Which progress do you want to keep?',
+    tr: 'Hangi ilerlemeyi saklamak istiyorsun?',
+    ar: 'أي تقدم تريد الاحتفاظ به؟',
+    uk: 'Який прогрес хочеш зберегти?',
+    es: '¿Qué progreso quieres conservar?',
+    id: 'Progres mana yang ingin kamu simpan?'
+  },
+  differentSaves: {
+    en: 'This device and the cloud have different saves, probably because you played on another device.',
+    tr: 'Bu cihaz ve bulut farklı kayıtlara sahip, muhtemelen başka bir cihazda oynadın.',
+    ar: 'هذا الجهاز والسحابة لديهما حفظ مختلف. ربما لعبت على جهاز آخر.',
+    uk: 'Цей пристрій і хмара мають різні збереження. Мабуть, ти грав на іншому пристрої.',
+    es: 'Este dispositivo y la nube tienen guardados diferentes.',
+    id: 'Perangkat ini dan cloud memiliki simpanan berbeda.'
+  },
+  thisDevice: {
+    en: 'This device',
+    tr: 'Bu cihaz',
+    ar: 'هذا الجهاز',
+    uk: 'Цей пристрій',
+    es: 'Este dispositivo',
+    id: 'Perangkat ini'
+  },
+  cloud_: { en: 'Cloud', tr: 'Bulut', ar: 'السحابة', uk: 'Хмара', es: 'Nube', id: 'Cloud' },
+  otherReplaced: {
+    en: 'The other one will be replaced. If you are not sure, close this, open the Menu and make a backup code first.',
+    tr: 'Diğeri değiştirilecek. Emin değilsen Menüyü aç ve yedek kodu al.',
+    ar: 'سيتم استبدال الآخر. إن لم تكن متأكداً اصنع نسخة احتياطية أولاً.',
+    uk: 'Інше буде замінено. Якщо не впевнений, спочатку зроби код.',
+    es: 'El otro será reemplazado. Si no estás seguro, crea un código primero.',
+    id: 'Yang lain akan diganti. Jika tidak yakin, buat kode cadangan dulu.'
+  },
+  decideLater: {
+    en: 'Decide later',
+    tr: 'Sonra karar ver',
+    ar: 'قرر لاحقاً',
+    uk: 'Вирішити пізніше',
+    es: 'Decidir después',
+    id: 'Putuskan nanti'
+  },
+  copied: { en: 'Copied', tr: 'Kopyalandı', ar: 'تم النسخ', uk: 'Скопійовано', es: 'Copiado', id: 'Disalin' },
+  selectedNowCopy: {
+    en: 'Selected: now copy it',
+    tr: 'Seçildi: şimdi kopyala',
+    ar: 'تم التحديد: الآن انسخه',
+    uk: 'Вибрано: тепер скопіюй',
+    es: 'Seleccionado: ahora cópialo',
+    id: 'Dipilih: sekarang salin'
+  },
+  backupExplain: {
+    en: 'Copy this code to move your progress to another device or browser, or to keep it safe.',
+    tr: 'İlerlemeyi taşımak için bu kodu kopyala.',
+    ar: 'انسخ هذا الرمز لنقل تقدمك أو للحفاظ عليه.',
+    uk: 'Скопіюй код, щоб перенести прогрес.',
+    es: 'Copia este código para mover tu progreso.',
+    id: 'Salin kode ini untuk memindahkan progres.'
+  },
+  makeBackup: {
+    en: 'Make a backup code',
+    tr: 'Yedek kodu oluştur',
+    ar: 'اصنع رمز نسخ احتياطي',
+    uk: 'Створити код',
+    es: 'Crear código de respaldo',
+    id: 'Buat kode cadangan'
+  },
+  copyCode: {
+    en: 'Copy the code',
+    tr: 'Kodu kopyala',
+    ar: 'انسخ الرمز',
+    uk: 'Скопіювати код',
+    es: 'Copiar el código',
+    id: 'Salin kode'
+  },
+  restoreProgress: {
+    en: 'Restore progress',
+    tr: 'İlerlemeyi geri yükle',
+    ar: 'استعادة التقدم',
+    uk: 'Відновити прогрес',
+    es: 'Restaurar progreso',
+    id: 'Pulihkan progres'
+  },
+  pasteBackup: {
+    en: 'Paste a backup code here.',
+    tr: 'Yedek kodunu buraya yapıştır.',
+    ar: 'ألصق رمز النسخ الاحتياطي هنا.',
+    uk: 'Встав код тут.',
+    es: 'Pega un código de respaldo aquí.',
+    id: 'Tempel kode cadangan di sini.'
+  },
+  replacesProgress: {
+    en: ' It replaces the progress on this device.',
+    tr: ' Bu cihazdaki ilerlemenin yerini alır.',
+    ar: ' سيحل محل التقدم على هذا الجهاز.',
+    uk: ' Він замінить прогрес на цьому пристрої.',
+    es: ' Reemplaza el progreso en este dispositivo.',
+    id: ' Ini menggantikan progres di perangkat ini.'
+  },
+  restore_: {
+    en: 'Restore',
+    tr: 'Geri yükle',
+    ar: 'استعادة',
+    uk: 'Відновити',
+    es: 'Restaurar',
+    id: 'Pulihkan'
+  },
+  codeNotValid: {
+    en: 'This code is not complete or not valid. Copy the whole code and try again.',
+    tr: 'Bu kod eksik veya geçersiz. Tüm kodu kopyala ve tekrar dene.',
+    ar: 'هذا الرمز غير مكتمل أو غير صالح. انسخ الرمز بالكامل وحاول مرة أخرى.',
+    uk: 'Цей код неповний або недійсний. Скопіюй весь код і спробуй.',
+    es: 'Este código no es válido. Copia todo el código e inténtalo de nuevo.',
+    id: 'Kode ini tidak lengkap atau tidak valid. Salin seluruh kode dan coba lagi.'
+  },
+  replaceMyProgress: {
+    en: 'Replace my progress?',
+    tr: 'İlerlememin yerini alsın mı?',
+    ar: 'استبدال تقدمي؟',
+    uk: 'Замінити прогрес?',
+    es: '¿Reemplazar mi progreso?',
+    id: 'Ganti progresku?'
+  },
+  codeContains: {
+    en: 'The code contains level {lv} with {n} words.',
+    tr: 'Kod {n} kelime ile seviye {lv} içeriyor.',
+    ar: 'الرمز يحتوي على المستوى {lv} مع {n} كلمة.',
+    uk: 'Код містить рівень {lv} з {n} словами.',
+    es: 'El código contiene nivel {lv} con {n} palabras.',
+    id: 'Kode berisi level {lv} dengan {n} kata.'
+  },
+  progressRestored: {
+    en: 'Progress restored.',
+    tr: 'İlerleme geri yüklendi.',
+    ar: 'تم استعادة التقدم.',
+    uk: 'Прогрес відновлено.',
+    es: 'Progreso restaurado.',
+    id: 'Progres dipulihkan.'
+  },
+  takeTest: {
+    en: 'Take the placement test',
+    tr: 'Seviye testi yap',
+    ar: 'خذ اختبار تحديد المستوى',
+    uk: 'Пройти тест на рівень',
+    es: 'Hacer la prueba de nivel',
+    id: 'Ikuti tes penempatan'
+  },
+  testingGame: {
+    en: 'Testing the game?',
+    tr: 'Oyunu test mi ediyorsun?',
+    ar: 'هل تختبر اللعبة؟',
+    uk: 'Тестуєш гру?',
+    es: '¿Probando el juego?',
+    id: 'Menguji permainan?'
+  },
+  testReport: {
+    en: 'Describe the problem, then send this report to the person who shared the game with you.',
+    tr: 'Sorunu tanımla, sonra bu raporu paylaşan kişiye gönder.',
+    ar: 'صف المشكلة ثم أرسل هذا التقرير.',
+    uk: 'Опиши проблему, потім надішли цей звіт.',
+    es: 'Describe el problema y envía este informe.',
+    id: 'Jelaskan masalahnya, lalu kirim laporan ini.'
+  },
+  copyReport: {
+    en: 'Copy the report',
+    tr: 'Raporu kopyala',
+    ar: 'انسخ التقرير',
+    uk: 'Скопіювати звіт',
+    es: 'Copiar el informe',
+    id: 'Salin laporan'
+  },
+  leaveGame: {
+    en: 'Leave the game',
+    tr: 'Oyundan çık',
+    ar: 'مغادرة اللعبة',
+    uk: 'Залишити гру',
+    es: 'Salir del juego',
+    id: 'Keluar dari permainan'
+  },
+  eraseExplain: {
+    en: 'All progress on this device will be erased, and in the cloud too if you use it.',
+    tr: 'Bu cihazdaki tüm ilerleme silinecek, bulut kullanıyorsan orada da.',
+    ar: 'سيتم محو كل التقدم على هذا الجهاز وفي السحابة أيضاً.',
+    uk: 'Весь прогрес буде стерто, і в хмарі теж.',
+    es: 'Todo el progreso será borrado, y en la nube también.',
+    id: 'Semua progres akan dihapus, dan di cloud juga.'
+  },
+  eraseBtn: {
+    en: 'Erase progress',
+    tr: 'İlerlemeyi sil',
+    ar: 'محو التقدم',
+    uk: 'Стерти прогрес',
+    es: 'Borrar progreso',
+    id: 'Hapus progres'
+  },
+  areYouSure: {
+    en: 'Are you sure? Press again',
+    tr: 'Emin misin? Tekrar bas',
+    ar: 'هل أنت متأكد؟ اضغط مرة أخرى',
+    uk: 'Впевнений? Натисни ще раз',
+    es: '¿Estás seguro? Pulsa de nuevo',
+    id: 'Yakin? Tekan lagi'
+  },
+  chooseWhichSave: {
+    en: 'Choose which save to keep',
+    tr: 'Hangi kaydı tutacağını seç',
+    ar: 'اختر أي حفظ تريد الاحتفاظ به',
+    uk: 'Обери збереження',
+    es: 'Elige qué guardado conservar',
+    id: 'Pilih simpanan yang dipertahankan'
+  },
+
+  /* ---- Grammar school ---- */
+  grammarGateMsg: {
+    en: 'Before you can fight this boss, you must master the {level} grammar. Pass each topic with 80% or more in the grammar school.',
+    tr: 'Bu patronla savaşmadan önce {level} gramerini öğrenmelisin. Her konuyu %80 veya üstü geç.',
+    ar: 'قبل قتال هذا الرئيس يجب إتقان قواعد {level}. اجتز كل موضوع بنسبة 80% أو أكثر.',
+    uk: 'Перш ніж битися з босом, опануй граматику {level}. Здай тему на 80% або більше.',
+    es: 'Antes de luchar contra este jefe, domina la gramática {level}. Aprueba cada tema con 80%.',
+    id: 'Sebelum melawan bos ini, kuasai tata bahasa {level}. Lulus setiap topik dengan 80% atau lebih.'
+  },
+  nOfMTopicsPassed: {
+    en: '{n} of {m} topics passed',
+    tr: '{n} / {m} konu geçildi',
+    ar: 'اجتزت {n} من {m} موضوع',
+    uk: '{n} з {m} тем здано',
+    es: '{n} de {m} temas aprobados',
+    id: '{n} dari {m} topik lulus'
+  },
+  kapitelGateMsg: {
+    en: 'Before you can fight this boss, you must cover all 12 Netzwerk Neu A1 Kapitel. Fight monsters to practise — every correct answer counts.',
+    tr: "Bu patronla savaşmadan önce tüm 12 Kapitel'i bitirmelisin. Canavarlarla savaş.",
+    ar: 'قبل قتال هذا الرئيس أكمل جميع فصول A1 الـ 12. قاتل الوحوش للتدرب.',
+    uk: 'Перш ніж битися з босом, пройди всі 12 розділів A1. Бийся з монстрами.',
+    es: 'Antes de luchar contra este jefe, cubre los 12 Kapitel A1. Lucha contra monstruos.',
+    id: 'Sebelum melawan bos ini, selesaikan semua 12 Kapitel A1. Lawan monster untuk berlatih.'
+  },
+  nOfMKapitel: {
+    en: '{n} of {m} Kapitel covered',
+    tr: '{n} / {m} Kapitel tamamlandı',
+    ar: '{n} من {m} فصل مكتمل',
+    uk: '{n} з {m} розділів пройдено',
+    es: '{n} de {m} Kapitel cubiertos',
+    id: '{n} dari {m} Kapitel tercakup'
+  },
+  kapitelStillToCover: {
+    en: 'Kapitel still to cover',
+    tr: 'Hâlâ tamamlanacak Kapitel',
+    ar: 'فصول لم تُكمل بعد',
+    uk: 'Розділи ще не пройдені',
+    es: 'Kapitel por cubrir',
+    id: 'Kapitel yang perlu diselesaikan'
+  },
+  schoolIntro: {
+    en: 'A 6-month path from the basics to B2. Pick any topic, read it, then practise. Topics you practise also appear in battles and in your daily review.',
+    tr: "Temellerden B2'ye 6 aylık bir yol. Konu seç, oku, çalış.",
+    ar: 'مسار 6 أشهر من الأساسيات إلى B2. اختر موضوعاً واقرأه ثم تدرب.',
+    uk: '6-місячний шлях від основ до B2. Обери тему, прочитай, практикуй.',
+    es: 'Un camino de 6 meses hasta B2. Elige un tema, léelo y practica.',
+    id: 'Jalur 6 bulan dari dasar hingga B2. Pilih topik, baca, lalu berlatih.'
+  },
+  practiceNQuestions: {
+    en: 'Practise: {n} questions',
+    tr: 'Çalış: {n} soru',
+    ar: 'تدرّب: {n} سؤال',
+    uk: 'Практика: {n} питань',
+    es: 'Practica: {n} preguntas',
+    id: 'Latihan: {n} pertanyaan'
+  },
+  nOfM: {
+    en: '{n} of {m}',
+    tr: '{n} / {m}',
+    ar: '{n} من {m}',
+    uk: '{n} з {m}',
+    es: '{n} de {m}',
+    id: '{n} dari {m}'
+  },
+  stop_: { en: 'Stop', tr: 'Durdur', ar: 'توقف', uk: 'Зупинити', es: 'Parar', id: 'Berhenti' },
+  nOfMRight: {
+    en: '{n} of {m} right.',
+    tr: '{n} / {m} doğru.',
+    ar: '{n} من {m} صحيحة.',
+    uk: '{n} з {m} правильно.',
+    es: '{n} de {m} correctas.',
+    id: '{n} dari {m} benar.'
+  },
+  passedEarned: {
+    en: ' You passed this topic and earned 12 coins!',
+    tr: ' Bu konuyu geçtin ve 12 altın kazandın!',
+    ar: ' اجتزت هذا الموضوع وكسبت 12 عملة!',
+    uk: ' Ти здав цю тему і заробив 12 монет!',
+    es: ' ¡Aprobaste y ganaste 12 monedas!',
+    id: ' Kamu lulus topik ini dan mendapat 12 koin!'
+  },
+  readAgainTryAgain: {
+    en: 'Read the explanation once more, then try again. This topic comes back tomorrow.',
+    tr: 'Açıklamayı bir kez daha oku, sonra tekrar dene. Yarın geri gelecek.',
+    ar: 'اقرأ الشرح مرة أخرى ثم حاول. يعود غداً.',
+    uk: 'Перечитай пояснення і спробуй. Ця тема повернеться завтра.',
+    es: 'Lee la explicación una vez más. Este tema vuelve mañana.',
+    id: 'Baca penjelasan lagi, lalu coba. Topik ini kembali besok.'
+  },
+  chooseAnotherTopic: {
+    en: 'Choose another topic',
+    tr: 'Başka bir konu seç',
+    ar: 'اختر موضوعاً آخر',
+    uk: 'Обери іншу тему',
+    es: 'Elige otro tema',
+    id: 'Pilih topik lain'
+  },
+  readItAgain: {
+    en: 'Read it again',
+    tr: 'Tekrar oku',
+    ar: 'اقرأه مرة أخرى',
+    uk: 'Перечитай',
+    es: 'Leer de nuevo',
+    id: 'Baca lagi'
+  },
+  practiseAgain: {
+    en: 'Practise again',
+    tr: 'Tekrar çalış',
+    ar: 'تدرّب مرة أخرى',
+    uk: 'Практикуй знову',
+    es: 'Practicar de nuevo',
+    id: 'Latihan lagi'
+  },
+  allTopics_: {
+    en: 'All topics',
+    tr: 'Tüm konular',
+    ar: 'جميع المواضيع',
+    uk: 'Усі теми',
+    es: 'Todos los temas',
+    id: 'Semua topik'
+  },
+  topicComesBack: {
+    en: 'This topic comes back in your daily review {when}.',
+    tr: 'Bu konu günlük tekrarında {when} geri gelecek.',
+    ar: 'سيعود هذا الموضوع في مراجعتك اليومية {when}.',
+    uk: 'Ця тема повернеться у щоденному огляді {when}.',
+    es: 'Este tema vuelve en tu repaso diario {when}.',
+    id: 'Topik ini kembali di ulasan harian {when}.'
+  },
+
+  /* ---- Panel / HUD ---- */
+  visitShops: {
+    en: 'Visit the shops, chat with people, or explore the cave.',
+    tr: 'Dükkanları ziyaret et, insanlarla konuş veya mağarayı keşfet.',
+    ar: 'زر المحلات أو تحدث مع الناس أو استكشف الكهف.',
+    uk: 'Відвідай магазини, поговори з людьми або досліджуй печеру.',
+    es: 'Visita las tiendas, charla o explora la cueva.',
+    id: 'Kunjungi toko, ngobrol, atau jelajahi gua.'
+  },
+  learnOffice: {
+    en: 'Learn from colleagues: {done}/{total}. Tickets closed: {tickets}/{totalTickets}.',
+    tr: 'İş arkadaşlarından öğren: {done}/{total}. Biletler: {tickets}/{totalTickets}.',
+    ar: 'تعلّم من الزملاء: {done}/{total}. التذاكر: {tickets}/{totalTickets}.',
+    uk: 'Вчись у колег: {done}/{total}. Тікетів: {tickets}/{totalTickets}.',
+    es: 'Aprende de colegas: {done}/{total}. Tickets: {tickets}/{totalTickets}.',
+    id: 'Belajar dari rekan: {done}/{total}. Tiket: {tickets}/{totalTickets}.'
+  },
+  meetPeople: {
+    en: 'Meet the people of {city}. {left}',
+    tr: '{city} halkıyla tanış. {left}',
+    ar: 'تعرّف على أهل {city}. {left}',
+    uk: 'Познайомся з людьми {city}. {left}',
+    es: 'Conoce a la gente de {city}. {left}',
+    id: 'Temui orang di {city}. {left}'
+  },
+  floorFind: {
+    en: 'Floor {n}: find the stairs down.',
+    tr: 'Kat {n}: aşağı merdiveni bul.',
+    ar: 'الطابق {n}: ابحث عن الدرج.',
+    uk: 'Поверх {n}: знайди сходи.',
+    es: 'Piso {n}: encuentra las escaleras.',
+    id: 'Lantai {n}: temukan tangga ke bawah.'
+  },
+  allWordsBack: {
+    en: 'All the words are back. You are free to practise anywhere.',
+    tr: 'Tüm kelimeler geri geldi. İstediğin yerde çalışabilirsin.',
+    ar: 'كل الكلمات عادت. تدرب في أي مكان.',
+    uk: 'Усі слова повернулися. Практикуй будь-де.',
+    es: 'Todas las palabras han vuelto. Practica donde quieras.',
+    id: 'Semua kata kembali. Berlatih di mana saja.'
+  },
+  grammarStatus: {
+    en: 'Grammar: {passed}/{total} topics passed. Open the grammar school to practise.',
+    tr: 'Gramer: {passed}/{total} konu geçildi. Gramer okulunu aç.',
+    ar: 'القواعد: {passed}/{total}. افتح مدرسة القواعد.',
+    uk: 'Граматика: {passed}/{total} тем здано. Відкрий школу граматики.',
+    es: 'Gramática: {passed}/{total} aprobados. Abre la escuela.',
+    id: 'Tata bahasa: {passed}/{total} topik lulus. Buka sekolah tata bahasa.'
+  },
+  fightBoss: {
+    en: 'Fight {name} on the road east.',
+    tr: 'Doğu yolunda {name} ile savaş.',
+    ar: 'قاتل {name} على الطريق الشرقي.',
+    uk: 'Бийся з {name} на дорозі на схід.',
+    es: 'Lucha contra {name} en el camino al este.',
+    id: 'Lawan {name} di jalan ke timur.'
+  },
+
+  /* ---- Questions ---- */
+  chooseArticleFor: {
+    en: 'Choose the article for "{word}"',
+    tr: '"{word}" için artikeli seç',
+    ar: 'اختر أداة التعريف لـ "{word}"',
+    uk: 'Обери артикль для "{word}"',
+    es: 'Elige el artículo para "{word}"',
+    id: 'Pilih artikel untuk "{word}"'
+  },
+  whatDoesItMean: {
+    en: 'What does it mean?',
+    tr: 'Ne anlama geliyor?',
+    ar: 'ماذا تعني؟',
+    uk: 'Що це означає?',
+    es: '¿Qué significa?',
+    id: 'Apa artinya?'
+  },
+  whatIsInGerman: {
+    en: 'What is it in German?',
+    tr: 'Almanca nedir?',
+    ar: 'ما هي بالألمانية؟',
+    uk: 'Що це німецькою?',
+    es: '¿Qué es en alemán?',
+    id: 'Apa dalam bahasa Jerman?'
+  },
+  listenThenChoose: {
+    en: 'Listen, then choose the meaning',
+    tr: 'Dinle, sonra anlamı seç',
+    ar: 'استمع ثم اختر المعنى',
+    uk: 'Послухай, потім обери значення',
+    es: 'Escucha y elige el significado',
+    id: 'Dengarkan, lalu pilih artinya'
+  },
+  choosePluralOf: {
+    en: 'Choose the plural of "{word}" ({meaning})',
+    tr: '"{word}" ({meaning}) çoğulunu seç',
+    ar: 'اختر جمع "{word}" ({meaning})',
+    uk: 'Обери множину "{word}" ({meaning})',
+    es: 'Elige el plural de "{word}" ({meaning})',
+    id: 'Pilih jamak dari "{word}" ({meaning})'
+  },
+  findMistake: {
+    en: 'Find the mistake: tap the word that needs a capital letter',
+    tr: 'Hatayı bul: büyük harfle yazılması gereken kelimeye dokun',
+    ar: 'ابحث عن الخطأ: انقر على الكلمة التي تحتاج حرفاً كبيراً',
+    uk: 'Знайди помилку: натисни на слово з великою літерою',
+    es: 'Encuentra el error: toca la palabra que necesita mayúscula',
+    id: 'Temukan kesalahan: ketuk kata yang perlu huruf kapital'
+  },
+  nounCapital: {
+    en: '{word} is a noun or a name, so it takes a capital.',
+    tr: '{word} bir isim veya özel isimdir, büyük harfle yazılır.',
+    ar: '{word} اسم لذا يُكتب بحرف كبير.',
+    uk: '{word} — іменник, тому з великої літери.',
+    es: '{word} es un sustantivo, por eso lleva mayúscula.',
+    id: '{word} kata benda atau nama, jadi huruf kapitalnya wajib.'
+  },
+  newWordTag: {
+    en: 'New word',
+    tr: 'Yeni kelime',
+    ar: 'كلمة جديدة',
+    uk: 'Нове слово',
+    es: 'Palabra nueva',
+    id: 'Kata baru'
+  },
+  wrongGuessFree: {
+    en: 'What could it mean? A wrong guess costs nothing.',
+    tr: 'Ne anlama gelebilir? Yanlış tahmin bir şeye mal olmaz.',
+    ar: 'ما معناها؟ التخمين الخاطئ لا يكلف شيئاً.',
+    uk: 'Що це може означати? Неправильна відповідь нічого не коштує.',
+    es: '¿Qué podría significar? No cuesta nada equivocarse.',
+    id: 'Apa artinya? Tebakan salah tidak ada biayanya.'
+  },
+  listenThenAnswer: {
+    en: 'Listen, then answer',
+    tr: 'Dinle, sonra cevapla',
+    ar: 'استمع ثم أجب',
+    uk: 'Послухай, потім відповідай',
+    es: 'Escucha y responde',
+    id: 'Dengarkan, lalu jawab'
+  },
+  readThenAnswer: {
+    en: 'Read, then answer',
+    tr: 'Oku, sonra cevapla',
+    ar: 'اقرأ ثم أجب',
+    uk: 'Прочитай, потім відповідай',
+    es: 'Lee y responde',
+    id: 'Baca, lalu jawab'
+  },
+  typePlural: {
+    en: 'Type the plural',
+    tr: 'Çoğulu yaz',
+    ar: 'اكتب الجمع',
+    uk: 'Напиши множину',
+    es: 'Escribe el plural',
+    id: 'Ketik bentuk jamak'
+  },
+  typeWithDDD: {
+    en: 'Type it in German, with der, die or das',
+    tr: 'Almanca yaz, der, die veya das ile',
+    ar: 'اكتبها بالألمانية مع der أو die أو das',
+    uk: 'Напиши німецькою з der, die або das',
+    es: 'Escríbelo en alemán con der, die o das',
+    id: 'Ketik dalam bahasa Jerman dengan der, die, atau das'
+  },
+  typeInGerman: {
+    en: 'Type it in German',
+    tr: 'Almanca yaz',
+    ar: 'اكتبها بالألمانية',
+    uk: 'Напиши німецькою',
+    es: 'Escríbelo en alemán',
+    id: 'Ketik dalam bahasa Jerman'
+  },
+  typeStolenArticle: {
+    en: 'Type the stolen article for "{word}"',
+    tr: '"{word}" için çalınan artikeli yaz',
+    ar: 'اكتب أداة التعريف المسروقة لـ "{word}"',
+    uk: 'Напиши вкрадений артикль для "{word}"',
+    es: 'Escribe el artículo robado para "{word}"',
+    id: 'Ketik artikel yang dicuri untuk "{word}"'
+  },
+  startsWith: {
+    en: 'Starts with {hint}',
+    tr: '{hint} ile başlar',
+    ar: 'يبدأ بـ {hint}',
+    uk: 'Починається з {hint}',
+    es: 'Empieza con {hint}',
+    id: 'Dimulai dengan {hint}'
+  },
+  reviewWord: {
+    en: 'Review word',
+    tr: 'Tekrar kelime',
+    ar: 'كلمة مراجعة',
+    uk: 'Повторення слова',
+    es: 'Palabra de repaso',
+    id: 'Kata ulasan'
+  },
+  reviewQuestion: {
+    en: 'Review question',
+    tr: 'Tekrar soru',
+    ar: 'سؤال مراجعة',
+    uk: 'Повторення питання',
+    es: 'Pregunta de repaso',
+    id: 'Pertanyaan ulasan'
+  },
+  wordRightButCapital: {
+    en: 'The word is right, but a noun needs a capital letter: {full}.',
+    tr: 'Kelime doğru ama isimler büyük harfle yazılır: {full}.',
+    ar: 'الكلمة صحيحة لكن الاسم يحتاج حرفاً كبيراً: {full}.',
+    uk: 'Слово правильне, але іменник потребує великої літери: {full}.',
+    es: 'La palabra es correcta, pero un sustantivo necesita mayúscula: {full}.',
+    id: 'Kata sudah benar, tapi kata benda perlu huruf kapital: {full}.'
+  },
+  wordRightButArticleWrong: {
+    en: 'The word is right, but the article is not: {full}.',
+    tr: 'Kelime doğru ama artikel yanlış: {full}.',
+    ar: 'الكلمة صحيحة لكن أداة التعريف خاطئة: {full}.',
+    uk: 'Слово правильне, але артикль — ні: {full}.',
+    es: 'La palabra es correcta, pero el artículo no: {full}.',
+    id: 'Kata benar, tapi artikelnya salah: {full}.'
+  },
+  wordRightButArticleMissing: {
+    en: 'The word is right, but the article is missing: {full}.',
+    tr: 'Kelime doğru ama artikel eksik: {full}.',
+    ar: 'الكلمة صحيحة لكن أداة التعريف مفقودة: {full}.',
+    uk: 'Слово правильне, але артикль відсутній: {full}.',
+    es: 'La palabra es correcta, pero falta el artículo: {full}.',
+    id: 'Kata benar, tapi artikelnya tidak ada: {full}.'
+  },
+  wordRightArticleMissingBoss: {
+    en: 'The word is right, but the article is missing or wrong: {full}.',
+    tr: 'Kelime doğru ama artikel eksik veya yanlış: {full}.',
+    ar: 'الكلمة صحيحة لكن أداة التعريف مفقودة أو خاطئة: {full}.',
+    uk: 'Слово правильне, але артикль відсутній або неправильний: {full}.',
+    es: 'La palabra es correcta, pero el artículo falta o es incorrecto: {full}.',
+    id: 'Kata benar, tapi artikelnya tidak ada atau salah: {full}.'
+  },
+  properSpelling: {
+    en: 'The proper spelling is {word}.',
+    tr: 'Doğru yazılışı {word}.',
+    ar: 'الإملاء الصحيح هو {word}.',
+    uk: 'Правильний правопис: {word}.',
+    es: 'La ortografía correcta es {word}.',
+    id: 'Ejaan yang benar adalah {word}.'
+  },
+  veryClose: {
+    en: 'Very close: only one letter is different.',
+    tr: 'Çok yakın: sadece bir harf farklı.',
+    ar: 'قريب جداً: حرف واحد فقط مختلف.',
+    uk: 'Дуже близько: лише одна літера інша.',
+    es: 'Muy cerca: solo una letra es diferente.',
+    id: 'Sangat dekat: hanya satu huruf yang berbeda.'
+  },
+  writeCapital: {
+    en: 'Right, but write \u201e{word}\u201c with a capital letter.',
+    tr: 'Doğru ama \u201e{word}\u201c büyük harfle yazılır.',
+    ar: 'صحيح، لكن اكتب \u201e{word}\u201c بحرف كبير.',
+    uk: 'Правильно, але напиши \u201e{word}\u201c з великої літери.',
+    es: 'Correcto, pero escribe \u201e{word}\u201c con mayúscula.',
+    id: 'Benar, tapi tulis \u201e{word}\u201c dengan huruf kapital.'
+  },
+  dontForgetComma: {
+    en: 'Do not forget the comma.',
+    tr: 'Virgülü unutma.',
+    ar: 'لا تنسَ الفاصلة.',
+    uk: 'Не забудь кому.',
+    es: 'No olvides la coma.',
+    id: 'Jangan lupa koma.'
+  },
+
+  /* ---- Writing tasks ---- */
+  writeFormDu: {
+    en: 'Write the present form for du',
+    tr: 'du için şimdiki zaman biçimini yaz',
+    ar: 'اكتب صيغة المضارع لـ du',
+    uk: 'Напиши форму для du',
+    es: 'Escribe la forma de presente para du',
+    id: 'Tulis bentuk sekarang untuk du'
+  },
+  writeFormPast: {
+    en: 'Write the Präteritum for er',
+    tr: 'er için Präteritum biçimini yaz',
+    ar: 'اكتب Präteritum لـ er',
+    uk: 'Напиши Präteritum для er',
+    es: 'Escribe el Präteritum para er',
+    id: 'Tulis Präteritum untuk er'
+  },
+  writeFormPerfect: {
+    en: 'Write the Perfekt for er, with hat or ist',
+    tr: 'er için Perfekt biçimini hat veya ist ile yaz',
+    ar: 'اكتب Perfekt لـ er مع hat أو ist',
+    uk: 'Напиши Perfekt для er, з hat або ist',
+    es: 'Escribe el Perfekt para er, con hat o ist',
+    id: 'Tulis Perfekt untuk er, dengan hat atau ist'
+  },
+  completeFirstLetter: {
+    en: 'Complete the word. The first letter is given',
+    tr: 'Kelimeyi tamamla. İlk harf verildi',
+    ar: 'أكمل الكلمة. الحرف الأول مُعطى',
+    uk: 'Доповни слово. Першу літеру дано',
+    es: 'Completa la palabra. La primera letra está dada',
+    id: 'Lengkapi kata. Huruf pertama sudah diberikan'
+  },
+  listenAndWrite: {
+    en: 'Listen and write the sentence',
+    tr: 'Dinle ve cümleyi yaz',
+    ar: 'استمع واكتب الجملة',
+    uk: 'Послухай і напиши речення',
+    es: 'Escucha y escribe la frase',
+    id: 'Dengarkan dan tulis kalimatnya'
+  },
+  bestNofM: {
+    en: 'Best: {n} / {m}. {due}',
+    tr: 'En iyi: {n}/{m}. {due}',
+    ar: 'الأفضل: {n} من {m}. {due}',
+    uk: 'Найкраще: {n} з {m}. {due}',
+    es: 'Mejor: {n}/{m}. {due}',
+    id: 'Terbaik: {n}/{m}. {due}'
+  },
+  hp_: { en: 'HP', tr: 'HP', ar: 'HP', uk: 'HP', es: 'HP', id: 'HP' },
+  lv_: { en: 'Lv', tr: 'Sv', ar: 'مس', uk: 'Рв', es: 'Nv', id: 'Lv' },
+
+  /* ---- Daily review ---- */
+  finishedTodayReview: {
+    en: 'You have finished today\u2019s review.',
+    tr: 'Bugünkü tekrarını tamamladın.',
+    ar: 'لقد أكملت مراجعة اليوم.',
+    uk: 'Ти завершив сьогоднішній огляд.',
+    es: 'Has terminado el repaso de hoy.',
+    id: 'Kamu sudah menyelesaikan ulasan hari ini.'
+  },
+  keepStreak: {
+    en: 'Keep your streak going today.',
+    tr: 'Bugün serini devam ettir.',
+    ar: 'حافظ على سلسلتك اليوم.',
+    uk: 'Продовжуй серію сьогодні.',
+    es: 'Mantén tu racha hoy.',
+    id: 'Lanjutkan streak-mu hari ini.'
+  },
+  fewMinutes: {
+    en: 'A few minutes a day helps words stay in your memory.',
+    tr: 'Günde birkaç dakika kelimelerin hafızanda kalmasına yardımcı olur.',
+    ar: 'بضع دقائق يومياً تساعد الكلمات على البقاء في ذاكرتك.',
+    uk: "Кілька хвилин на день допомагають словам залишатися в пам'яті.",
+    es: 'Unos minutos al día ayudan a que las palabras se queden en tu memoria.',
+    id: 'Beberapa menit sehari membantu kata-kata tetap di ingatanmu.'
+  },
+  wordsDue: {
+    en: 'words due today',
+    tr: 'bugün kelime',
+    ar: 'كلمة مستحقة اليوم',
+    uk: 'слів на сьогодні',
+    es: 'palabras hoy',
+    id: 'kata hari ini'
+  },
+  daysInARowLabel: {
+    en: 'days in a row',
+    tr: 'gün üst üste',
+    ar: 'أيام متتالية',
+    uk: 'днів поспіль',
+    es: 'días seguidos',
+    id: 'hari berturut-turut'
+  },
+  wordsLearnedLabel: {
+    en: 'words learned',
+    tr: 'kelime öğrenildi',
+    ar: 'كلمة تعلمتها',
+    uk: 'слів вивчено',
+    es: 'palabras aprendidas',
+    id: 'kata dipelajari'
+  },
+  doAnotherRound: {
+    en: 'Do another round',
+    tr: 'Bir tur daha yap',
+    ar: 'قم بجولة أخرى',
+    uk: 'Ще один раунд',
+    es: 'Otra ronda',
+    id: 'Ronde lagi'
+  },
+  nothingDue: {
+    en: 'Nothing is due today.',
+    tr: 'Bugün bekleyen yok.',
+    ar: 'لا شيء مستحق اليوم.',
+    uk: 'Сьогодні нічого.',
+    es: 'No hay nada pendiente hoy.',
+    id: 'Tidak ada yang harus diulang hari ini.'
+  },
+  learnFromVillagerFirst: {
+    en: ' Learn some words from a villager first.',
+    tr: ' Önce bir köylüden birkaç kelime öğren.',
+    ar: ' تعلّم بعض الكلمات من أحد القرويين أولاً.',
+    uk: ' Спочатку вивчи кілька слів у мешканця.',
+    es: ' Aprende algunas palabras de un aldeano primero.',
+    id: ' Pelajari beberapa kata dari penduduk dulu.'
+  },
+  practiseNAnyway: {
+    en: 'Practise {n} words anyway',
+    tr: 'Yine de {n} kelime çalış',
+    ar: 'تدرّب على {n} كلمة',
+    uk: 'Все одно практикуй {n} слів',
+    es: 'Practicar {n} palabras',
+    id: 'Latihan {n} kata saja'
+  },
+  dailyGoal: {
+    en: 'Your daily goal',
+    tr: 'Günlük hedefin',
+    ar: 'هدفك اليومي',
+    uk: 'Твоя щоденна мета',
+    es: 'Tu meta diaria',
+    id: 'Target harianmu'
+  },
+  nWords: {
+    en: '{n} words',
+    tr: '{n} kelime',
+    ar: '{n} كلمة',
+    uk: '{n} слів',
+    es: '{n} palabras',
+    id: '{n} kata'
+  },
+  grammar_: {
+    en: 'Grammar',
+    tr: 'Gramer',
+    ar: 'القواعد',
+    uk: 'Граматика',
+    es: 'Gramática',
+    id: 'Tata bahasa'
+  },
+  grammarDailyHint: {
+    en: 'Practise the topics on the way to B2, such as two-way prepositions and Präteritum.',
+    tr: "B2'ye giden yolda konuları çalış.",
+    ar: 'تدرّب على المواضيع في طريقك إلى B2.',
+    uk: 'Практикуй теми на шляху до B2.',
+    es: 'Practica los temas camino al B2.',
+    id: 'Latih topik menuju B2.'
+  },
+  howItWorks: {
+    en: 'How it works',
+    tr: 'Nasıl çalışır',
+    ar: 'كيف يعمل',
+    uk: 'Як це працює',
+    es: 'Cómo funciona',
+    id: 'Cara kerjanya'
+  },
+  spacedExplain: {
+    en: 'A word you know comes back after 1, 3, 7, 14, 30 and then 60 days. A word you miss comes back tomorrow.',
+    tr: 'Bildiğin kelime 1, 3, 7, 14, 30 ve 60 gün sonra gelir. Bilmediğin yarın gelir.',
+    ar: 'الكلمة التي تعرفها تعود بعد 1، 3، 7، 14، 30 ثم 60 يوماً. التي تخطئ فيها تعود غداً.',
+    uk: 'Слово повернеться через 1, 3, 7, 14, 30 і 60 днів. Яке пропустив — завтра.',
+    es: 'Una palabra que sabes vuelve después de 1, 3, 7, 14, 30, 60 días. Una que fallas vuelve mañana.',
+    id: 'Kata yang kamu tahu kembali setelah 1, 3, 7, 14, 30, 60 hari. Kata salah kembali besok.'
+  },
+  youSeeItAgain: {
+    en: ' You will see it once more.',
+    tr: ' Bir kez daha göreceksin.',
+    ar: ' ستراها مرة أخرى.',
+    uk: ' Ти побачиш це ще раз.',
+    es: ' Lo verás una vez más.',
+    id: ' Kamu akan melihatnya sekali lagi.'
+  },
+  nOfMRightFirstTime: {
+    en: '{n} of {m} right the first time.',
+    tr: 'İlk denemede {n} / {m} doğru.',
+    ar: '{n} من {m} صحيحة من أول مرة.',
+    uk: '{n} з {m} правильно з першого разу.',
+    es: '{n} de {m} correctas a la primera.',
+    id: '{n} dari {m} benar pertama kali.'
+  },
+  lookAtTheseAgain: {
+    en: 'Look at these again',
+    tr: 'Bunlara tekrar bak',
+    ar: 'انظر إلى هذه مرة أخرى',
+    uk: 'Подивись на ці ще раз',
+    es: 'Mira estos de nuevo',
+    id: 'Lihat ini lagi'
+  },
+  moreWordsDue: {
+    en: '{n} more words are due today if you have time.',
+    tr: 'Zamanın varsa bugün {n} kelime daha bekliyor.',
+    ar: '{n} كلمة أخرى مستحقة اليوم.',
+    uk: 'Ще {n} слів на сьогодні.',
+    es: '{n} palabras más pendientes hoy.',
+    id: '{n} kata lagi perlu diulang hari ini.'
+  },
+  nothingElseDue: {
+    en: 'Nothing else is due today.',
+    tr: 'Bugün başka bekleyen yok.',
+    ar: 'لا شيء آخر مستحق اليوم.',
+    uk: 'Більше нічого на сьогодні.',
+    es: 'No hay nada más pendiente hoy.',
+    id: 'Tidak ada lagi yang harus diulang.'
+  },
+  backToGame: {
+    en: 'Back to the game',
+    tr: 'Oyuna dön',
+    ar: 'العودة إلى اللعبة',
+    uk: 'Повернутися до гри',
+    es: 'Volver al juego',
+    id: 'Kembali ke permainan'
+  },
+  youEarnCoins: {
+    en: 'You earn {n} coins.',
+    tr: '{n} altın kazanırsın.',
+    ar: 'تكسب {n} عملة.',
+    uk: 'Ви отримаєте {n} монет.',
+    es: 'Ganarás {n} monedas.',
+    id: 'Kamu mendapat {n} koin.'
+  },
+  earnedCoins: {
+    en: 'You earned {n} coins.',
+    tr: '{n} altın kazandın.',
+    ar: 'كسبت {n} عملة.',
+    uk: 'Ви заробили {n} монет.',
+    es: 'Ganaste {n} monedas.',
+    id: 'Kamu mendapat {n} koin.'
+  },
+  comeBackTomorrow: {
+    en: 'Come back tomorrow to start a streak.',
+    tr: 'Seri başlatmak için yarın gel.',
+    ar: 'عد غداً لبدء سلسلة.',
+    uk: 'Повертайся завтра, щоб почати серію.',
+    es: 'Vuelve mañana para iniciar una racha.',
+    id: 'Kembali besok untuk memulai streak.'
+  },
+  rememberCapital: {
+    en: 'Remember the capital letter: {word}.',
+    tr: 'Büyük harfi unutma: {word}.',
+    ar: 'تذكر الحرف الكبير: {word}.',
+    uk: "Пам'ятай велику літеру: {word}.",
+    es: 'Recuerda la mayúscula: {word}.',
+    id: 'Ingat huruf kapital: {word}.'
+  },
+  reviewToday: {
+    en: 'review today',
+    tr: 'bugün tekrar',
+    ar: 'مراجعة اليوم',
+    uk: 'огляд сьогодні',
+    es: 'repaso hoy',
+    id: 'ulasan hari ini'
+  },
+  reviewTomorrow: {
+    en: 'review tomorrow',
+    tr: 'yarın tekrar',
+    ar: 'مراجعة غداً',
+    uk: 'огляд завтра',
+    es: 'repaso mañana',
+    id: 'ulasan besok'
+  },
+  reviewInNDays: {
+    en: 'review in {n} days',
+    tr: '{n} gün sonra tekrar',
+    ar: 'مراجعة بعد {n} يوم',
+    uk: 'огляд через {n} днів',
+    es: 'repaso en {n} días',
+    id: 'ulasan dalam {n} hari'
+  },
+  tomorrow_: { en: 'tomorrow', tr: 'yarın', ar: 'غداً', uk: 'завтра', es: 'mañana', id: 'besok' },
+  inNDays: {
+    en: 'in {n} days',
+    tr: '{n} gün sonra',
+    ar: 'بعد {n} يوم',
+    uk: 'через {n} днів',
+    es: 'en {n} días',
+    id: 'dalam {n} hari'
+  },
+  notMetYet: {
+    en: 'not met yet',
+    tr: 'henüz karşılaşılmadı',
+    ar: 'لم تُصادف بعد',
+    uk: 'ще не зустрічалося',
+    es: 'aún no encontrada',
+    id: 'belum ditemui'
+  },
+  addArticle: {
+    en: 'Right word. Now add der, die or das in front.',
+    tr: 'Doğru kelime. Şimdi önüne der, die veya das ekle.',
+    ar: 'كلمة صحيحة. أضف der أو die أو das أمامها.',
+    uk: 'Правильне слово. Додай der, die або das спереду.',
+    es: 'Palabra correcta. Añade der, die o das delante.',
+    id: 'Kata benar. Tambahkan der, die, atau das di depan.'
+  },
+
+  /* ---- Chapters ---- */
+  chapterIntro: {
+    en: '24 chapters that go with an A2 and a B1+ course. Monsters teach you the new words, and their questions also use the grammar and sentences of the chapter. People in the cities talk about the topics, too.',
+    tr: 'A2 ve B1+ kursuna eşlik eden 24 bölüm. Canavarlar yeni kelimeleri öğretir.',
+    ar: '24 فصلاً يرافق دورة A2 و B1+. الوحوش تعلمك الكلمات الجديدة.',
+    uk: '24 розділи для курсу A2 та B1+. Монстри навчають нових слів.',
+    es: '24 capítulos de un curso A2 y B1+. Los monstruos enseñan palabras nuevas.',
+    id: '24 bab yang mengikuti kursus A2 dan B1+. Monster mengajarkan kata baru.'
+  },
+  monstersUseChapter: {
+    en: 'Monsters everywhere now use {chapter}.',
+    tr: 'Artık canavarlar {chapter} kullanıyor.',
+    ar: 'الوحوش الآن تستخدم {chapter}.',
+    uk: 'Монстри тепер використовують {chapter}.',
+    es: 'Los monstruos ahora usan {chapter}.',
+    id: 'Monster sekarang menggunakan {chapter}.'
+  },
+  areaDecides: {
+    en: 'The chapter depends on the area: the harbour starts with A2, the academy with B1.',
+    tr: 'Bölüm bölgeye bağlı: liman A2, akademi B1.',
+    ar: 'الفصل يعتمد على المنطقة.',
+    uk: 'Розділ залежить від зони.',
+    es: 'El capítulo depende del área.',
+    id: 'Bab tergantung area.'
+  },
+  letAreaDecide: {
+    en: 'Let the area decide',
+    tr: 'Bölgenin karar vermesine izin ver',
+    ar: 'دع المنطقة تقرر',
+    uk: 'Нехай вирішує зона',
+    es: 'Dejar que el área decida',
+    id: 'Biarkan area menentukan'
+  },
+  nOfMWordsMet: {
+    en: '{n} of {m} words met',
+    tr: '{n} / {m} kelime karşılaşıldı',
+    ar: '{n} من {m} كلمة صودفت',
+    uk: '{n} з {m} слів зустрічено',
+    es: '{n} de {m} palabras encontradas',
+    id: '{n} dari {m} kata ditemui'
+  },
+  showWords: {
+    en: 'Show words',
+    tr: 'Kelimeleri göster',
+    ar: 'أظهر الكلمات',
+    uk: 'Показати слова',
+    es: 'Mostrar palabras',
+    id: 'Tampilkan kata'
+  },
+  hideWords: {
+    en: 'Hide words',
+    tr: 'Kelimeleri gizle',
+    ar: 'أخفِ الكلمات',
+    uk: 'Сховати слова',
+    es: 'Ocultar palabras',
+    id: 'Sembunyikan kata'
+  },
+  chosen_: { en: 'Chosen', tr: 'Seçildi', ar: 'مختار', uk: 'Обрано', es: 'Elegido', id: 'Dipilih' },
+  practiseThisChapter: {
+    en: 'Practise this chapter',
+    tr: 'Bu bölümü çalış',
+    ar: 'تدرّب على هذا الفصل',
+    uk: 'Практикуй цей розділ',
+    es: 'Practicar este capítulo',
+    id: 'Latihan bab ini'
+  },
+  areaDecidesAgain: {
+    en: 'The area decides again.',
+    tr: 'Bölge tekrar karar veriyor.',
+    ar: 'المنطقة تقرر مجدداً.',
+    uk: 'Зона знову вирішує.',
+    es: 'El área decide de nuevo.',
+    id: 'Area menentukan lagi.'
+  },
+
+  /* ---- Save status ---- */
+  saveStatusNotSaving: {
+    en: 'This browser is not saving. Use a backup code to keep your progress.',
+    tr: 'Bu tarayıcı kaydetmiyor. Yedek kodu kullan.',
+    ar: 'هذا المتصفح لا يحفظ. استخدم رمز النسخ الاحتياطي.',
+    uk: 'Цей браузер не зберігає. Використай код.',
+    es: 'Este navegador no guarda. Usa un código de respaldo.',
+    id: 'Browser ini tidak menyimpan. Gunakan kode cadangan.'
+  },
+  saveStatusPaused: {
+    en: 'Saved on this device. Cloud saving is paused until you choose which save to keep.',
+    tr: 'Bu cihazda kaydedildi. Hangi kaydı tutacağını seçene kadar bulut duraklatıldı.',
+    ar: 'تم الحفظ. الحفظ السحابي متوقف حتى تختار أي حفظ تريد.',
+    uk: 'Збережено. Хмарне збереження призупинено.',
+    es: 'Guardado. La nube está pausada hasta que elijas.',
+    id: 'Tersimpan. Cloud dijeda sampai kamu memilih.'
+  },
+  saveStatusChecking: {
+    en: 'Saved on this device. Looking for a cloud save...',
+    tr: 'Bu cihazda kaydedildi. Bulut kaydı aranıyor...',
+    ar: 'تم الحفظ. جاري البحث عن حفظ سحابي...',
+    uk: 'Збережено. Шукаю хмарне збереження...',
+    es: 'Guardado. Buscando en la nube...',
+    id: 'Tersimpan. Mencari simpanan cloud...'
+  },
+  saveStatusOff: {
+    en: 'Saved in this browser only. Use a backup code to move to another device.',
+    tr: 'Yalnızca bu tarayıcıda kaydedildi. Taşımak için yedek kodu kullan.',
+    ar: 'تم الحفظ في هذا المتصفح فقط. استخدم رمز النسخ الاحتياطي.',
+    uk: 'Збережено лише в цьому браузері.',
+    es: 'Guardado solo en este navegador.',
+    id: 'Tersimpan di browser ini saja.'
+  },
+  saveStatusOk: {
+    en: 'Saved on this device and in the cloud.',
+    tr: 'Bu cihazda ve bulutta kaydedildi.',
+    ar: 'تم الحفظ على الجهاز وفي السحابة.',
+    uk: 'Збережено на пристрої та в хмарі.',
+    es: 'Guardado en dispositivo y nube.',
+    id: 'Tersimpan di perangkat dan cloud.'
+  },
+  saveStatusWait: {
+    en: 'Saved on this device. The cloud copy follows in a few seconds.',
+    tr: 'Bu cihazda kaydedildi. Bulut birkaç saniye içinde güncellenir.',
+    ar: 'تم الحفظ. النسخة السحابية تتبع خلال ثوانٍ.',
+    uk: 'Збережено. Хмарна копія оновиться за кілька секунд.',
+    es: 'Guardado. La nube se actualiza en unos segundos.',
+    id: 'Tersimpan. Cloud menyusul dalam beberapa detik.'
+  },
+  saveStatusErr: {
+    en: 'Saved on this device. The cloud could not be reached and will be tried again.',
+    tr: 'Bu cihazda kaydedildi. Buluta ulaşılamadı, tekrar denenecek.',
+    ar: 'تم الحفظ. تعذر الوصول إلى السحابة.',
+    uk: 'Збережено. Хмару не вдалося досягти.',
+    es: 'Guardado. No se pudo conectar a la nube.',
+    id: 'Tersimpan. Cloud tidak bisa dijangkau.'
+  },
+  saveStatusBad: {
+    en: 'Saved on this device. The cloud save could not be read, so it was left unchanged.',
+    tr: 'Bu cihazda kaydedildi. Bulut kaydı okunamadı.',
+    ar: 'تم الحفظ. تعذرت قراءة الحفظ السحابي.',
+    uk: 'Збережено. Хмарне збереження не вдалося прочитати.',
+    es: 'Guardado. El guardado en la nube no se pudo leer.',
+    id: 'Tersimpan. Simpanan cloud tidak bisa dibaca.'
+  },
+  backupCode: {
+    en: 'Backup code',
+    tr: 'Yedek kodu',
+    ar: 'رمز النسخ الاحتياطي',
+    uk: 'Код резервної копії',
+    es: 'Código de respaldo',
+    id: 'Kode cadangan'
   }
 };
 

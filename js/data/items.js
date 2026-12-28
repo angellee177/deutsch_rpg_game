@@ -1,23 +1,26 @@
 /* ---------- Boosts, loot, animals ---------- */
 /* Each boost: short name shown to the player. Values in S.bf count the battles left. */
-const BOOST = {
-  a: 'attack +25%',
-  b: 'attack +50%',
-  c: 'coins +50%',
-  h: '5 HP per right answer',
-  x: 'XP +50%',
-  s: 'first mistake blocked',
-  k: 'double streak bonus',
-  d: 'damage taken -30%',
-  g: 'grammar attacks +50%',
-  w: 'word attacks +50%',
-  m: 'max HP +30',
-  r: '12 HP after each win',
-  e: 'monsters start with 15% less HP',
-  l: 'monsters always drop an item',
-  o: 'one wrong answer removed',
-  v: 'one rescue from fainting'
+const BOOST_KEYS = {
+  a: 'boost.a',
+  b: 'boost.b',
+  c: 'boost.c',
+  h: 'boost.h',
+  x: 'boost.x',
+  s: 'boost.s',
+  k: 'boost.k',
+  d: 'boost.d',
+  g: 'boost.g',
+  w: 'boost.w',
+  m: 'boost.m',
+  r: 'boost.r',
+  e: 'boost.e',
+  l: 'boost.l',
+  o: 'boost.o',
+  v: 'boost.v'
 };
+const BOOST = new Proxy(BOOST_KEYS, {
+  get: (obj, key) => (key in obj ? t(obj[key]) : undefined)
+});
 const effect = (hp, b, t) => [
   'fx',
   {

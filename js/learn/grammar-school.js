@@ -52,7 +52,7 @@ function grammarGateBlock(a) {
       const r = state.gt[id];
       const score = r?.b || 0;
       const total = o.t[3].length;
-      return `<button data-t="${id}" class="${score >= total * 0.8 ? 'pass' : ''}"><b>${o.t[0]}</b><br><small>${score ? score + ' of ' + total + ' right' : 'Not practised yet'}</small></button>`;
+      return `<button data-t="${id}" class="${score >= total * 0.8 ? 'pass' : ''}"><b>${o.t[0]}</b><br><small>${score ? t('nOfMRight', { n: score, m: total }) : t('notPractised')}</small></button>`;
     })
     .filter(Boolean)
     .join('');
@@ -61,7 +61,7 @@ function grammarGateBlock(a) {
   walkPath = [];
   updateHud();
   showPanel(
-    `<p class="who">${boss.n}</p><p>${boss.say[0]}</p><p>${boss.say[1]}</p><p class="fb n">Before you can fight this boss, you must master the ${level} grammar. Pass each topic with 80% or more in the grammar school.</p><p><b>${gate.passed} of ${gate.total} topics passed</b></p><div class="bar" style="width:100%;background:var(--soft)"><i style="width:${(gate.passed / gate.total) * 100}%;background:var(--ok)"></i></div><h3>Topics still to pass</h3><div class="opts">${list}</div><div class="row" style="margin-top:12px"><button class="go" id="gg">Open grammar school</button><button id="gb">Step back</button></div>`,
+    `<p class="who">${boss.n}</p><p>${boss.say[0]}</p><p>${boss.say[1]}</p><p class="fb n">${t('grammarGateMsg', { level })}</p><p><b>${t('nOfMTopicsPassed', { n: gate.passed, m: gate.total })}</b></p><div class="bar" style="width:100%;background:var(--soft)"><i style="width:${(gate.passed / gate.total) * 100}%;background:var(--ok)"></i></div><h3>${t('topicsToPass')}</h3><div class="opts">${list}</div><div class="row" style="margin-top:12px"><button class="go" id="gg">${t('openGrammarSchool')}</button><button id="gb">${t('stepBack')}</button></div>`,
     {
       '[data-t]': b => gtopic(b.dataset.t),
       '#gg': school,
@@ -83,7 +83,7 @@ function kapitelGateBlock(a) {
   walkPath = [];
   updateHud();
   showPanel(
-    `<p class="who">${boss.n}</p><p>${boss.say[0]}</p><p>${boss.say[1]}</p><p class="fb n">Before you can fight this boss, you must cover all 12 Netzwerk Neu A1 Kapitel. Fight monsters to practise — every correct answer counts.</p><p><b>${gate.passed} of ${gate.total} Kapitel covered</b></p><div class="bar" style="width:100%;background:var(--soft)"><i style="width:${(gate.passed / gate.total) * 100}%;background:var(--ok)"></i></div><h3>Kapitel still to cover</h3><div class="opts">${list}</div><div class="row" style="margin-top:12px"><button class="go" id="gb">Step back</button></div>`,
+    `<p class="who">${boss.n}</p><p>${boss.say[0]}</p><p>${boss.say[1]}</p><p class="fb n">${t('kapitelGateMsg')}</p><p><b>${t('nOfMKapitel', { n: gate.passed, m: gate.total })}</b></p><div class="bar" style="width:100%;background:var(--soft)"><i style="width:${(gate.passed / gate.total) * 100}%;background:var(--ok)"></i></div><h3>${t('kapitelStillToCover')}</h3><div class="opts">${list}</div><div class="row" style="margin-top:12px"><button class="go" id="gb">${t('stepBack')}</button></div>`,
     { '#gb': () => explore() }
   );
 }
@@ -92,13 +92,17 @@ function school() {
       const o = topic(id),
         r = state.gt[id];
       return !r || !r.b
-        ? 'Not practised yet'
-        : `Best: ${r.b} of ${o.t[3].length}. ${dueText(r.n)[0].toUpperCase() + dueText(r.n).slice(1)}`;
+        ? t('notPractised')
+        : t('bestNofM', {
+            n: r.b,
+            m: o.t[3].length,
+            due: dueText(r.n)[0].toUpperCase() + dueText(r.n).slice(1)
+          });
     },
     ids = GRAMMAR_PATH.flatMap(p => p[1]).filter(topic),
     ok = ids.filter(id => state.gt[id]?.b >= topic(id).t[3].length * 0.8).length;
   overlay(
-    `<div class="hd"><h2>Grammar school</h2><button id="gx">Close</button></div><p>A 6-month path from the basics to B2. Pick any topic, read it, then practise. Topics you practise also appear in battles and in your daily review.</p><p><b>${ok} of ${ids.length} topics passed</b> (80% right or more)</p><div class="bar" style="width:100%;background:var(--soft)"><i style="width:${(ok / ids.length) * 100}%;background:var(--ok)"></i></div>${GRAMMAR_PATH.map(
+    `<div class="hd"><h2>${t('grammarSchool')}</h2><button id="gx">${t('close')}</button></div><p>${t('schoolIntro')}</p><p><b>${t('nOfMTopicsPassed', { n: ok, m: ids.length })}</b> (80%+)</p><div class="bar" style="width:100%;background:var(--soft)"><i style="width:${(ok / ids.length) * 100}%;background:var(--ok)"></i></div>${GRAMMAR_PATH.map(
       p =>
         `<h3>${p[0]}</h3><div class="opts">${p[1]
           .filter(topic)
@@ -119,12 +123,12 @@ function school() {
 }
 function gtopic(id) {
   const o = topic(id),
-    t = o.t;
+    gt = o.t;
   overlay(
-    `<div class="hd"><h2>${t[0]}</h2><button id="gx">Back</button></div><p style="font-size:18px">${t[1]}</p>${t[2].map((s, k) => `<p class="de" lang="de">${s} <button data-s="${k}" style="font-size:14px;min-height:38px">Listen</button></p>`).join('')}<button class="go" id="gp" style="font-size:19px;min-height:52px;margin-top:8px">Practise: ${t[3].length} questions</button>`,
+    `<div class="hd"><h2>${gt[0]}</h2><button id="gx">${t('back_')}</button></div><p style="font-size:18px">${gt[1]}</p>${gt[2].map((s, k) => `<p class="de" lang="de">${s} <button data-s="${k}" style="font-size:14px;min-height:38px">${t('listen')}</button></p>`).join('')}<button class="go" id="gp" style="font-size:19px;min-height:52px;margin-top:8px">${t('practiceNQuestions', { n: gt[3].length })}</button>`,
     {
       '#gx': school,
-      '[data-s]': b => say(t[2][b.dataset.s]),
+      '[data-s]': b => say(gt[2][b.dataset.s]),
       '#gp': () => gquiz(id)
     }
   );
@@ -141,7 +145,7 @@ function gquiz(id) {
       ok = op.split('|')[0],
       full = s.replace('___', ok);
     overlay(
-      `<div class="hd"><b>${i + 1} of ${n}</b><button id="gx">Stop</button></div><div class="bar" style="width:100%;background:var(--soft);margin:6px 0 16px"><i style="width:${(i / n) * 100}%;background:var(--ok)"></i></div><p class="word" style="font-size:clamp(22px,5vw,30px)" lang="de">${s}</p><p>${en}</p><div class="opts three">${shuffle(
+      `<div class="hd"><b>${t('nOfM', { n: i + 1, m: n })}</b><button id="gx">${t('stop_')}</button></div><div class="bar" style="width:100%;background:var(--soft);margin:6px 0 16px"><i style="width:${(i / n) * 100}%;background:var(--ok)"></i></div><p class="word" style="font-size:clamp(22px,5vw,30px)" lang="de">${s}</p><p>${en}</p><div class="opts three">${shuffle(
         op.split('|')
       )
         .map(v => `<button data-v="${v}" lang="de">${v}</button>`)
@@ -163,7 +167,7 @@ function gquiz(id) {
           beep(...(y ? [660, 880] : [200, 140]));
           say(full);
           $('gf').innerHTML =
-            `<p class="fb ${y ? 'y' : 'n'}">${y ? 'Correct!' : 'Not quite.'}</p><p><b lang="de">${full}</b><br>${why}</p><button class="go" id="gn">Continue</button>`;
+            `<p class="fb ${y ? 'y' : 'n'}">${y ? t('correct') : t('notQuite')}</p><p><b lang="de">${full}</b><br>${why}</p><button class="go" id="gn">${t('continue_')}</button>`;
           $('gn').onclick = () => {
             i++;
             show();
@@ -184,12 +188,12 @@ function gquiz(id) {
     let m = '';
     if (pass && old < n * 0.8) {
       state.gold += 12;
-      m = ' You passed this topic and earned 12 coins!';
+      m = t('passedEarned');
       beep(520, 660, 880, 1040);
     }
     save();
     overlay(
-      `<h2>${pass ? 'Sehr gut!' : 'Weiter üben!'}</h2><p>${right} of ${n} right.${m}</p><p>${pass ? `This topic comes back in your daily review ${dueText(state.gt[id].n).replace('review ', '')}.` : 'Read the explanation once more, then try again. This topic comes back tomorrow.'}</p><div class="row"><button class="go" id="g1">${pass ? 'Choose another topic' : 'Read it again'}</button><button id="g2">${pass ? 'Practise again' : 'All topics'}</button></div>`,
+      `<h2>${pass ? 'Sehr gut!' : 'Weiter üben!'}</h2><p>${t('nOfMRight', { n: right, m: n })}${m}</p><p>${pass ? t('topicComesBack', { when: dueText(state.gt[id].n).replace('review ', '') }) : t('readAgainTryAgain')}</p><div class="row"><button class="go" id="g1">${pass ? t('chooseAnotherTopic') : t('readItAgain')}</button><button id="g2">${pass ? t('practiseAgain') : t('allTopics_')}</button></div>`,
       {
         '#g1': () => (pass ? school() : gtopic(id)),
         '#g2': () => (pass ? gquiz(id) : school())
