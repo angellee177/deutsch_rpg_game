@@ -25,19 +25,24 @@ function enterArea(a, x) {
   state.y = 7;
   placeHero();
   const A = AREAS[a];
-  monsters = MAPS[a].m.map(([x, y], i) => ({
-    x,
-    y,
-    hx: x,
-    hy: y,
-    fx: x,
-    fy: y,
-    t: 1,
-    n: A.mon[i % 2][0],
-    s: A.mon[i % 2][1],
-    w: randomInt(2000),
-    dead: 0
-  }));
+  const isEliteArea = a < 9 && state.b[a];
+  monsters = MAPS[a].m.map(([x, y], i) => {
+    const elite = isEliteArea && Math.random() < 0.4;
+    return {
+      x,
+      y,
+      hx: x,
+      hy: y,
+      fx: x,
+      fy: y,
+      t: 1,
+      n: elite ? 'Elite ' + A.mon[i % 2][0] : A.mon[i % 2][0],
+      s: A.mon[i % 2][1],
+      w: randomInt(2000),
+      dead: 0,
+      elite: elite ? 1 : 0
+    };
+  });
 }
 /* People in the bigger places stroll around their spot, and stop when the hero comes close */
 function strollPeople(dt) {

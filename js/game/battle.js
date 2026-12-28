@@ -16,7 +16,10 @@ function fight(m, boss) {
   walkPath = [];
   updateHud();
   scene = null;
-  const help = boss && state.a == 8 ? helpersCount() : 0,
+  const isElite = !boss && m?.elite,
+    eliteHp = isElite ? ELITE.hp : 1,
+    eliteStr = isElite ? ELITE.strength : 1,
+    help = boss && state.a == 8 ? helpersCount() : 0,
     extra = extraLevels(),
     kapDone = kapitelCoveredCount(questionArea()),
     kapHp = 1 + kapDone * KAPITEL_SCALING.hp,
@@ -24,13 +27,14 @@ function fight(m, boss) {
     hp = Math.round(
       (foe.hp || a.hp || 1) *
         (boss ? BOSS_HEALTH : 1) *
+        eliteHp *
         (state.bf.e ? 0.85 : 1) *
         (1 + extra * GROWTH.hp) *
         kapHp
     ),
     rule = (boss ? BOSS_RULES[foe.s] : MONSTER_RULES[MONSTER_LOOKS[foe.s]?.[0]]) || {},
     baseEvery = rule.every || TURNS_UNTIL_ATTACK,
-    every = Math.max(2, baseEvery - (kapDone >= 4 ? KAPITEL_SCALING.every : 0));
+    every = Math.max(2, baseEvery - (kapDone >= 4 ? KAPITEL_SCALING.every : 0) - (isElite ? 1 : 0));
   battle = {
     m,
     boss,
@@ -40,7 +44,8 @@ function fight(m, boss) {
     n: foe.n, // name
     hp: Math.round(hp * (1 - help * HELPER_POWER)),
     max: hp,
-    d: (foe.d || a.d) * (1 + extra * GROWTH.strength) * kapStr,
+    d: (foe.d || a.d) * (1 + extra * GROWTH.strength) * kapStr * eliteStr,
+    elite: isElite,
     extra,
     wait: state.tu < 4 ? Infinity : boss ? every : every - 1, // no strikes during the tutorial
     charge: 0,
@@ -50,7 +55,12 @@ function fight(m, boss) {
     held: '',
     open: 0, // turns the armour stays broken
     last: 'quick',
-    news: help ? `Your ${help > 1 ? 'friends have' : 'friend has'} already weakened him.` : '',
+    blitz: null,
+    news: help
+      ? `Your ${help > 1 ? 'friends have' : 'friend has'} already weakened him.`
+      : isElite
+        ? 'An Elite monster! Harder questions, but better rewards.'
+        : '',
     hit: 0,
     hurt: 0,
     guard: 0,
@@ -113,6 +123,7 @@ function notReady(kind) {
   if (kind == 'strong' && !Object.entries(state.w).some(([i, r]) => readyToType(WORDS[i], r)))
     return 'First get one quick hit right';
   if (kind == 'special' && sentenceArea() < 0) return 'Finish the lessons here first';
+  if (kind == 'blitz' && battle.st < BLITZ_STREAK) return `Streak: ${battle.st} of ${BLITZ_STREAK}`;
   if (battle.frozen) return `Frozen for ${battle.frozen} ${battle.frozen == 1 ? 'turn' : 'turns'}`;
   if (kind == 'special' && battle.charge < chargeNeeded())
     return `Charge: ${battle.charge} of ${chargeNeeded()}`;
@@ -144,7 +155,11 @@ function attack(kind) {
   battle.last = battle.held = kind;
   battle.long = false;
   if (kind == 'special') battle.charge = 0;
-  ({ quick: askQuestion, strong: askStrong, special: askSentence })[kind]();
+  if (kind == 'blitz') {
+    battle.blitz = { hits: 0, round: 0, total: BLITZ_QUESTIONS };
+    battle.st = 0; // reset streak after using blitz
+  }
+  ({ quick: askQuestion, strong: askStrong, special: askSentence, blitz: askQuestion })[kind]();
 }
 /* The monster strikes: one short question, against the clock */
 function askBlock() {
@@ -269,9 +284,23 @@ function result({ right, part, note = '', explain, word, speak, isNew, silent })
   updateFoeBar();
   updateHud();
   save();
+  /* Blitz mode: track hits and chain questions */
+  const inBlitz = battle.blitz && !blocking;
+  if (inBlitz) {
+    battle.blitz.round++;
+    if (right) battle.blitz.hits++;
+  }
+  const blitzDone = inBlitz && (battle.blitz.round >= battle.blitz.total || !right);
+  if (blitzDone) {
+    const h = battle.blitz.hits;
+    const bonus = h === battle.blitz.total ? ' Perfect blitz!' : '';
+    text = `Blitz: ${h} of ${battle.blitz.total} correct.${bonus}`;
+    battle.blitz = null;
+  }
+  const blitzNext = inBlitz && !blitzDone;
   $('fb').innerHTML =
-    `<p class="fb ${right ? 'y' : 'n'}">${[text, note, !right && word ? 'This word will come back.' : ''].filter(Boolean).join(' ')}</p><p>${explain}</p><button class="go" id="ct">Continue</button>`;
-  $('ct').onclick = nextTurn;
+    `<p class="fb ${right ? 'y' : 'n'}">${[text, note, !right && word ? 'This word will come back.' : ''].filter(Boolean).join(' ')}</p>${blitzNext ? `<p class="fb y">Blitz ${battle.blitz.round}/${battle.blitz.total}</p>` : ''}<p>${explain}</p><button class="go" id="ct">${blitzNext ? 'Next!' : 'Continue'}</button>`;
+  $('ct').onclick = blitzNext ? () => askQuestion() : nextTurn;
   $('ct').focus();
   $('ct').scrollIntoView({ block: 'nearest' });
 }
@@ -350,9 +379,14 @@ function faint() {
 function winBattle() {
   const a = AREAS[state.a],
     b = battle.boss;
+  const eliteBonus = battle.elite;
   let t = `${battle.n} defeated! `,
-    g = Math.round((b ? a.xp * 4 : battle.m.xp || a.xp) * (1 + battle.extra * GROWTH.xp)),
-    au = b ? 30 + state.a * 5 : battle.m.au || 4 + state.a + randomInt(3);
+    g = Math.round(
+      (b ? a.xp * 4 : battle.m.xp || a.xp) * (1 + battle.extra * GROWTH.xp) * (eliteBonus ? ELITE.xp : 1)
+    ),
+    au = Math.round(
+      (b ? 30 + state.a * 5 : battle.m.au || 4 + state.a + randomInt(3)) * (eliteBonus ? ELITE.au : 1)
+    );
   if (state.bf.x) g = Math.round(g * 1.5);
   if (state.bf.c) au = Math.round(au * 1.5);
   g = Math.round(g * (1 + bonus('xp')));
@@ -361,7 +395,7 @@ function winBattle() {
   state.gold += au;
   t += `+${g} XP, +${au} coins. `;
   const sp = b || battle.n.startsWith('Elite') ? 'edel' : DROPS[MONSTER_LOOKS[battle.s]?.[0]] || 'edel';
-  if (b || state.bf.l || Math.random() < 0.6) {
+  if (b || eliteBonus || state.bf.l || Math.random() < 0.6) {
     giveItem(sp);
     t += `It dropped: ${ITEMS[sp][0]}. `;
   }

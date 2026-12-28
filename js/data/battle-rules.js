@@ -2,8 +2,11 @@
 const ATTACKS = {
   quick: { name: 'Quick', how: 'Choose the answer', power: 1, seconds: 12 },
   strong: { name: 'Strong', how: 'Write in German', power: 2, seconds: 25 },
-  special: { name: 'Special', how: 'Build a sentence', power: 3, seconds: 45 }
+  special: { name: 'Special', how: 'Build a sentence', power: 3, seconds: 45 },
+  blitz: { name: 'Blitz', how: '3 rapid-fire questions', power: 5, seconds: 8 }
 };
+const BLITZ_STREAK = 3, // streak needed to unlock blitz
+  BLITZ_QUESTIONS = 3; // number of rapid-fire questions in a blitz
 const CHARGE_NEEDED = 3, // right answers before the special attack is ready
   TURNS_UNTIL_ATTACK = 3, // the monster strikes after this many of your turns; normal monsters start one turn sooner
   BOSS_HEALTH = 1.5,
@@ -19,6 +22,8 @@ const TIME_LIMITS = [
   ['long', 2],
   ['off', 0]
 ];
+/* Elite monsters spawn in cleared areas: harder questions from higher CEFR levels, better loot */
+const ELITE = { hp: 2.0, strength: 1.5, xp: 2.5, au: 2, dropRate: 1.0 };
 /* Kapitel progress scaling: monsters grow as the player covers more Kapitel in the area */
 const KAPITEL_SCALING = { hp: 0.12, strength: 0.06, every: 1 };
 /* What a rule can do:

@@ -44,6 +44,16 @@
 .act.special:enabled {
   background: var(--sun);
 }
+.act.blitz:enabled {
+  background: linear-gradient(135deg, #ff6b35, #ff2d87);
+  color: #fff;
+  animation: blitz-pulse 0.8s ease-in-out infinite alternate;
+}
+@keyframes blitz-pulse {
+  to {
+    box-shadow: 0 0 12px #ff6b35;
+  }
+}
 .strike {
   font-weight: 800;
   font-size: 19px;
