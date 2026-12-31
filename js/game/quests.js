@@ -126,11 +126,12 @@ function continueQuest(message) {
     return false;
   }
 
-  /* Start the next quest in sequence */
+  /* Start the next quest in sequence (Kapitel 1 → 2 → … → 12 across areas) */
   const nextId = questIds.find(id => questState(id) === 0);
   if (nextId) {
-    const prevIdx = questIds.indexOf(nextId) - 1;
-    if (prevIdx >= 0 && questState(questIds[prevIdx]) !== 2) return false;
+    const allIds = Object.keys(CHAPTER_QUESTS);
+    const globalIdx = allIds.indexOf(nextId);
+    if (globalIdx > 0 && questState(allIds[globalIdx - 1]) !== 2) return false;
     startQuest(nextId);
     return true;
   }
