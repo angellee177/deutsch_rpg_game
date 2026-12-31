@@ -298,7 +298,17 @@ function talkTo(i) {
     L = n.gr ? grammar : lesson;
   state.npc[i]
     ? talk(n.n, ...n.b, [
-        ...(n.folk ? [[t('quizMe'), () => chatWith(n)]] : []),
+        ...(n.folk
+          ? [
+              [
+                t('quizMe'),
+                () => {
+                  const fresh = n.folk.filter(f => n.folk.length < 2 || f != n.lastTopic);
+                  chatQuiz(n, (n.lastTopic = fresh[randomInt(fresh.length)]));
+                }
+              ]
+            ]
+          : []),
         ...(npcHasChallenge(i) ? [[t('npcChallenge'), () => npcChallenge(i)]] : []),
         ...(askClaude ? [[t('chatInGerman'), () => freeChat(n)]] : []),
         [t('continueAdventure'), () => explore()],
