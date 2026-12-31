@@ -298,9 +298,7 @@ function talkTo(i) {
     L = n.gr ? grammar : lesson;
   state.npc[i]
     ? talk(n.n, ...n.b, [
-        ...(n.folk
-          ? [[t('quizMe'), () => (typeof aiChatWith === 'function' ? aiChatWith(n) : chatWith(n))]]
-          : []),
+        ...(n.folk ? [[t('quizMe'), () => chatWith(n)]] : []),
         ...(npcHasChallenge(i) ? [[t('npcChallenge'), () => npcChallenge(i)]] : []),
         ...(askClaude ? [[t('chatInGerman'), () => freeChat(n)]] : []),
         [t('continueAdventure'), () => explore()],
