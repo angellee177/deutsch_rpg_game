@@ -54,9 +54,13 @@ const _aiCache = { quick: [], strong: [] };
 function _aiRefill(area) {
   if (typeof _aiReady === 'undefined' || !_aiReady) return;
   if (_aiCache.quick.length < 2 && typeof aiGenerateQuick === 'function')
-    aiGenerateQuick(area).then(q => q && _aiCache.quick.push(q)).catch(() => {});
+    aiGenerateQuick(area)
+      .then(q => q && _aiCache.quick.push(q))
+      .catch(() => {});
   if (_aiCache.strong.length < 2 && typeof aiGenerateStrong === 'function')
-    aiGenerateStrong(area).then(q => q && _aiCache.strong.push(q)).catch(() => {});
+    aiGenerateStrong(area)
+      .then(q => q && _aiCache.strong.push(q))
+      .catch(() => {});
 }
 
 function generateQuick(area) {
@@ -132,7 +136,7 @@ function generateStrong(area) {
             .replace(/\s+/g, ' ')
             .trim();
         const na = norm(a);
-        const accepted = [correct, ...(item.alt || [])];
+        const accepted = [correct, ...(item.alt || []), speak];
         return { right: accepted.some(c => norm(c) === na) };
       },
       hint: tmpl.hint ? tmpl.hint(item) : correct.slice(0, 2),

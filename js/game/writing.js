@@ -181,7 +181,7 @@ function askGapTyped() {
   askWriting(WRITING_LEVELS[writingLevel()], {
     label: t('completeFirstLetter'),
     big: `<span lang="de">${sentence.replace('___', right[0] + '___')}</span> <small>${english}</small>`,
-    answers: [right, right.slice(1)],
+    answers: [right, right.slice(1), solution],
     solution,
     why,
     speak: solution,
