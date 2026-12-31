@@ -301,6 +301,7 @@ function talkTo(i) {
         ...(n.folk
           ? [[t('quizMe'), () => (typeof aiChatWith === 'function' ? aiChatWith(n) : chatWith(n))]]
           : []),
+        ...(npcHasChallenge(i) ? [[t('npcChallenge'), () => npcChallenge(i)]] : []),
         ...(askClaude ? [[t('chatInGerman'), () => freeChat(n)]] : []),
         [t('continueAdventure'), () => explore()],
         ...(n.n == 'Prüferin Adam' ? [[t('practiseLesenHoeren'), examPractice]] : []),
@@ -355,5 +356,110 @@ function grammar(i, j) {
         explore(t('grammarInBattle'));
       }
     }
+  );
+}
+/* ── NPC Challenge: level-up quizzes ──
+   3 tiers unlock as the player beats area bosses. Each tier asks 3 questions
+   about the NPC's word range, progressively harder. */
+const npcTierAvailable = i => {
+  const n = CHARACTERS[i];
+  if (!state.npc[i] || !n.w) return 0;
+  let tier = 1;
+  if (state.b[n.a]) tier = 2;
+  if (n.a + 1 < state.b.length && state.b[n.a + 1]) tier = 3;
+  return tier;
+};
+const npcTierDone = i => (state.nc && state.nc[i]) || 0;
+const npcHasChallenge = i => npcTierAvailable(i) > npcTierDone(i);
+
+function npcChallenge(i) {
+  const tier = npcTierDone(i) + 1;
+  const n = CHARACTERS[i];
+  const words = WORDS.slice(...n.w);
+  const questions = npcQuizQuestions(words, tier);
+  const intro = [
+    ['Ich habe ein paar Fragen für dich!', 'I have some questions for you!'],
+    ['Du bist stärker geworden! Versuch es auf Deutsch!', 'You have grown stronger! Try it in German!'],
+    ['Eine letzte Prüfung! Kennst du die Artikel?', 'One final test! Do you know the articles?']
+  ][tier - 1];
+  talk(n.n, intro[0], intro[1], [[t('start'), () => runNpcQuiz(i, tier, questions, 0, 0)]]);
+}
+
+function npcQuizQuestions(words, tier) {
+  const picks = shuffle(words.slice()).slice(0, Math.min(3, words.length));
+  return picks.map(w => {
+    const others = shuffle(words.filter(d => d.i !== w.i));
+    if (tier === 1) {
+      return {
+        de: `Was bedeutet \u201e${w.art ? w.art + ' ' + w.de : w.de}\u201c?`,
+        en: `What does "${w.art ? w.art + ' ' + w.de : w.de}" mean?`,
+        op: [w.id, others[0]?.id || 'nothing', others[1]?.id || 'everything'],
+        why: `${w.art ? w.art + ' ' : ''}${w.de} = ${w.id}`
+      };
+    }
+    if (tier === 2) {
+      const full = w.art ? w.art + ' ' + w.de : w.de;
+      const d1 = others[0]
+        ? others[0].art
+          ? others[0].art + ' ' + others[0].de
+          : others[0].de
+        : 'die Katze';
+      const d2 = others[1] ? (others[1].art ? others[1].art + ' ' + others[1].de : others[1].de) : 'der Hund';
+      return {
+        de: `Wie sagt man \u201e${w.id}\u201c auf Deutsch?`,
+        en: `How do you say "${w.id}" in German?`,
+        op: [full, d1, d2],
+        why: `${w.id} = ${full}`
+      };
+    }
+    if (w.art) {
+      return {
+        de: `Welcher Artikel? ___ ${w.de}`,
+        en: `Which article? ___ ${w.de}`,
+        op: [w.art, ...['der', 'die', 'das'].filter(a => a !== w.art).slice(0, 2)],
+        why: `${w.art} ${w.de} (${w.id})`
+      };
+    }
+    return {
+      de: `Was bedeutet \u201e${w.id}\u201c?`,
+      en: `What is "${w.id}" in German?`,
+      op: [w.de, others[0]?.de || 'laufen', others[1]?.de || 'schlafen'],
+      why: `${w.id} = ${w.de}`
+    };
+  });
+}
+
+function runNpcQuiz(i, tier, questions, qi, score) {
+  if (qi >= questions.length) return finishNpcQuiz(i, tier, score, questions.length);
+  const q = questions[qi];
+  screenMode = 'talk';
+  heldDirection = null;
+  walkPath = [];
+  updateHud();
+  quiz(CHARACTERS[i].n, q.de, q.en, t('chooseTheAnswer'), q.op, q.why, null, y =>
+    runNpcQuiz(i, tier, questions, qi + 1, score + (y ? 1 : 0))
+  );
+}
+
+function finishNpcQuiz(i, tier, score, total) {
+  const n = CHARACTERS[i];
+  const passed = score === total;
+  const coins = [5, 8, 12][tier - 1];
+  if (passed) {
+    if (!state.nc) state.nc = {};
+    state.nc[i] = tier;
+    addCoins(coins);
+    save();
+    beep(520, 660, 780, 1040);
+  }
+  talk(
+    n.n,
+    passed
+      ? `Sehr gut! ${score} von ${total} richtig! +${coins} Münzen!`
+      : `${score} von ${total} richtig. Versuch es noch einmal!`,
+    passed
+      ? `Very good! ${score} of ${total} correct! +${coins} coins!`
+      : `${score} of ${total} correct. Try again!`,
+    [[t('continue_'), () => explore()]]
   );
 }

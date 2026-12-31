@@ -874,5 +874,6 @@ _registerLang('id', {
   questActive: 'Sedang berjalan',
   questDone: 'Selesai',
   questComplete: '{title} selesai! +{coins} koin',
-  questContinueStory: 'Lanjutkan cerita'
+  questContinueStory: 'Lanjutkan cerita',
+  npcChallenge: 'Tantangan!'
 });

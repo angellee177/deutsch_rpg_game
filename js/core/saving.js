@@ -161,6 +161,7 @@ function unpackSave(d) {
       };
   for (const k in isObject(d.kq) ? d.kq : {}) if (/^[AB]\d{1,2}$/.test(k)) s.kq[k] = toInt(d.kq[k], 0, 2, 0);
   for (const k in isObject(d.qm) ? d.qm : {}) if (/^[AB]\d{1,2}$/.test(k)) s.qm[k] = toInt(d.qm[k], 0, 10, 0);
+  for (const k in isObject(d.nc) ? d.nc : {}) if (/^\d{1,3}$/.test(k)) s.nc[k] = toInt(d.nc[k], 0, 3, 0);
   if (Array.isArray(d.ach)) s.ach = d.ach.filter(k => typeof k === 'string').slice(0, 50);
   if (isObject(d.pr))
     s.pr = {

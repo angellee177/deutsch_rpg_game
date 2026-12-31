@@ -885,5 +885,6 @@ _registerLang('en', {
   questActive: 'In progress',
   questDone: 'Done',
   questComplete: '{title} complete! +{coins} coins',
-  questContinueStory: 'Continue the story'
+  questContinueStory: 'Continue the story',
+  npcChallenge: 'Challenge!'
 });
