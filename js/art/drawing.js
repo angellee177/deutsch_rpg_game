@@ -138,10 +138,7 @@ function drawWorld(t, dt) {
           look = n.s[moving ? n.d : 'down'][moving ? 1 + (Math.floor(t / 160) % 2) : 0];
         shadow(X + 8, Y + 14, 12);
         ctx.drawImage(look, X + (n.cow ? 0 : 1), Y + 14 - look.height);
-        if (
-          (!state.npc[i] && (n.w || !n.folk)) ||
-          (typeof npcHasChallenge === 'function' && npcHasChallenge(i))
-        ) {
+        if (!state.npc[i] && (n.w || !n.folk)) {
           const b = still ? 0 : Math.round(Math.sin(t / 260) * 1.5);
           ctx.fillStyle = PALETTE.k;
           ctx.fillRect(X + 5, Y - 15 + b, 6, 12);
