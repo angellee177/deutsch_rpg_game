@@ -135,7 +135,7 @@ function askTask() {
   askWriting(level, {
     label: WRITING_KINDS[tk.kind],
     big: `<span lang="de">${german}</span>${order ? ` <small>${order}</small>` : ''}`,
-    answers: tk.answers,
+    answers: gap && solution ? [...tk.answers, solution] : tk.answers,
     solution,
     why: tk.why,
     speak: solution || tk.answers[0],
