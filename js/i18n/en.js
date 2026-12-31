@@ -872,5 +872,18 @@ _registerLang('en', {
   whisperOffer: 'Download AI speech recognition for better accuracy? (184 MB, one-time)',
   whisperDownload: 'Download',
   whisperSkip: 'Use browser speech instead',
-  whisperFailed: 'Speech model could not load. Using browser speech.'
+  whisperFailed: 'Speech model could not load. Using browser speech.',
+  /* ---- Chapter Quests ---- */
+  questLogTitle: 'Chapter Quests',
+  questLogIntro:
+    'Each chapter is a quest! Start a quest to hear the story, then fight monsters to practise the vocabulary and grammar. Complete all quests to master the chapters.',
+  questProgress: '{done} of {total} quests completed',
+  questStart: 'Begin quest',
+  questFinish: 'Complete quest',
+  questReplay: 'Watch again',
+  questNew: 'New',
+  questActive: 'In progress',
+  questDone: 'Done',
+  questComplete: '{title} complete! +{coins} coins',
+  questContinueStory: 'Continue the story'
 });

@@ -53,6 +53,8 @@ const fresh = () => ({
   fi: {},
   gt: {},
   ks: {},
+  kq: {},
+  qm: {},
   mj: [],
   pr: { total: 0, good: 0, best: 0, streak: 0 },
   ach: [],

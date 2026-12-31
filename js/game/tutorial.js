@@ -238,9 +238,10 @@ function explore(msg) {
         announceUnlocks();
       }
     };
+  const cqh = !tl && typeof chapterQuestHtml === 'function' ? chapterQuestHtml() : '';
   const qh = !tl && typeof questStatusHtml === 'function' ? questStatusHtml() : '';
   showPanel(
-    `<div class="ex">${tl ? `<p class="who" id="q"><span class="tag">${t('stepNofM', { n: state.tu + 1, m: 4 })}</span> ${tl[0]}</p>${msg ? `<p>${msg}</p>` : ''}<p>${tl[1]}</p>` : `<p class="who" id="q">${quest()}</p><p>${msg || hint}</p>`}${bs ? `<p class="sm">${bs}</p>` : ''}${qh}${!tl && !P ? `<p class="sm">${t('moveHint')}</p>` : ''}${P && !tl ? '' : `<div class="row tools">${P ? '' : tools}${tl ? `<button id="sk">${t('skipTutorial')}</button>` : ''}</div>`}</div>`,
+    `<div class="ex">${tl ? `<p class="who" id="q"><span class="tag">${t('stepNofM', { n: state.tu + 1, m: 4 })}</span> ${tl[0]}</p>${msg ? `<p>${msg}</p>` : ''}<p>${tl[1]}</p>` : `<p class="who" id="q">${quest()}</p><p>${msg || hint}</p>`}${bs ? `<p class="sm">${bs}</p>` : ''}${cqh}${qh}${!tl && !P ? `<p class="sm">${t('moveHint')}</p>` : ''}${P && !tl ? '' : `<div class="row tools">${P ? '' : tools}${tl ? `<button id="sk">${t('skipTutorial')}</button>` : ''}</div>`}</div>`,
     EV
   );
   $('ov').innerHTML = P ? `<div class="ovt">${tools}</div>${pad}` : '';
@@ -255,7 +256,7 @@ function explore(msg) {
     b.onpointerup = b.onpointerleave = b.onpointercancel = () => (heldDirection = null);
     b.oncontextmenu = e => e.preventDefault();
   }
-  continueStory(msg);
+  if (!continueStory(msg) && typeof continueQuest === 'function') continueQuest(msg);
 }
 const potion = () => {
   if (!state.pot) return;

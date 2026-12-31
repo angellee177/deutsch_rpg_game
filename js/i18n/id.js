@@ -861,5 +861,18 @@ _registerLang('id', {
   whisperOffer: 'Unduh pengenalan suara AI untuk akurasi lebih baik? (184 MB, sekali)',
   whisperDownload: 'Unduh',
   whisperSkip: 'Gunakan suara browser',
-  whisperFailed: 'Model suara gagal dimuat. Menggunakan suara browser.'
+  whisperFailed: 'Model suara gagal dimuat. Menggunakan suara browser.',
+  /* ---- Chapter Quests ---- */
+  questLogTitle: 'Misi Kapitel',
+  questLogIntro:
+    'Setiap kapitel adalah sebuah misi! Mulai misi untuk mendengar cerita, lalu lawan monster untuk berlatih kosakata dan tata bahasa. Selesaikan semua misi untuk menguasai kapitel.',
+  questProgress: '{done} dari {total} misi selesai',
+  questStart: 'Mulai misi',
+  questFinish: 'Selesaikan misi',
+  questReplay: 'Tonton lagi',
+  questNew: 'Baru',
+  questActive: 'Sedang berjalan',
+  questDone: 'Selesai',
+  questComplete: '{title} selesai! +{coins} koin',
+  questContinueStory: 'Lanjutkan cerita'
 });
